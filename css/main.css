@@ -1170,14 +1170,14 @@ section {
   color: var(--color-text-tertiary);
 }
 .work-links {
-  margin-top: var(--space-2);
+  margin-top: var(--space-4);
 }
 .work-description {
   margin-top: var(--space-2);
   color: var(--color-text-secondary);
 }
 .work-tags {
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
@@ -1405,7 +1405,11 @@ section {
   line-height: 24px;
 }
 .about-photo figcaption {
-  padding-inline: var(--space-0);
+  /* Как подписи артефактов: 12px и постоянные 24px, даже если подписи нет. */
+  min-height: 24px;
+  padding: var(--space-0);
+  font-size: 12px;
+  line-height: 24px;
   text-align: center;
 }
 .avatar__image,

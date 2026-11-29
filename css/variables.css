@@ -1035,5 +1035,5 @@ html[lang="en"] {
   --tag-bg-mix: var(--palette-black-100);
   --tag-outline-text: var(--palette-neutral-65);
   --tag-outline-border: var(--palette-neutral-25);
-  --media-hairline: rgb(255 255 255 / 0.05);
+  --media-hairline: rgb(255 255 255 / 0.1);
 }
