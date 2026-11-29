@@ -224,13 +224,61 @@ function scrollToSection(id) {
   var targetTop = target.getBoundingClientRect().top + window.scrollY;
   window.scrollTo({ top: id === 'hero' ? 0 : Math.max(0, targetTop - headerOffset), behavior: 'smooth' });
 
-  // Сохраняем адрес в строке браузера (в sandbox-iframe может быть запрещено)
-  try {
-    if (history.replaceState) history.replaceState(null, '', '#' + id);
-  } catch (e) {}
-
+  // Адрес оставляем чистым: якорь нужен для прокрутки, но не в строке браузера.
+  cleanHash();
   updateActiveNav();
 }
+
+// Убирает #id из адреса, сохраняя путь и query. В sandbox-iframe может быть запрещено.
+function cleanHash() {
+  try {
+    if (history.replaceState && location.hash) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  } catch (e) {}
+}
+
+// Любая якорная ссылка: прокручиваем сами и не оставляем id в адресе.
+// Внутри окна кейса и просмотрщика — там своя прокрутка — не вмешиваемся.
+document.addEventListener('click', function(event) {
+  var link = event.target.closest && event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented) return;
+  if (link.closest('#caseDialog, .fancybox__container')) return;
+  var id = decodeURIComponent((link.getAttribute('href') || '').slice(1));
+  // href="#" — наверх страницы, без «решётки» в адресе.
+  if (!id) {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    cleanHash();
+    return;
+  }
+  var target = document.getElementById(id);
+  if (!target) return;
+  event.preventDefault();
+  scrollToSection(id);
+  // Фокус переносим на цель, как это делает браузер при обычном переходе.
+  target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+  target.addEventListener('blur', function() { target.removeAttribute('tabindex'); }, { once: true });
+});
+
+// Открыли ссылку вида /#works: прокрутка нужна, адрес — чистый.
+var initialHash = decodeURIComponent(location.hash.slice(1));
+function restoreInitialAnchor() {
+  if (!initialHash) return;
+  var target = document.getElementById(initialHash);
+  if (target) scrollToSection(initialHash);
+  cleanHash();
+}
+window.addEventListener('load', restoreInitialAnchor);
+// Контент приезжает из site.md позже, поэтому повторяем, когда он готов.
+document.addEventListener('site-content-ready', restoreInitialAnchor);
+// Адрес поменяли вручную (ввели #id в строке): прокручиваем и снова чистим.
+window.addEventListener('hashchange', function() {
+  var id = decodeURIComponent(location.hash.slice(1));
+  if (id && document.getElementById(id)) scrollToSection(id);
+  cleanHash();
+});
 
 // Подсвечиваем пункт меню, которому принадлежит текущая позиция.
 // Пробная линия берётся от верха окна: так последняя секция

@@ -860,6 +860,8 @@
     for (const [name, selector] of [['Метаданные', '.footer-meta'], ['Примечание', '.footer-note']]) {
       changed('footer-' + name, data.footer[name], () => rich(document.querySelector(selector), data.footer[name]));
     }
+    // Контент собран: можно повторно прокрутить к якорю из адреса.
+    document.dispatchEvent(new Event('site-content-ready'));
     // Показываем hero только после заполнения из Markdown, без HTML-копии контента.
     const loading = document.getElementById('heroLoading');
     loading.replaceChildren(); loading.hidden = true; loading.dataset.contentLoaded = 'true';
