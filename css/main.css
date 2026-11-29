@@ -1088,6 +1088,14 @@ section {
   border-radius: var(--radius-sm);
 }
 .work-item__frame { width: 100%; }
+/* Тонкая обводка кадров и артефактов: outline не двигает раскладку и не
+   перекрашивается при наведении на ссылку. */
+.work-figure__link,
+.gallery-item > a {
+  outline: var(--border-width-thin) solid var(--media-hairline);
+  outline-offset: calc(var(--border-width-thin) * -1);
+}
+
 .work-item :is(img, video) {
   display: block;
   width: 100%;

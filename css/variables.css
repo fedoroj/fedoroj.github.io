@@ -1025,6 +1025,8 @@ html[lang="en"] {
   /* Контурный вариант тегов (стиль «neutral» в site.md). */
   --tag-outline-text: var(--palette-neutral-50);
   --tag-outline-border: var(--palette-neutral-85);
+  /* Едва заметная обводка медиа: видна, когда фон кадра совпал с фоном сайта. */
+  --media-hairline: rgb(0 0 0 / 0.05);
 }
 [data-theme="dark"] {
   --tag-text-strength: 45%;
@@ -1033,4 +1035,5 @@ html[lang="en"] {
   --tag-bg-mix: var(--palette-black-100);
   --tag-outline-text: var(--palette-neutral-65);
   --tag-outline-border: var(--palette-neutral-25);
+  --media-hairline: rgb(255 255 255 / 0.05);
 }

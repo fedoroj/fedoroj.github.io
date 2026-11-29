@@ -465,10 +465,10 @@
       badge.style.setProperty('--tag-color', color);
       tags.append(badge);
     });
-    // Порядок как в макете: описание, ссылки, затем теги.
+    // Порядок: описание, теги, затем ссылки.
+    if (ru.length) info.append(tags);
     const extra = element('div', 'work-links'); data.links.forEach(row => extra.append(link(row.href, row.label, 'link link--inline work-link')));
     if (data.links.length) info.append(extra);
-    if (ru.length) info.append(tags);
     item.append(info);
 
     // Сторителлинг: текст сверху, кадры друг за другом снизу. Первый кадр —
