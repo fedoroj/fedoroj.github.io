@@ -1084,16 +1084,22 @@ section {
 .work-item__frame,
 .work-figure__link {
   display: block;
+  position: relative;
   overflow: hidden;
   border-radius: var(--radius-sm);
 }
 .work-item__frame { width: 100%; }
-/* Тонкая обводка кадров и артефактов: outline не двигает раскладку и не
-   перекрашивается при наведении на ссылку. */
-.work-figure__link,
-.gallery-item > a {
-  outline: var(--border-width-thin) solid var(--media-hairline);
-  outline-offset: calc(var(--border-width-thin) * -1);
+/* Тонкая обводка кадров и артефактов — слоем поверх картинки: при наведении
+   изображение увеличивается, а линия остаётся на месте и не пропадает. */
+.work-figure__link::after,
+.gallery-item > a::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: var(--space-0);
+  border: var(--border-width-thin) solid var(--media-hairline);
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 .work-item :is(img, video) {
