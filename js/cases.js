@@ -379,10 +379,17 @@
       return pair(source('RU'), source('EN'));
     };
     const aboutSummary = aboutRows('Сводка'), aboutTools = prose('Инструменты'), aboutIntro = prose('Вступление');
-    const aboutExperience = rows(s, 'Опыт работы').map(([ru, en, roleRu, roleEn, dateRu, dateEn, logo]) => ({
-      company: pair(ru, en), role: pair(roleRu, roleEn), date: pair(dateRu, dateEn),
-      logo: logo ? url(logo, base, true) : null
-    }));
+    // Логотип места работы ведёт туда же, куда и название компании: берём
+    // первую Markdown-ссылку из колонки «Компания».
+    const companyLink = text => (String(text).match(/\]\(([^)\s]+)\)/) || [])[1] || '';
+    const aboutExperience = rows(s, 'Опыт работы').map(([ru, en, roleRu, roleEn, dateRu, dateEn, logo]) => {
+      const ruHref = companyLink(ru), enHref = companyLink(en);
+      return {
+        company: pair(ru, en), role: pair(roleRu, roleEn), date: pair(dateRu, dateEn),
+        logo: logo ? url(logo, base, true) : null,
+        href: ruHref || enHref ? pair(url(ruHref || enHref), url(enHref || ruHref)) : null
+      };
+    });
     const aboutRichValues = aboutSummary.map(row => row.value)
       .concat(aboutExperience.flatMap(row => [row.company, row.role, row.date]), [aboutIntro, aboutTools]);
     const publications = fields(s, 'Публикации', ['Заголовок', 'Описание']);
@@ -555,8 +562,16 @@
       const list = element('ul', 'experience-list');
       for (const job of jobs) {
         const item = element('li', 'experience-item');
-        const avatar = element('span', 'experience-avatar');
-        avatar.setAttribute('aria-hidden', 'true');
+        // Логотип — та же ссылка, что и у названия компании (если есть и логотип).
+        const linked = job.href && job.logo;
+        const avatar = linked ? configureLink(element('a', 'link experience-avatar'), job.href)
+          : element('span', 'experience-avatar');
+        if (linked) {
+          const name = job.company.ru.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
+          translated(avatar, pair(name, job.company.en.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')), true);
+        } else {
+          avatar.setAttribute('aria-hidden', 'true');
+        }
         const source = job.logo;
         if (source) {
           const image = element('img'); image.src = source; image.alt = '';
