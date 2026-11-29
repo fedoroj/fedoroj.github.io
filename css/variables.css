@@ -506,6 +506,7 @@
   /* Ширина текста под всеми кейсами. На мобильном ужимается до доступной ширины. */
   --archive-width: 440px; /* Архив работ: десктоп и планшет; на телефоне — доступная ширина */
   --archive-cover-width: 200px; /* Все обложки архива: ширина 200px, высота по формату 16:9; на узких экранах уменьшаются */
+  --works-gap: 108px; /* От шапки «Работы» до карточек и между карточками */
   --case-description-width: 440px; /* Описания карточек и обложки с шириной min в site.md */
   /* Ширина пунктов бокового меню без его внутренних отступов.
      На десктопе страница отступает на 16 + это значение + 16, чтобы контент
@@ -1021,10 +1022,15 @@ html[lang="en"] {
   --tag-text-mix: var(--palette-black-100);
   --tag-bg-strength: 16%;
   --tag-bg-mix: var(--palette-white-100);
+  /* Контурный вариант тегов (стиль «neutral» в site.md). */
+  --tag-outline-text: var(--palette-neutral-50);
+  --tag-outline-border: var(--palette-neutral-85);
 }
 [data-theme="dark"] {
   --tag-text-strength: 45%;
   --tag-text-mix: var(--palette-white-100);
   --tag-bg-strength: 28%;
   --tag-bg-mix: var(--palette-black-100);
+  --tag-outline-text: var(--palette-neutral-65);
+  --tag-outline-border: var(--palette-neutral-25);
 }

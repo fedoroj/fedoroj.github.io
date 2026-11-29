@@ -348,7 +348,11 @@
         media[0].mobile = { source: url(settings['Медиа для мобильных'], base, true),
           type: mediaType(settings['Медиа для мобильных'], settings['Тип для мобильных'] || 'auto') };
       }
+      const logo = settings['Логотип'];
       return { id: name.slice(5).trim(), copy, media,
+        logo: logo ? url(logo, base, true) : null,
+        logoHref: settings['Ссылка логотипа'] ? localizedUrl(settings['Ссылка логотипа'], settings['Ссылка логотипа EN']) : null,
+        tagStyle: (settings['Стиль тегов'] || '').trim().toLowerCase(),
         tagColors: (settings['Цвета тегов'] || '').split(';').map(value => value.trim()),
         width: media[0].width || imageWidth('full'),
         href: localizedUrl(settings['URL RU'] || settings.URL, settings['URL EN']),
@@ -428,11 +432,23 @@
   });
   function card(data) {
     const item = element('article', 'work-item'); item.dataset.case = data.id;
-    const info = element('div', 'work-info'), heading = element('div', 'work-heading'), title = element('h3', 'work-title-heading');
+    const info = element('div', 'work-info');
+    // Иконка приложения над названием: ссылка на приложение или сайт.
+    if (data.logo) {
+      const logoBox = data.logoHref ? configureLink(element('a', 'link work-logo'), data.logoHref)
+        : element('span', 'work-logo');
+      const logo = element('img');
+      logo.src = data.logo; logo.alt = ''; logo.width = 48; logo.height = 48;
+      logo.loading = 'lazy'; logo.decoding = 'async';
+      logoBox.append(logo);
+      translated(logoBox, data.copy['Название'], true);
+      info.append(logoBox);
+    }
+    const heading = element('div', 'work-heading'), title = element('h3', 'work-title-heading');
     title.append(link(data.href, data.copy['Название'], 'link link--plain work-title'));
     heading.append(title, element('span', 'work-year', data.copy['Год'])); info.append(heading);
     if (data.copy['Описание'].ru) info.append(element('p', 'work-description', data.copy['Описание']));
-    const tags = element('div', 'work-tags');
+    const tags = element('div', data.tagStyle === 'neutral' ? 'work-tags work-tags--outline' : 'work-tags');
     const ru = data.copy['Теги'].ru.split(';').map(s => s.trim()).filter(Boolean);
     const en = data.copy['Теги'].en.split(';').map(s => s.trim()).filter(Boolean);
     const tagPalette = ['blue', 'violet', 'green', 'pink', 'orange', 'lime', 'gray'];
@@ -449,9 +465,10 @@
       badge.style.setProperty('--tag-color', color);
       tags.append(badge);
     });
-    if (ru.length) info.append(tags);
+    // Порядок как в макете: описание, ссылки, затем теги.
     const extra = element('div', 'work-links'); data.links.forEach(row => extra.append(link(row.href, row.label, 'link link--inline work-link')));
     if (data.links.length) info.append(extra);
+    if (ru.length) info.append(tags);
     item.append(info);
 
     // Сторителлинг: текст сверху, кадры друг за другом снизу. Первый кадр —
@@ -467,7 +484,8 @@
       figureMedia.set(anchor, entry);
       renderFigureMedia(anchor);
       figure.append(anchor);
-      if (entry.caption.ru) figure.append(element('figcaption', 'work-caption', entry.caption));
+      // Подпись есть всегда: пустая оставляет те же 24px до следующего кадра.
+      figure.append(element('figcaption', 'work-caption', entry.caption));
       gallery.append(figure);
     });
     item.append(gallery);

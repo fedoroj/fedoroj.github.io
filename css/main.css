@@ -999,7 +999,12 @@ section {
 .works-list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-16);
+  gap: var(--works-gap);
+  margin-top: var(--works-gap);
+}
+/* Подзаголовок «Работ» не добавляет своего отступа: расстояние задаёт список. */
+#works .section-hint {
+  margin-bottom: var(--space-0);
 }
 /* Архив — продолжение «Работ». Разделители есть только между карточками. */
 .archive {
@@ -1068,8 +1073,9 @@ section {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-6);
+  /* Подпись у каждого кадра даёт 24px, поэтому отдельный gap не нужен. */
+  gap: var(--space-0);
+  margin-top: var(--space-12);
 }
 .work-figure {
   width: min(100%, var(--work-image-width, 100%));
@@ -1089,9 +1095,11 @@ section {
   transition: transform var(--duration-long) ease;
 }
 .work-caption {
-  padding: var(--space-1) var(--space-0) var(--space-0);
-  font-size: var(--fs-small);
-  line-height: var(--main-copy-line-height, var(--lh-heading));
+  /* Блок подписи всегда 24px: с текстом и без него. */
+  height: 24px;
+  padding: var(--space-0);
+  font-size: 12px;
+  line-height: 24px;
   color: var(--color-text-tertiary);
   text-align: center;
   /* В карточке подпись всегда одна строка; полный текст — в просмотрщике. */
@@ -1112,6 +1120,19 @@ section {
 .about-photo__link:active .about-photo__image {
   transform: scale(1.06);
 }
+}
+.work-logo {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-3);
+  border-radius: 0;
+}
+.work-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
 }
 .work-info {
   width: var(--case-description-width);
@@ -1141,10 +1162,10 @@ section {
   color: var(--color-text-tertiary);
 }
 .work-links {
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
 }
 .work-description {
-  margin-top: var(--space-1);
+  margin-top: var(--space-2);
   color: var(--color-text-secondary);
 }
 .work-tags {
@@ -1153,6 +1174,12 @@ section {
   flex-wrap: wrap;
   gap: var(--space-1);
   color: var(--color-text-tertiary);
+}
+/* Контурный вариант тегов: стиль «neutral» в site.md. */
+.work-tags--outline .work-tag {
+  color: var(--tag-outline-text);
+  background: transparent;
+  border: var(--border-width-thin) solid var(--tag-outline-border);
 }
 /* Некликабельные теги; цвет каждого задаётся из site.md. */
 .work-tag {
@@ -1334,7 +1361,8 @@ section {
   display: inline-block;
   width: 100%;
   break-inside: avoid;
-  margin-bottom: var(--space-4);
+  /* Отступ даёт блок подписи 24px, он есть у каждой карточки. */
+  margin-bottom: var(--space-0);
   vertical-align: top;
 }
 .gallery-item > a {
@@ -1360,6 +1388,13 @@ section {
   font-size: var(--fs-small);
   line-height: var(--main-copy-line-height, var(--lh-heading));
   color: var(--color-text-tertiary);
+}
+/* Подпись артефакта: 12px и постоянные 24px, даже если подписи нет. */
+.gallery-item figcaption {
+  min-height: 24px;
+  padding: var(--space-0);
+  font-size: 12px;
+  line-height: 24px;
 }
 .about-photo figcaption {
   padding-inline: var(--space-0);
@@ -1833,6 +1868,11 @@ section {
   #works .work-info,
   #works .work-figure {
     width: 100%;
+  }
+}
+@media (max-width: 767px) {
+  .work-gallery {
+    margin-top: var(--space-6);
   }
 }
 

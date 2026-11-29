@@ -100,6 +100,9 @@
 | Параметр | Значение | 
 | --- | --- |
 | Цвета тегов | green; cyan; pink; blue; violet |
+| Логотип | assets/logos/cedro.svg |
+| Ссылка логотипа | https://zinda.tj/ru |
+| Стиль тегов | neutral |
 | URL RU | cases/zinda-business/zinda-business-case.md |
 | URL EN | |
 <!-- Цвета тегов: red, orange, amber, yellow, lime, green, teal, cyan, blue, indigo, violet, purple, pink, brown, gray. Синонимы: grey, turquoise, aqua, gold. В строке «Цвета тегов» разделяйте значения точкой с запятой (;). -->
@@ -129,6 +132,9 @@
 | Параметр | Значение |
 | --- | --- |
 | Цвета тегов | cyan; blue; violet |
+| Логотип | assets/logos/drozzi.svg |
+| Ссылка логотипа | cases/factory-director/factory-director-case.md |
+| Стиль тегов | neutral |
 | URL RU | cases/factory-director/factory-director-case.md |
 | URL EN | |
 
@@ -154,6 +160,9 @@
 | Параметр | Значение |
 | --- | --- |
 | Цвета тегов | green; lime; amber |
+| Логотип | assets/logos/natali.svg |
+| Ссылка логотипа | cases/natali/natali-case.md |
+| Стиль тегов | neutral |
 | URL RU | cases/natali/natali-case.md |
 | URL EN | |
 
@@ -179,6 +188,9 @@
 | Параметр | Значение |
 | --- | --- |
 | Цвета тегов | blue; cyan; lime |
+| Логотип | assets/logos/dsgners.svg |
+| Ссылка логотипа | cases/byterm/byterm-case.md |
+| Стиль тегов | neutral |
 | URL RU | cases/byterm/byterm-case.md |
 | URL EN | |
 
@@ -204,6 +216,9 @@
 | Параметр | Значение |
 | --- | --- |
 | Цвета тегов | violet; purple; indigo |
+| Логотип | assets/logos/sf-logo.svg |
+| Ссылка логотипа | cases/chums/chums-case.md |
+| Стиль тегов | neutral |
 | URL RU | cases/chums/chums-case.md |
 | URL EN | |
 
@@ -489,6 +504,8 @@ Asana, ClickUp, Notion, Bitrix24, Figma, FigJam, Miro, Framer, Tilda, Pen and pa
 Описание всегда центрировано и имеет ширину 440 px, на маленьком экране — доступную ширину.
 Теги разделяются `;`, переводы идут в том же порядке. Теги — цветные плашки без символа #, не являются ссылками.
 В таблице параметров каждого кейса есть «Цвета тегов»: перечислите цвета через `;` в порядке тегов.
+Строка `Стиль тегов` переключает оформление: пусто — цветные плашки, `neutral` — контурные с серым текстом.
+Строки `Логотип` и `Ссылка логотипа` добавляют иконку приложения 48×48 над названием: путь к файлу и адрес, куда ведёт клик. Пустой адрес — иконка без ссылки.
 Готовые цвета: `red` (красный), `orange` (оранжевый), `amber` (янтарный), `yellow` (жёлтый), `lime` (салатовый), `green` (зелёный), `teal` (бирюзовый), `cyan` (голубой), `blue` (синий), `indigo` (индиго), `violet` (фиолетовый), `purple` (пурпурный), `pink` (розовый), `brown` (коричневый), `gray` (серый).
 Также принимаются `grey`, `turquoise`, `aqua`, `gold` — синонимы `gray`, `teal`, `cyan`, `amber`. Регистр названия не важен.
 Например: `blue; violet; green` или `blue; hsl(320deg 70% 40%); green`.
