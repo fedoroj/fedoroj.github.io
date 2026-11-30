@@ -1091,10 +1091,21 @@ section {
   border-radius: var(--radius-sm);
 }
 .work-item__frame { width: 100%; }
-/* Тонкая обводка кадров и артефактов — слоем поверх картинки: при наведении
-   изображение увеличивается, а линия остаётся на месте и не пропадает. */
+/* Тонкая обводка медиа — слоем поверх картинки: при наведении изображение
+   увеличивается, а линия остаётся на месте и не пропадает. Карточки кейсов,
+   артефакты, публикации, фото в «Обо мне» и обложки архива. */
+.work-figure__link,
+.gallery-item > a,
+.publication-image,
+.about-photo__link,
+.archive-cover {
+  position: relative;
+}
 .work-figure__link::after,
-.gallery-item > a::after {
+.gallery-item > a::after,
+.publication-image::after,
+.about-photo__link::after,
+.archive-cover::after {
   content: '';
   position: absolute;
   z-index: 1;
@@ -1279,12 +1290,32 @@ section {
 @media (min-width: 768px) {
   .case-modal {
     width: min(var(--case-modal-width), calc(100% - var(--case-modal-gutter) * 2));
+    /* Окно одной высоты для загрузки, статьи и ошибки: не прыгает при смене. */
+    height: calc(100dvh - calc(var(--space-8) * 2));
     /* Явный центр окна, независимо от высоты содержимого. */
     top: 50%;
     bottom: auto;
     margin-block: 0;
     transform: translateY(-50%);
   }
+  .case-modal__body {
+    flex: 1 1 auto;
+  }
+}
+/* Состояние «не удалось загрузить контент»: текст и кнопка по центру окна. */
+/* Симметричные поля: иначе запас под кнопку «Закрыть» сдвигает центр вверх. */
+.case-modal__body:has(> .case-modal__content > .content-state) {
+  padding-bottom: var(--space-4);
+}
+.case-modal__content:has(> .content-state) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+.case-modal__content > .content-state {
+  flex: 1;
+  justify-content: center;
+  padding-block: var(--space-0);
 }
 /* Появление окна как в ОС: прозрачность 0 → 1 и масштаб 0.90 → 1.
    Отдельные свойства opacity/scale не конфликтуют с центрирующим transform. */
@@ -1725,6 +1756,9 @@ section {
   height: auto;
   margin-inline: auto;
   border-radius: var(--radius-sm);
+  /* Та же тонкая обводка, что в карточках: край виден на фоне страницы. */
+  outline: var(--border-width-thin) solid var(--media-hairline);
+  outline-offset: calc(var(--border-width-thin) * -1);
 }
 /* Обёртка для просмотра фото/GIF: без оформления текстовой ссылки. */
 .case-image-link {
@@ -2158,7 +2192,11 @@ section {
 .case-skeleton__media {
   width: 100%;
   aspect-ratio: var(--media-placeholder-ratio);
-  margin-block: var(--article-block-gap);
+  /* Первым идёт медиа, как в статье; заголовок — уже под ним. */
+  margin-block: var(--space-0) var(--space-2);
+}
+.case-skeleton__copy + .case-skeleton__copy {
+  margin-top: var(--article-block-gap);
 }
 .case-skeleton__line {
   height: var(--space-3);

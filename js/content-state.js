@@ -54,11 +54,12 @@
     box.append(message);
     const shapes = document.createElement('div');
     shapes.setAttribute('aria-hidden', 'true');
+    // Порядок как в статье: сначала медиа, под ним заголовок, затем текст.
     shapes.innerHTML = `
+      <div class="case-skeleton__shape case-skeleton__media"></div>
       <div class="case-skeleton__copy">
         <div class="case-skeleton__shape case-skeleton__title"></div>
       </div>
-      <div class="case-skeleton__shape case-skeleton__media"></div>
       <div class="case-skeleton__copy">
         <div class="case-skeleton__shape case-skeleton__line"></div>
         <div class="case-skeleton__shape case-skeleton__line"></div>
