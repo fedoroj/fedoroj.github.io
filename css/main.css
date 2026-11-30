@@ -2413,7 +2413,7 @@ html:has(#aboutVideoDialog[open], #caseDialog[open]),
 /* До site.md показываем состояние загрузки, а не пустые CTA и старый контент. */
 #hero[data-cms-pending] > :not(#heroLoading) { display: none; }
 
-/* При уменьшении движения шапка раскрывается без анимации. */
+/* При prefers-reduced-motion шапка раскрывается без анимации. */
 @media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
   .site-header, .fixed-nav nav { transition: none; }
 }
