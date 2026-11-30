@@ -124,6 +124,27 @@ function formatVideoDuration(duration, lang) {
   document.addEventListener('avatar-duration', updateVideoDuration);
   updateVideoDuration();
 
+  // Закрытие окна видео: на планшете/десктопе fade + zoom, на телефоне сразу.
+  function closeAboutVideo() {
+    if (!dialog.open || dialog.classList.contains('is-closing')) return;
+    var animated = window.matchMedia('(min-width: 768px)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!animated) { dialog.close(); return; }
+    dialog.classList.add('is-closing');
+    var finished = false;
+    var finish = function () {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      dialog.removeEventListener('animationend', onEnd);
+      dialog.classList.remove('is-closing');
+      dialog.close();
+    };
+    var onEnd = function (event) { if (event.target === dialog) finish(); };
+    dialog.addEventListener('animationend', onEnd);
+    var timer = setTimeout(finish, 500);
+  }
+
   avatar.addEventListener('click', function (event) {
     uiSounds?.playUISound('tap'); event.uiSoundHandled = true;
     // Файл грузим только здесь: до клика на странице нет 18 МБ лишних запросов.
@@ -139,24 +160,24 @@ function formatVideoDuration(duration, lang) {
 
   dialog.querySelector('.about-video__close').addEventListener('click', function (event) {
     uiSounds?.playUISound('press'); event.uiSoundHandled = true;
-    dialog.close();
+    closeAboutVideo();
   });
   document.addEventListener('click', function (event) {
     if (!event.fromMediaViewer && dialog.open && (event.target === dialog || !dialog.contains(event.target)) && !avatar.contains(event.target)) {
       if (!event.uiSoundHandled && !event.target.closest('a, button')) {
         uiSounds?.playUISound('press'); event.uiSoundHandled = true;
       }
-      dialog.close();
+      closeAboutVideo();
     }
   });
   document.addEventListener('keydown', function (event) {
     if (!event.fromMediaViewer && dialog.open && event.key === 'Escape') {
       if (!event.defaultPrevented) uiSounds?.playUISound('press');
       event.preventDefault();
-      dialog.close();
+      closeAboutVideo();
     }
   });
-  video.addEventListener('ended', function () { dialog.close(); });
+  video.addEventListener('ended', function () { closeAboutVideo(); });
   dialog.addEventListener('close', function () {
     video.pause();
     video.currentTime = 0;

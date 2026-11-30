@@ -45,13 +45,14 @@
   let caseClosing = false;
   function closeCaseDialog() {
     if (!dialog.open || caseClosing) return;
-    if (!sheetQuery.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // На телефоне панель уезжает вниз, на планшете/десктопе окно гаснет и сжимается.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       dialog.close();
       return;
     }
     caseClosing = true;
     dialog.classList.add('is-closing');
-    sheetBackdrop.classList.add('is-closing');
+    if (sheetQuery.matches) sheetBackdrop.classList.add('is-closing');
     let finished = false;
     const finish = () => {
       if (finished) return;

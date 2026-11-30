@@ -128,6 +128,12 @@
         media.src = media.dataset.previewSrc; delete media.dataset.previewSrc;
         // Запуск решает cases.js: беззвучные играют сами, со звуком — нет.
         if (window.applyVideoAutoplay) window.applyVideoAutoplay();
+        return;
+      }
+      // Ролик уже загружен, но был поставлен на паузу за пределами экрана:
+      // при возврате запускаем снова (звуковые не трогаем).
+      if (!media.dataset.autoplayBlocked && !document.hidden && !document.querySelector('.fancybox__container')) {
+        media.play().catch(() => {});
       }
     }
     const markScrolled = () => {

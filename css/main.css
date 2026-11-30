@@ -601,10 +601,12 @@ section {
 
 
 .avatar__caption {
-  margin-top: var(--space-1);
+  /* Как подписи кадров и артефактов: 12px и блок 24px. */
+  margin-top: var(--space-0);
+  min-height: 24px;
   color: var(--color-text-tertiary);
-  font-size: var(--fs-base);
-  line-height: var(--main-copy-line-height, var(--lh-compact));
+  font-size: 12px;
+  line-height: 24px;
   text-align: center;
 }
 
@@ -1284,6 +1286,35 @@ section {
     transform: translateY(-50%);
   }
 }
+/* Появление окна как в ОС: прозрачность 0 → 1 и масштаб 0.90 → 1.
+   Отдельные свойства opacity/scale не конфликтуют с центрирующим transform. */
+@keyframes overlay-in {
+  from { opacity: 0; scale: 0.9; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes overlay-out {
+  from { opacity: 1; scale: 1; }
+  to { opacity: 0; scale: 0.9; }
+}
+@media (min-width: 768px) {
+  .case-modal[open],
+  .about-video[open] {
+    animation: overlay-in var(--duration-long) ease both;
+  }
+  .case-modal.is-closing,
+  .about-video.is-closing {
+    animation: overlay-out var(--duration-normal) ease both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-modal[open],
+  .case-modal.is-closing,
+  .about-video[open],
+  .about-video.is-closing {
+    animation: none;
+  }
+}
+
 /* Ширина окна кейса повторяет колонку контента: 1024 → 1200 → 1440px.
    Ниже 1280 остаётся прежняя ширина из переменной. */
 @media (min-width: 1280px) {
@@ -1369,7 +1400,7 @@ section {
    Две колонки; при недостаточной ширине на мобильном автоматически остаётся одна. */
 .gallery-grid {
   columns: var(--gallery-column-min) 2;
-  column-gap: var(--space-3);
+  column-gap: var(--space-6);
 }
 .gallery-item {
   display: inline-block;
@@ -1768,6 +1799,8 @@ section {
 @media (min-width: 768px) {
   .case-modal__body {
     padding-inline: var(--article-media-padding);
+    /* Сверху столько же, сколько по краям; снизу остаётся прежний отступ. */
+    padding-top: var(--article-media-padding);
   }
   .case-modal__content > * {
     width: 100%;
