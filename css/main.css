@@ -1296,13 +1296,34 @@ section {
   from { opacity: 1; scale: 1; }
   to { opacity: 0; scale: 0.9; }
 }
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
 @media (min-width: 768px) {
-  .case-modal[open],
-  .about-video[open] {
+  .case-modal[open] {
     animation: overlay-in var(--duration-long) ease both;
   }
-  .case-modal.is-closing,
+  .case-modal.is-closing {
+    animation: overlay-out var(--duration-normal) ease both;
+  }
+  /* «Видео о себе»: гаснет всё окно, а масштабируется только ролик.
+     Если scale вешать на само окно, position: fixed внутри него начинает
+     считаться от окна, и плашка «Не забудьте включить звук» наезжает на видео. */
+  .about-video[open] {
+    animation: fade-in var(--duration-long) ease both;
+  }
   .about-video.is-closing {
+    animation: fade-out var(--duration-normal) ease both;
+  }
+  .about-video[open] .about-video__player {
+    animation: overlay-in var(--duration-long) ease both;
+  }
+  .about-video.is-closing .about-video__player {
     animation: overlay-out var(--duration-normal) ease both;
   }
 }
@@ -1310,7 +1331,9 @@ section {
   .case-modal[open],
   .case-modal.is-closing,
   .about-video[open],
-  .about-video.is-closing {
+  .about-video.is-closing,
+  .about-video[open] .about-video__player,
+  .about-video.is-closing .about-video__player {
     animation: none;
   }
 }
