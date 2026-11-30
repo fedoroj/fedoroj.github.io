@@ -1423,7 +1423,7 @@ section {
    Две колонки; при недостаточной ширине на мобильном автоматически остаётся одна. */
 .gallery-grid {
   columns: var(--gallery-column-min) 2;
-  column-gap: var(--space-6);
+  column-gap: var(--space-4);
 }
 .gallery-item {
   display: inline-block;

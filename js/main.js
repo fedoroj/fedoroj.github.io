@@ -551,7 +551,17 @@ document.addEventListener('click', function(event) {
   if (!anchor || event.fromMediaViewer || event.uiSoundHandled || event.defaultPrevented ||
       anchor.matches('[data-open-case], [aria-disabled="true"]') ||
       anchor.closest('.fancybox__container')) return;
-  var primary = anchor.matches('#telegramCTA, #cvCTA, #headerContactCTA, #headerCvCTA, .work-item__frame, .work-title, [data-fancybox]');
+  // У трёх кнопок первого экрана свои звуки (js/action-sounds.js).
+  var action = anchor.matches('#telegramCTA') ? 'landed'
+    : anchor.matches('#cvCTA') ? 'till'
+    : anchor.matches('#presentationCTA') ? 'perk'
+    : null;
+  if (action) {
+    window.actionSounds?.play(action);
+    event.uiSoundHandled = true;
+    return;
+  }
+  var primary = anchor.matches('#headerContactCTA, #headerCvCTA, .work-item__frame, .work-title, [data-fancybox]');
   uiSounds?.playUISound(primary ? 'tap' : 'click');
   event.uiSoundHandled = true;
 });
