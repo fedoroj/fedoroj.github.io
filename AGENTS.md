@@ -420,6 +420,10 @@ These decisions were made deliberately; do not roll them back:
   frame (it stays put on zoom); in a case article it is an `outline` on the
   file itself. No outline: case logos, avatar and about video, footer GIF and
   Fancybox.
+- **The "video about me" opens and closes with the same fade + scale at every
+  width**, phones included: the dialog fades, only the player scales, closing
+  waits for `animationend` before `dialog.close()`. Under
+  `prefers-reduced-motion` there is no animation and the dialog closes at once.
 - **The case dialog on tablet and desktop has a fixed height** (`100dvh − 64px`,
   `−128px` on tablet): loading, article and error do not change the dialog
   size. The skeleton follows the article order (media → title → text), and the

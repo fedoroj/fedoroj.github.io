@@ -1390,21 +1390,22 @@ section {
   .case-modal.is-closing {
     animation: overlay-out var(--duration-normal) ease both;
   }
-  /* «Видео о себе»: гаснет всё окно, а масштабируется только ролик.
-     Если scale вешать на само окно, position: fixed внутри него начинает
-     считаться от окна, и плашка «Не забудьте включить звук» наезжает на видео. */
-  .about-video[open] {
-    animation: fade-in var(--duration-long) ease;
-  }
-  .about-video.is-closing {
-    animation: fade-out var(--duration-normal) ease both;
-  }
-  .about-video[open] .about-video__player {
-    animation: overlay-in var(--duration-long) ease both;
-  }
-  .about-video.is-closing .about-video__player {
-    animation: overlay-out var(--duration-normal) ease both;
-  }
+}
+/* «Видео о себе»: одинаково на всех ширинах. Гаснет всё окно,
+   а масштабируется только ролик. Если scale вешать на само окно,
+   position: fixed внутри него начинает считаться от окна, и плашка
+   «Не забудьте включить звук» наезжает на видео. */
+.about-video[open] {
+  animation: fade-in var(--duration-long) ease;
+}
+.about-video.is-closing {
+  animation: fade-out var(--duration-normal) ease both;
+}
+.about-video[open] .about-video__player {
+  animation: overlay-in var(--duration-long) ease both;
+}
+.about-video.is-closing .about-video__player {
+  animation: overlay-out var(--duration-normal) ease both;
 }
 @media (prefers-reduced-motion: reduce) {
   .case-modal[open],

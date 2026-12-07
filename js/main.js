@@ -127,8 +127,7 @@ function formatVideoDuration(duration, lang) {
   // Закрытие окна видео: на планшете/десктопе fade + zoom, на телефоне сразу.
   function closeAboutVideo() {
     if (!dialog.open || dialog.classList.contains('is-closing')) return;
-    var animated = window.matchMedia('(min-width: 768px)').matches &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var animated = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!animated) { dialog.close(); return; }
     dialog.classList.add('is-closing');
     var finished = false;
