@@ -59,7 +59,7 @@
 
 | Поле | Русский | English |
 | --- | --- | --- |
-| Текст | Проектирую продукты для веба и&nbsp;мобильных: b2b, fintech, e-commerce, ai, messaging. 5+&nbsp;лет в&nbsp;продуктовом дизайне. Живу в&nbsp;Мск. Веду [тг-канал](https://t.me/fedoros) | I design web and mobile products: b2b, fintech, e-commerce, ai, messaging. 5+ years in product design. Based in Moscow. [Telegram channel](https://t.me/fedoros) author & curator |
+| Текст | Проектирую продукты для веба и&nbsp;мобильных: b2b, fintech, e&#8209;commerce, ai, messaging. 5+&nbsp;лет в&nbsp;продуктовом дизайне. Живу в&nbsp;Мск. Веду [тг-канал](https://t.me/fedoros) | I design web and mobile products: b2b, fintech, e&#8209;commerce, ai, messaging. 5+ years in product design. Based in Moscow. [Telegram channel](https://t.me/fedoros) author &&nbsp;curator |
 
 ## Статус
 
