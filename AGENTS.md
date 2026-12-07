@@ -414,7 +414,10 @@ These decisions were made deliberately; do not roll them back:
   desktop it runs only while the button is hovered or focused, on phones
   (`hover: none` / `pointer: coarse`) it runs by default while the button is on
   screen. The loop stops off-screen; `prefers-reduced-motion` disables the
-  canvas entirely. One canvas is added only to `#telegramCTA`. Layer order is
+  canvas entirely. Two buttons get it: the hero `#telegramCTA` and the compact
+  `#headerContactCTA` in the floating header (appears after the hero is
+  scrolled past). The compact one uses inset 4 and radius ×0.7 so the dust does
+  not turn into noise on a 32 px-tall button. Layer order is
   explicit: the gradient and inset shadow live on `.btn--brand-telegram::before`
   (`z-index: 0`), the canvas sits above them (`z-index: 1`), text and icon
   above the canvas (`z-index: 2`); the button has `isolation: isolate`. Do not
