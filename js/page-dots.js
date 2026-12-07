@@ -24,9 +24,10 @@
   }
 
   // Параметры эффекта. Точки очень тихие в покое и заметно ярче у курсора.
-  const GAP = 22;
+  // Шаг сетки и радиус точки — как в HeroDots на bencho.dev (20 и 0.75).
+  const GAP = 20;
   const REACH = 220;
-  const RADIUS = 0.9;
+  const RADIUS = 0.75;
   const PUSH = 8;
   const SPRING = (2 * Math.PI * 2.2) ** 2;
   const DAMPING = 2 * Math.sqrt(SPRING) * 0.6;
