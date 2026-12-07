@@ -718,26 +718,3 @@ touching JS if you keep the `site.md` structure and folder layout.
 | An edit landed in a look-alike folder | two directories with different Unicode dashes | check `pwd` and `git status` |
 | CI fails after a CSS/JS edit | `build_index.py` was not run | run the build and commit |
 | `git push` rejected | the owner pushed meanwhile | `git pull --rebase origin main`, then push |
-
-## 19. Glass header prototypes (temporary)
-
-Two mobile-header prototypes can be opened with a query flag; the default header
-is unchanged, so these URLs are safe to share for testing:
-
-- `?header=css` — layered CSS glass: stronger blur + saturation, tinted
-  gradients, inner top highlight and soft outer shadow. Works in every engine.
-- `?header=glassify` — `assets/vendor/glassify.js` (GlassiFy, MIT) with an SVG
-  displacement filter. It only loads in Chromium; Safari/Firefox fall back to the
-  default header because `backdrop-filter: url()` is not rendered there.
-
-Fallback to the current header (plain `blur(40px)`) also happens when
-`prefers-reduced-motion: reduce` is on, `hardwareConcurrency <= 4`,
-`deviceMemory <= 4`, `saveData` is set, or `?perf=low` is passed. The controller
-is `js/header-glass.js`, styles live in `css/layout.css` under
-`.site-header.is-glass-css` / `.is-glass-glassify`.
-
-After choosing a direction, make that variant the default, delete the query
-flag, the other variant and (if GlassiFy is not chosen) the vendored files.
-The avatar play control uses its own permanent CSS glass: `blur(10px)` +
-`saturate(180%)`, inner highlight and drop shadow.
-
