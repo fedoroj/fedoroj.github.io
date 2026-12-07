@@ -822,15 +822,19 @@ section {
 }
 
 .theme-switch {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
+  /* Сетка из одной ячейки: солнце и луна лежат друг на друге, чтобы
+     при переключении темы одна иконка вращалась и уходила, другая приходила
+     на её место без сдвига кнопки. */
+  display: grid;
+  place-items: center;
   cursor: var(--cursor-link);
   background: none;
   border: none;
   padding: var(--space-0);
   color: var(--color-text-primary);
+}
+.theme-switch .icon {
+  grid-area: 1 / 1;
 }
 
 .menu-toggle .icon,
@@ -2111,6 +2115,11 @@ section {
   display: none;
 }
 [data-theme="dark"] #sunIcon {
+  display: block;
+}
+/* На время анимации видны обе иконки: старая уходит, новая приходит. */
+.theme-switch.is-theme-switching #sunIcon,
+.theme-switch.is-theme-switching #moonIcon {
   display: block;
 }
 

@@ -381,6 +381,12 @@ These decisions were made deliberately; do not roll them back:
   The mobile menu chevron uses `assets/icons/chevron-down-13.svg` and
   `chevron-up-13.svg` directly (13 px); `chevron-up-20` / `chevron-down-20` are
   no longer used by the menu.
+- **Theme switch icons animate on toggle**: the outgoing icon rotates and
+  scales down while fading (200 ms), the incoming one rotates in and scales up
+  (320 ms, 60 ms delay), driven by the Web Animations API in `theme.js`. Both
+  icons sit in one grid cell, so the button never changes size; under
+  `prefers-reduced-motion` the swap is instant. Keep them stacked — switching
+  to flex would shift the layout during the animation.
 - **Avatar** — poster plus swap to the animation after loading.
 - **Card videos do not load before scroll.** While a card is far away a poster
   placeholder is shown; the clip is attached when the frame approaches the
