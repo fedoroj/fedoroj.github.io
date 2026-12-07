@@ -59,7 +59,7 @@
 
 | Поле | Русский | English |
 | --- | --- | --- |
-| Текст | Проектирую продукты для веба и&nbsp;мобильных: b2b, ai, fintech, e-commerce, messaging. 5+&nbsp;лет в&nbsp;продуктовом дизайне. Живу в&nbsp;Мск.<br>Веду [тг-канал](https://t.me/fedoros) | I design web and mobile products: b2b, ai, fintech, e-commerce, messaging. 5+ years in product design. Based in Moscow. [Telegram channel](https://t.me/fedoros) author & curator |
+| Текст | Проектирую продукты для веба и&nbsp;мобильных: b2b, fintech, e-commerce, ai, messaging. 5+&nbsp;лет в&nbsp;продуктовом дизайне. Живу в&nbsp;Мск. Веду [тг-канал](https://t.me/fedoros) | I design web and mobile products: b2b, fintech, e-commerce, ai, messaging. 5+ years in product design. Based in Moscow. [Telegram channel](https://t.me/fedoros) author & curator |
 
 ## Статус
 
@@ -386,10 +386,10 @@ At work I value things that work without explanation. I dislike pretension.
 | Компания RU | Компания EN | Роль RU | Роль EN | Период RU | Период EN | Логотип |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Паприка — студия интерфейсного дизайна](https://paprika.design/) | [Paprika Interface Agency](https://paprika.design/) | Дизайн-лид | Lead Designer | 2025 → 2026 | 2025 → 2026 | assets/logos/cedro.svg |
-| [Дизайнерс](https://dsgners.ru/) / [Медиа](https://media.dsgners.ru/) | [Dsgners](https://dsgners.ru/) / [Media](https://media.dsgners.ru/) | UX/UI дизайнер, проектно | UX/UI designer | 2024 → 2025 | 2024 → 2025 | assets/logos/dsgners.svg |
+| [Дизайнерс](https://dsgners.ru/) | [Dsgners](https://dsgners.ru/) | UX/UI дизайнер, проектно | UX/UI designer, project work | 2024 → 2025 | 2024 → 2025 | assets/logos/dsgners.svg |
 | [Cedro Agency](https://www.cedro.agency/) | [Cedro Agency](https://www.cedro.agency/) | Middle UX/UI дизайнер | Middle UX/UI designer | 2023 → 2025 | 2023 → 2025 | assets/logos/cedro.svg |
 | [Маркетплейс «Натали»](https://play.google.com/store/apps/details?id=ru.natali37.app&pcampaignid=web_share) | [Natali marketplace](https://play.google.com/store/apps/details?id=ru.natali37.app&pcampaignid=web_share) | Продуктовый дизайнер, аутстафф | Product designer, outstaffing | 2020 → 2023 | 2020 → 2023 | assets/logos/natali.svg |
-| [Маркетинговое агентство «Дрожжи»](https://drozzi.ru/) | [Drozhzhi marketing agency](https://drozzi.ru/) | Старший дизайнер | Senior designer | 2020 → 2023 | 2020 → 2023 | assets/logos/drozzi.svg |
+| [Дрожжи — маркетинговое агентство](https://drozzi.ru/) | [Drozzi marketing agency](https://drozzi.ru/) | Старший дизайнер | Senior designer | 2020 → 2023 | 2020 → 2023 | assets/logos/drozzi.svg |
 
 ### Инструменты RU
 
