@@ -357,19 +357,15 @@
 
 ### Вступление RU
 
-Весной и летом катаюсь на велосипеде и разбираю механизмы, в остальное время — спорт и длинные прогулки по Москве.
-Иногда снимаю на зеркалку, чаще просто хожу и смотрю на город.
+Продуктовый дизайнер с опытом 5+ лет: B2B, финтех, e-commerce, мессенджеры. Начинаю с задачи и ограничений, а не с картинки: разбираю сценарии, собираю прототипы, довожу интерфейс до продакшена и проверяю на реальных пользователях.
 
-Читаю английские мемы, чтобы не терять чувство юмора.
-В работе ценю, когда всё работает без объяснений. Не люблю пафос.
+Люблю сложные интерфейсы, где много данных и ролей: каталоги, кабинеты, заявки. Ценю ясность, короткие формулировки и решения, которые работают без объяснений. Не люблю пафос.
 
 ### Вступление EN
 
-In spring and summer I ride bikes and take mechanisms apart. Off-season means sport and long walks around Moscow.
-Sometimes I shoot with a DSLR, but mostly I just walk and look at the city.
+Product designer with 5+ years in B2B, fintech, e-commerce and messaging. I start from the task and constraints, not from a pretty screen: I map flows, build prototypes, ship the interface to production and test it with real users.
 
-I read English memes to keep my sense of humour.
-At work I value things that work without explanation. I dislike pretension.
+I like complex interfaces with lots of data and roles — catalogues, dashboards, request flows. I value clarity, short copy and solutions that work without explanation. I dislike pretension.
 
 ### Сводка
 
