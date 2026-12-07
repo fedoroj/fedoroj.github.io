@@ -808,6 +808,11 @@ section {
 
 /* Самостоятельный вариант кнопки. Цвета --back-to-top-* в variables.css. */
 .btn.back-to-top {
+  /* То же семейство, что outline-кнопки: прозрачная заливка и размытый фон
+     страницы под ней. Класс .btn--outline не добавляем — он перекрасил бы
+     кнопку в синий, а у «Наверх» своя палитра. */
+  -webkit-backdrop-filter: blur(var(--button-outline-blur));
+  backdrop-filter: blur(var(--button-outline-blur));
   --btn-bg: var(--back-to-top-bg);
   --btn-bg-hover: var(--back-to-top-bg-hover);
   --btn-text: var(--back-to-top-text);
