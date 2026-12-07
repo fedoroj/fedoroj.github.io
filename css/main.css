@@ -1038,9 +1038,15 @@ section {
 }
 .disclosure-toggle .icon {
   --icon-url: url("data:image/svg+xml,%3Csvg width=%2213%22 height=%2213%22 viewBox=%220 0 13 13%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath d=%22M10.209 4.11523C10.4042 3.91997 10.7208 3.91997 10.916 4.11523C11.1113 4.3105 11.1113 4.627 10.916 4.82227L6.85352 8.88477C6.65825 9.08003 6.34175 9.08003 6.14648 8.88477L2.08398 4.82227C1.88872 4.627 1.88872 4.3105 2.08398 4.11523C2.27925 3.91997 2.59575 3.91997 2.79102 4.11523L6.5 7.82422L10.209 4.11523Z%22 fill=%22black%22/%3E%3C/svg%3E");
+  transform-origin: center;
+  transition: transform var(--duration-short) ease;
 }
+/* Как у меню: один шеврон вниз, при раскрытии переворачивается на 180°. */
 .disclosure-toggle[aria-expanded="true"] .icon {
-  --icon-url: url("data:image/svg+xml,%3Csvg width=%2213%22 height=%2213%22 viewBox=%220 0 13 13%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath d=%22M2.79102 8.88477C2.59575 9.08003 2.27925 9.08003 2.08399 8.88477C1.88872 8.6895 1.88872 8.373 2.08399 8.17773L6.14648 4.11523C6.34175 3.91997 6.65825 3.91997 6.85352 4.11523L10.916 8.17773C11.1113 8.373 11.1113 8.6895 10.916 8.88477C10.7208 9.08003 10.4042 9.08003 10.209 8.88477L6.5 5.17578L2.79102 8.88477Z%22 fill=%22black%22/%3E%3C/svg%3E");
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .disclosure-toggle .icon { transition: none; }
 }
 .experience-list {
   margin-top: var(--space-4);

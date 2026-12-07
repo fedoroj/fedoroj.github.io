@@ -380,7 +380,9 @@ These decisions were made deliberately; do not roll them back:
   `.icon--moon` rules (`css/main.css`).
   The mobile menu uses only `assets/icons/chevron-down-13.svg` (13 px); when
   open it is flipped with `rotate(180deg)` and a short transform transition.
-  `chevron-up-13`, `chevron-up-20` and `chevron-down-20` are not used.
+  `chevron-up-13`, `chevron-up-20` and `chevron-down-20` are not used. The same
+  single-chevron flip (at every breakpoint) is used by `.disclosure-toggle`
+  ("Раскрыть / Свернуть инструменты").
 - **Theme switch icons animate on toggle**: the outgoing icon rotates and
   scales down while fading (200 ms), the incoming one rotates in and scales up
   (320 ms, 60 ms delay), driven by the Web Animations API in `theme.js`. Both
