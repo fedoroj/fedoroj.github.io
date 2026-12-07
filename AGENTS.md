@@ -389,7 +389,9 @@ These decisions were made deliberately; do not roll them back:
 - **Images from Markdown** get `loading="lazy"` automatically.
 - **Telegram button dust** (`js/telegram-particles.js`, canvas
   `.btn-particles`): 32 motes rise behind the button label at 1x speed, the
-  particle maths is taken from joipro (github.com/mishanaer/joipro, MIT). On
+  particle maths is taken from joipro (github.com/mishanaer/joipro, MIT). The
+  spawn inset is 6 px instead of joipro's 16: 16 is tuned for a 104 px banner
+  and on a 48 px button leaves dust only in a narrow strip around the text. On
   desktop it runs only while the button is hovered or focused, on phones
   (`hover: none` / `pointer: coarse`) it runs by default while the button is on
   screen. The loop stops off-screen; `prefers-reduced-motion` disables the

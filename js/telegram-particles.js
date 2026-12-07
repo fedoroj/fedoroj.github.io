@@ -25,7 +25,9 @@
   const COUNT = 32;
   const LIFE = 0.7;
   const PEAK = 0.55;
-  const INSET = 16;
+  // В joipro отступ 16 px рассчитан на баннер высотой 104 px. На кнопке
+  // высотой 48 px он оставлял бы частицы только узкой полосой у текста.
+  const INSET = 6;
   const SPEED_MIN = 3;
   const SPEED_RANGE = 7.8;
   const RADIUS_MIN = 0.45;
