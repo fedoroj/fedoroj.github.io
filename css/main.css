@@ -1336,8 +1336,12 @@ section {
   to { opacity: 0; }
 }
 @media (min-width: 768px) {
+  /* Без fill-mode: анимация прозрачности на самом окне оставляет его
+     композитным слоем, и тогда Chrome перестаёт размывать фон под крестиком
+     и плашкой подсказки. После окончания анимация снимается, стили
+     возвращаются к обычным — картинка та же, но blur снова работает. */
   .case-modal[open] {
-    animation: overlay-in var(--duration-long) ease both;
+    animation: overlay-in var(--duration-long) ease;
   }
   .case-modal.is-closing {
     animation: overlay-out var(--duration-normal) ease both;
@@ -1346,7 +1350,7 @@ section {
      Если scale вешать на само окно, position: fixed внутри него начинает
      считаться от окна, и плашка «Не забудьте включить звук» наезжает на видео. */
   .about-video[open] {
-    animation: fade-in var(--duration-long) ease both;
+    animation: fade-in var(--duration-long) ease;
   }
   .about-video.is-closing {
     animation: fade-out var(--duration-normal) ease both;
