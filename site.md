@@ -71,7 +71,7 @@
 
 | Кнопка | Русский | English | URL RU | URL EN |
 | --- | --- | --- | --- | --- |
-| Telegram | Связаться в TG | Say Hi | https://t.me/m/dcpu0cD_ODRi | https://t.me/fedoroj |
+| Telegram | Связаться в TG | Let's talk | https://t.me/m/dcpu0cD_ODRi | https://t.me/fedoroj |
 | CV | Скачать CV | Download CV | https://drive.google.com/file/d/1t0S-9hWYv82P5F95wZNEnu5YaRg6Q_QX/view?usp=sharing | |
 | Presentation | Смотреть презу | Presentation | https://www.figma.com/deck/ZrygjIh7arCYjHg3uDRCoL/Sergey-Fedorov-Product-Designer-2026?node-id=1-148&viewport=-109%2C-51%2C0.52&t=9gqaCkQOqA4VfU3f-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1 | |
 
