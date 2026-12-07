@@ -383,6 +383,11 @@ These decisions were made deliberately; do not roll them back:
   `chevron-up-13`, `chevron-up-20` and `chevron-down-20` are not used. The same
   single-chevron flip (at every breakpoint) is used by `.disclosure-toggle`
   ("Раскрыть / Свернуть инструменты").
+- **The tools block expands smoothly** at every breakpoint: `setToolsExpanded`
+  in `cases.js` animates the text height between the 3-line clamp and the full
+  content over 250 ms, keeping `line-clamp` off while collapsing so the text is
+  clipped rather than cut instantly. Under `prefers-reduced-motion` it switches
+  with no animation.
 - **Theme switch icons animate on toggle**: the outgoing icon rotates and
   scales down while fading (200 ms), the incoming one rotates in and scales up
   (320 ms, 60 ms delay), driven by the Web Animations API in `theme.js`. Both

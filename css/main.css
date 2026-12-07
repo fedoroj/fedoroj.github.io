@@ -1007,6 +1007,10 @@ section {
   line-clamp: var(--about-tools-lines);
   overflow: hidden;
   color: var(--color-text-secondary);
+  transition: height var(--duration-short) ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-tools-text { transition: none; }
 }
 .about-tools-text.is-expanded {
   display: block;

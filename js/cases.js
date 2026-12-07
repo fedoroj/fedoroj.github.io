@@ -552,6 +552,47 @@
     const lines = Number(getComputedStyle(text).getPropertyValue('--about-tools-lines'));
     toggle.hidden = text.scrollHeight <= parseFloat(getComputedStyle(text).lineHeight) * lines + 1;
   }
+  // Плавное раскрытие инструментов: высота едет от трёх строк к полному
+  // тексту, как у мобильного меню. Во время сворачивания line-clamp снимаем
+  // и возвращаем только в конце, иначе текст обрежется мгновенно.
+  function setToolsExpanded(toggle, text, expanded) {
+    toggle.setAttribute('aria-expanded', String(expanded));
+    const token = (text.toolsToken = (text.toolsToken || 0) + 1);
+    clearTimeout(text.toolsTimer);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      text.style.height = '';
+      text.classList.toggle('is-expanded', expanded);
+      return;
+    }
+    const finish = () => {
+      if (text.toolsToken !== token) return;
+      text.style.height = '';
+      if (!expanded) text.classList.remove('is-expanded');
+    };
+    text.toolsTimer = setTimeout(finish, 400);
+    text.addEventListener('transitionend', function handler(event) {
+      if (event.target !== text || event.propertyName !== 'height') return;
+      text.removeEventListener('transitionend', handler);
+      finish();
+    });
+    if (expanded) {
+      const from = text.getBoundingClientRect().height;
+      text.classList.add('is-expanded');
+      const to = text.getBoundingClientRect().height;
+      text.style.height = from + 'px';
+      void text.offsetHeight;
+      text.style.height = to + 'px';
+    } else {
+      const from = text.getBoundingClientRect().height;
+      text.classList.remove('is-expanded');
+      const to = text.getBoundingClientRect().height;
+      text.classList.add('is-expanded');
+      text.style.height = from + 'px';
+      void text.offsetHeight;
+      text.style.height = to + 'px';
+    }
+  }
   function aboutContent(data) {
     const fragment = document.createDocumentFragment();
     const makeRow = (label, value) => {
@@ -607,8 +648,7 @@
       const icon = element('span', 'icon icon--down'); icon.setAttribute('aria-hidden', 'true'); toggle.append(icon);
       toggle.addEventListener('click', event => {
         uiSounds?.playUISound('toggle'); event.uiSoundHandled = true;
-        const expanded = toggle.getAttribute('aria-expanded') !== 'true';
-        toggle.setAttribute('aria-expanded', String(expanded)); text.classList.toggle('is-expanded', expanded);
+        setToolsExpanded(toggle, text, toggle.getAttribute('aria-expanded') !== 'true');
       });
       tools.append(element('h2', 'about-heading', data.about['Заголовок инструментов']), text, toggle);
       fragment.append(tools);
