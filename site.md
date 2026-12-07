@@ -59,7 +59,7 @@
 
 | Поле | Русский | English |
 | --- | --- | --- |
-| Текст | Проектирую продукты для веба и&nbsp;мобильных: b2b, ai, fintech, e-commerce, messaging. 5+&nbsp;лет в&nbsp;продуктовом дизайне. Живу в&nbsp;Москве.<br>Веду [тг-канал](https://t.me/fedoros), пишу [статьи](https://dsgners.ru/fedorov) | I design web and mobile products: b2b, ai, fintech, e-commerce, messaging. 5+ years in product design. Based in Moscow. I run a [telegram channel](https://t.me/fedoros) and write [articles](https://dsgners.ru/fedorov) |
+| Текст | Проектирую продукты для веба и&nbsp;мобильных: b2b, ai, fintech, e-commerce, messaging. 5+&nbsp;лет в&nbsp;продуктовом дизайне. Живу в&nbsp;Москве.<br>Веду [тг-канал](https://t.me/fedoros) | I design web and mobile products: b2b, ai, fintech, e-commerce, messaging. 5+ years in product design. Based in Moscow. [Telegram channel](https://t.me/fedoros) author & curator |
 
 ## Статус
 
@@ -428,7 +428,6 @@ Asana, ClickUp, Notion, Bitrix24, Figma, FigJam, Miro, Framer, Tilda, Pen and pa
 | LINKEDIN | LINKEDIN | https://www.linkedin.com/in/fedoroj/ |
 | ТГ-КАНАЛ | TG-CHANNEL | https://t.me/fedoros |
 | PINTEREST | PINTEREST | https://www.pinterest.com/fedoroj |
-| DSGNERS | DSGNERS | https://dsgners.ru/fedorov |
 | X | X | https://x.com/fedoroj |
 
 ## Футер
