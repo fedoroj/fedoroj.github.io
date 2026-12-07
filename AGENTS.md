@@ -40,6 +40,7 @@ js/
   theme.js              theme by local time (runs before paint)
   page-enter.js         page entrance
   page-dots.js          background dot grid on canvas
+  telegram-particles.js dust on the Telegram button
   action-sounds.js      three sounds for the hero buttons
   ui-sounds.js          preset set from the sound skill (do not edit)
 assets/                 fonts, images, video, logos, preview, cursors, icons, vendor
@@ -386,6 +387,13 @@ These decisions were made deliberately; do not roll them back:
   the manifest.
 - **Case articles are prefetched** on hovering a case link (`prefetchCase`).
 - **Images from Markdown** get `loading="lazy"` automatically.
+- **Telegram button dust** (`js/telegram-particles.js`, canvas
+  `.btn-particles`): 32 motes rise behind the button label at 1x speed, the
+  particle maths is taken from joipro (github.com/mishanaer/joipro, MIT). On
+  desktop it runs only while the button is hovered or focused, on phones
+  (`hover: none` / `pointer: coarse`) it runs by default while the button is on
+  screen. The loop stops off-screen; `prefers-reduced-motion` disables the
+  canvas entirely. One canvas is added only to `#telegramCTA`.
 - **Background dot grid** (`js/page-dots.js`, canvas `.page-dots`): dots repel
   from the cursor and flash; a click sends a wave. While the cursor moves the
   grid is visible; when it stops for 0.45 s the dots fade out and stay
