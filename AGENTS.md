@@ -378,9 +378,9 @@ These decisions were made deliberately; do not roll them back:
   files `assets/icons/sun-20.svg` and `moon-20.svg` remain the source: if you
   change an icon, re-encode it into a data URI in the `.icon--sun` /
   `.icon--moon` rules (`css/main.css`).
-  The mobile menu chevron uses `assets/icons/chevron-down-13.svg` and
-  `chevron-up-13.svg` directly (13 px); `chevron-up-20` / `chevron-down-20` are
-  no longer used by the menu.
+  The mobile menu uses only `assets/icons/chevron-down-13.svg` (13 px); when
+  open it is flipped with `rotate(180deg)` and a short transform transition.
+  `chevron-up-13`, `chevron-up-20` and `chevron-down-20` are not used.
 - **Theme switch icons animate on toggle**: the outgoing icon rotates and
   scales down while fading (200 ms), the incoming one rotates in and scales up
   (320 ms, 60 ms delay), driven by the Web Animations API in `theme.js`. Both

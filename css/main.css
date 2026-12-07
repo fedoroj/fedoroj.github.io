@@ -795,9 +795,11 @@ section {
 }
 .menu-toggle .menu-toggle__chevron {
   --icon-url: url("../assets/icons/chevron-down-13.svg");
+  transform-origin: center;
+  transition: transform var(--duration-short) ease;
 }
 .menu-toggle[aria-expanded="true"] .menu-toggle__chevron {
-  --icon-url: url("../assets/icons/chevron-up-13.svg");
+  transform: rotate(180deg);
 }
 /* Вне плавающей шапки переключателям не нужна размытая подложка. */
 .site-header .header-outline {
@@ -847,6 +849,9 @@ section {
 .menu-toggle .menu-toggle__chevron {
   width: 13px;
   height: 13px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle .menu-toggle__chevron { transition: none; }
 }
 
 /* Размер только стрелки «Наверх», не ссылок и обложек. */
