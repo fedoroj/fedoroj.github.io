@@ -1,122 +1,131 @@
-# AGENTS.md — правила работы с сайтом-портфолио
+# AGENTS.md — rules for the portfolio site
 
-Файл для агентов и для себя. Описывает, как устроен сайт, что можно менять
-автоматически, а что только руками.
+This file is for agents and for the owner. It explains how the site is built,
+what may be changed automatically and what only by hand.
 
-## 1. Что это за проект
+It is written in English on purpose: agents read it on every session, and
+English costs fewer tokens than Russian. Site copy and `site.md` keys stay in
+Russian; they are always quoted in code spans and must be used exactly as is.
 
-Статический сайт без сборщика, фреймворков и зависимостей: чистые HTML, CSS, JS.
-Хостинг — GitHub Pages, репозиторий `fedoroj/fedoroj.github.io`, ветка `main`,
-публикуется из корня. Адрес: **https://fedoroj.github.io/**
+## 1. What this project is
 
-Ключевое разделение, которое нельзя нарушать:
+A static site with no bundler, frameworks or dependencies: plain HTML, CSS and
+JS. Hosting — GitHub Pages, repository `fedoroj/fedoroj.github.io`, branch
+`main`, published from the root. URL: **https://fedoroj.github.io/**
 
-| Слой | Файлы | Кто меняет |
+The key separation that must not be broken:
+
+| Layer | Files | Who changes it |
 | --- | --- | --- |
-| Код | `css/*.css`, `js/*.js` | агент, только по явной задаче |
-| Контент | `site.md`, `cases/*/*.md`, `assets/**` | агент (кейсы) и владелец (остальное) |
+| Code | `css/*.css`, `js/*.js` | agent, only on an explicit task |
+| Content | `site.md`, `cases/*/*.md`, `assets/**` | agent (cases) and owner (the rest) |
 
-Контент **никогда** не встраивается в код. Он читается в рантайме по путям,
-которые указаны в `site.md`. Поэтому добавление кейса не требует правок JS/CSS.
+Content is **never** embedded in code. It is read at runtime from the paths
+listed in `site.md`. That is why adding a case requires no JS/CSS changes.
 
-## 2. Структура
+## 2. Structure
 
 ```
-index.html              оболочка страницы, подключает css и js
-404.html                страховочная страница для несуществующих адресов
-site.md                 контент главной: тексты, пути к медиа, список кейсов
+index.html              page shell, loads css and js
+404.html                fallback page for unknown addresses
+site.md                 home content: texts, media paths, list of cases
 cases/<slug>/
-  <slug>-case.md        статья кейса
-  assets/               ассеты кейса (относительные пути в md)
+  <slug>-case.md        case article
+  assets/               case assets (relative paths in md)
 css/                    reset, variables, base, layout, main
 js/
-  content-state.js      загрузка site.md, скелетоны, ленивые медиа
-  cases.js              разбор контента, карточки, окно кейса, просмотрщик
-  main.js               меню, якоря, тема и язык, видео о себе, Fancybox
-  theme.js              тема по местному времени (стоит до отрисовки)
-  page-enter.js         появление страницы
-  page-dots.js          фоновая сетка точек на canvas
-  action-sounds.js      три звука кнопок первого экрана
-  ui-sounds.js          набор пресетов скилла sound (не менять)
+  content-state.js      loads site.md, skeletons, lazy media
+  cases.js              parses content, cards, case dialog, media viewer
+  main.js               menu, anchors, theme and language, about video, Fancybox
+  theme.js              theme by local time (runs before paint)
+  page-enter.js         page entrance
+  page-dots.js          background dot grid on canvas
+  action-sounds.js      three sounds for the hero buttons
+  ui-sounds.js          preset set from the sound skill (do not edit)
 assets/                 fonts, images, video, logos, preview, cursors, icons, vendor
-build_index.py          версии css/js/шрифтов + Open Graph из site.md
-subset_fonts.py         пересборка подмножеств шрифтов
-scripts/check_site.py   проверки перед публикацией (запускаются в CI)
-.github/workflows/      CI: проверки на каждый пуш
+build_index.py          css/js/font versions + Open Graph from site.md
+subset_fonts.py         rebuilds font subsets
+scripts/check_site.py   pre-publish checks (run in CI)
+.github/workflows/      CI on every push
 ```
 
-## 3. site.md — простая CMS
+## 3. site.md — a simple CMS
 
-`site.md` — единственное место, где меняются тексты главной и пути к файлам.
-Это обычный Markdown с таблицами. Каждая строка таблицы — поле.
+`site.md` is the only place where home texts and file paths are edited. It is
+plain Markdown with tables. Every table row is a field.
 
-- **Тексты задаются парой RU | EN.** Пустой English означает «взять русский».
-- **Тексты и типографика правятся только в `site.md` и `cases/*.md`**, не в коде.
-- В текстах стоят **неразрывные пробелы** (U+00A0) перед длинным тире и после
-  коротких предлогов, неразрывный дефис в `QR‑код`, среднее тире в диапазонах.
-  Это не случайные символы: при правках сохраняйте их, иначе поедут переносы.
-- **На десктопе (≥1025px) у страницы увеличенные боковые отступы**:
-  `16 + --side-controls-width (75px) + 16 = 107px`. Это место под фиксированное
-  боковое меню слева и переключатели языка/темы справа. Меняете ширину меню —
-  меняйте `--side-controls-width` в `variables.css`. Ниже 1025px шапка
-  плавающая, там обычные 16px.
-- **От 1280px** поля `--page-padding-wide` (116px), а ширина контента
-  ограничена токенами `--content-max-1280` (1024px), `--content-max-1440`
-  (1200px) и `--content-max-1920` (1440px). Ограничение стоит на `main`,
-  поэтому `full` у карточек равен этой колонке, а не ширине окна.
-- **Пути к медиа** — локальные (`assets/images/...`) или полные HTTPS.
-- Пути с компьютера (`/Users/...`) при публикации не работают.
+- **Texts are a pair `Русский | English`.** An empty English cell means "use
+  Russian".
+- **Copy and typography are edited only in `site.md` and `cases/*.md`**, never
+  in code.
+- Texts contain **non-breaking spaces** (U+00A0) before long dashes and after
+  short prepositions, a non-breaking hyphen in `QR‑код`, and en dashes in
+  ranges. These are not random characters: keep them when editing, or line
+  breaks will break.
+- **On desktop (≥1025px) the page has wider side padding**:
+  `16 + --side-controls-width (75px) + 16 = 107px`. This is the space for the
+  fixed side menu on the left and the language/theme switches on the right.
+  If you change the menu width, change `--side-controls-width` in
+  `variables.css`. Below 1025px the header floats and the padding is 16px.
+- **From 1280px** the page uses `--page-padding-wide` (116px) and the content
+  width is capped by `--content-max-1280` (1024px), `--content-max-1440`
+  (1200px) and `--content-max-1920` (1440px). The cap sits on `main`, so a
+  `full` card equals that column, not the window width.
+- **Media paths** are local (`assets/images/...`) or full HTTPS URLs.
+- Absolute paths (`/Users/...`) do not work after publishing.
 
-Основные разделы: `Главный заголовок`, `Аватарка`, `Описание`, `Статус`,
-`Кнопки`, `Работы` (+ блоки `### Кейс: ...`), `Архив`, `Галерея`, `Артефакты`,
-`Обо мне`, `Публикации`, `Контакты`, `Подвал`, `Настройки вкладки`.
+Main sections: `Главный заголовок`, `Аватарка`, `Описание`, `Статус`,
+`Кнопки`, `Работы` (+ `### Кейс: ...` blocks), `Архивное`, `Дизайн-артефакты`,
+`Обо мне`, `Публикации`, `Контакты`, `Футер`, `Настройки вкладки`.
 
-### 3.1. Аватарка и постер
+### 3.1. Avatar and poster
 
-| Параметр | Значение |
+| Parameter | Value |
 | --- | --- |
-| Превью | `assets/images/greeting-serge-gif.gif` |
-| Постер | `assets/images/greeting-serge-poster.jpg` |
-| Тип превью | `auto` |
+| `Превью` | `assets/images/greeting-serge-gif.gif` |
+| `Постер` | `assets/images/greeting-serge-poster.jpg` |
+| `Тип превью` | `auto` |
 
-`Постер` — необязательный статичный кадр (первый кадр анимации). Он показывается
-мгновенно, а GIF подменяет его после загрузки. Это сделано потому, что аватарка
-весит ~850 КБ и без постера задерживает первый экран.
+`Постер` is an optional static frame (the first frame of the animation). It is
+shown instantly, and the GIF replaces it once loaded. This exists because the
+avatar weighs ~850 KB and without a poster delays the first screen.
 
-- Форматы постера: **только `.jpg` / `.jpeg` / `.png`**.
-- Постер должен быть **первым кадром** GIF, иначе при подмене будет заметный
-  скачок. Если первый кадр с фоном — `.jpg`, если прозрачный — `.png`.
-- Поле пустое или превью — видео → постер не используется.
+- Poster formats: **only `.jpg` / `.jpeg` / `.png`**.
+- The poster must be the **first frame** of the GIF, otherwise the swap is
+  visibly jarring. If the first frame has a background, use `.jpg`; if it is
+  transparent, use `.png`.
+- If the field is empty, or the preview is a video, no poster is used.
 
-### 3.2. Имена разделов — это ключи, а не оформление
+### 3.2. Section names are keys, not decoration
 
-`js/cases.js` находит блоки по точному тексту заголовка. Переименовали
-`## Архивное` в `## Архив` — раздел просто исчезнет, ошибки не будет.
-Порядок разделов свободный, порядок таблиц внутри кейса тоже: таблицы ищутся
-по шапке (`Параметр`, `Медиа`, `URL RU`). А вот заголовки и названия полей
-менять нельзя.
+`js/cases.js` finds blocks by the exact heading text. Rename `## Архивное` to
+`## Архив` and the section simply disappears, with no error. Section order is
+free, and so is table order inside a case: tables are found by their header
+(`Параметр`, `Медиа`, `URL RU`). Headings and field names, however, must not be
+changed.
 
-Обязательные ключи `site.md`:
+Required `site.md` keys:
 
-- `## Настройки вкладки`, `## Курсоры`, `## Навигация`
-- `## Главный заголовок` (поля `Имя`, `Подзаголовок`), `## Аватарка`,
-  `## Описание`, `## Статус`, `## Кнопки` (строки `Telegram` и `CV`
-  обязательны), `## Окно кейса`
-- `## Работы` и блоки `### Кейс: <slug>`
-- `## Архивное` (не «Архив») и блоки `### Архив: <slug>`
+- `## Настройки вкладки` (tab settings), `## Курсоры` (cursors),
+  `## Навигация` (navigation)
+- `## Главный заголовок` (hero; fields `Имя`, `Подзаголовок`), `## Аватарка`,
+  `## Описание`, `## Статус`, `## Кнопки` (rows `Telegram` and `CV` are
+  required), `## Окно кейса`
+- `## Работы` and `### Кейс: <slug>` blocks
+- `## Архивное` (not `## Архив`) and `### Архив: <slug>` blocks
 - `## Дизайн-артефакты`
-- `## Обо мне` плюс `### Вступление RU` / `### Вступление EN`,
+- `## Обо мне` plus `### Вступление RU` / `### Вступление EN`,
   `### Сводка`, `### Опыт работы`, `### Инструменты RU` / `### Инструменты EN`
 - `## Публикации`, `## Контакты`, `## Футер`
-- `## Уведомления` и `## Состояния контента` — тексты тостов, загрузки и ошибок
-- `## Инструкция` — тот самый текст «как устроен сайт» внизу страницы
+- `## Уведомления` and `## Состояния контента` — toast, loading and error copy
+- `## Инструкция` — the "how the site works" text at the bottom of the page
 
-## 4. Как добавить или обновить кейс
+## 4. Adding or updating a case
 
-Кейсы — зона агентов. Владелец вручную правит только аватарку, видео о себе,
-CV, контакты и тексты главной.
+Cases are the agent's zone. The owner manually edits only the avatar, the
+about video, the CV, contacts and home copy.
 
-### Шаг 1. Папка кейса
+### Step 1. Case folder
 
 ```
 cases/<slug>/
@@ -126,30 +135,31 @@ cases/<slug>/
   ...
 ```
 
-`<slug>` — латиница, цифры, дефисы, без пробелов. Внутри `md` пути
-**относительные**: `assets/cover.jpg`, `assets/demo.mp4`.
+`<slug>` is Latin letters, digits and hyphens, no spaces. Inside the `md` file
+paths are **relative**: `assets/cover.jpg`, `assets/demo.mp4`.
 
-### Шаг 2. Статья
+### Step 2. Article
 
-Обычный Markdown. **Первым идёт изображение обложки, только потом `# Название`** —
-кейс открывается с картинки. Дальше `##` разделы.
-Изображения — `![alt](assets/cover.jpg "Подпись")` (подпись становится `figcaption`),
-видео — `![](assets/demo.mp4)` (станет `<video controls>`, автоплея нет).
+Plain Markdown. **The cover image comes first, then `# Title`** — a case opens
+with a picture. After that come `##` sections.
+Images — `![alt](assets/cover.jpg "Caption")` (the caption becomes
+`figcaption`); video — `![](assets/demo.mp4)` (rendered as `<video controls>`,
+no autoplay).
 
-**Первое медиа статьи должно совпадать с полем `Медиа` карточки в `site.md`**:
-модалка открывается тем же кадром или видео, что и карточка, и **без подписи**.
-Ссылайтесь на общий файл относительным путём от папки кейса, например
-`![](../../assets/images/cases/case_21_9.jpg)`. Если поменяли медиа карточки —
-поправьте первую строку статьи.
+**The first media of the article must match the card's `Медиа` field in
+`site.md`**: the dialog opens with the same frame or video as the card, and
+**without a caption**. Link a shared file by a relative path from the case
+folder, for example `![](../../assets/images/cases/case_21_9.jpg)`. If you
+change the card media, update the first line of the article too.
 
-Статьи архива (`### Архив:` в `site.md`) — исключение: там **только медиа**
-с подписями, заголовок и короткий подзаголовок одной строкой. Никаких абзацев
-текста: архив открывается как галерея. Языковые блоки `## Русский` / `## English`
-в архивных файлах обязательны — по ним статья делится на языки.
+Archive articles (`### Архив:` in `site.md`) are an exception: **media only**
+with captions, a title and a one-line subtitle. No paragraphs of text: an
+archive opens as a gallery. Language blocks `## Русский` / `## English` are
+mandatory in archive files — the article is split by them.
 
-### Шаг 3. Блок в site.md
+### Step 3. Block in site.md
 
-Добавляется внутрь раздела `## Работы`, порядок блоков = порядок карточек:
+Added inside `## Работы`; block order equals card order:
 
 ```markdown
 ### Кейс: <slug>
@@ -182,468 +192,488 @@ cases/<slug>/
 | cases/<slug>/assets/process.jpg | Схема сценария | Flow map | 980 | | |
 ```
 
-`Медиа для мобильных` и `Тип для мобильных` — необязательная версия кадра для
-телефона (до 767 px включительно). Так делается отдельный кроп, например 3:4
-вместо 16:9. Пусто — используется основной файл. Грузится только та версия,
-которая соответствует текущей ширине окна.
+Table headers and field names in this example are literal `site.md` keys; do
+not translate them.
 
-Обязательные таблицы: поля карточки, параметры, ссылки (минимум одна строка).
-Таблица «Галерея» необязательна. Пустые ячейки допустимы.
+`Медиа для мобильных` and `Тип для мобильных` are an optional phone version of
+a frame (up to 767 px inclusive). This is how a separate crop is made, for
+example 3:4 instead of 16:9. Empty means the main file is used. Only the
+version matching the current window width is loaded.
 
-Карточка — мини-сторителлинг: название, год, описание, теги и ссылки сверху,
-под ними картинки друг за другом, без бенто-сетки. Первая строка «Галереи» —
-обложка карточки (старое поле `Медиа` поддерживается только для блоков без
-галереи). Всего до 6 картинок вместе с обложкой — следит `check_site.py`;
-в статье кейса ограничений нет.
+Required tables: card fields, parameters, links (at least one row). The
+"Галерея" table is optional. Empty cells are allowed.
 
-Клик по картинке или видео открывает просмотрщик, листание ограничено кадрами
-одного кейса. Модалку статьи открывают **только ссылки**: название и строки
-таблицы ссылок. Подпись в карточке показывается одной строкой по центру,
-поэтому пишите её коротко; полный текст виден в просмотрщике.
+A card is mini-storytelling: title, year, description, tags and links on top,
+then images one after another, no bento grid. The first row of "Галерея" is the
+card cover (the old `Медиа` field is supported only for blocks without a
+gallery). Up to 6 images including the cover — `check_site.py` enforces this;
+case articles have no limit.
 
-`Ширина` — `full`, `min` (440 px) или число пикселей; у разных кадров может
-отличаться, пустая ячейка берёт ширину обложки.
+Clicking an image or video opens the viewer; paging is limited to the frames of
+one case. The article dialog is opened **only by links**: the title and rows of
+the links table. A card caption is shown on one centred line, so keep it short;
+the full text is visible in the viewer.
 
-`Логотип` и `Ссылка логотипа` — иконка приложения 48×48 над названием карточки
-и адрес, куда ведёт клик (пустой адрес — иконка без ссылки). `Стиль тегов`:
-пусто — цветные плашки, `neutral` — контурные с серым текстом.
+`Ширина` is `full`, `min` (440 px) or a pixel count; frames may differ, and an
+empty cell inherits the cover width.
 
-Порядок внутри карточки: иконка, название с годом, описание, ссылки, теги,
-затем кадры. От шапки «Работы» до карточек и между карточками — 108 px
-(`--works-gap`), от текста до первого кадра — 48 px на десктопе и 24 px на
-телефоне. Подпись кадра — 12 px, блок подписи всегда 24 px, даже если подписи
-нет; то же у артефактов.
+`Логотип` and `Ссылка логотипа` are a 48×48 app icon above the card title and
+the address it links to (empty address — icon without a link). `Стиль тегов`:
+empty — coloured chips, `neutral` — outlined with grey text.
 
-Пути в таблицах карточки считаются от корня сайта (`cases/<slug>/assets/...`),
-в самой статье — от папки статьи (`assets/...`).
+Order inside a card: icon, title with year, description, links, tags, then
+frames. From the "Работы" heading to the cards and between cards — 108 px
+(`--works-gap`); from text to the first frame — 48 px on desktop and 24 px on
+phones. Frame caption — 12 px, the caption block is always 24 px even when
+there is no caption; the same applies to artifacts.
+
+Paths in card tables are relative to the site root
+(`cases/<slug>/assets/...`); in the article itself, relative to the article
+folder (`assets/...`).
 
 - `Цвета тегов`: `red, orange, amber, yellow, lime, green, teal, cyan, blue,
-  indigo, violet, purple, pink, brown, gray`. Несколько — через `;`.
-- `Тип`: `auto` (видео по `.mp4`/`.webm`, остальное — картинка), либо явно
-  `image`, `gif`, `video`. Нужен для URL без расширения.
-- `Ширина`: `full`, `min` или число в пикселях.
-- `URL EN`: если пусто, английская версия показывает русский файл.
+  indigo, violet, purple, pink, brown, gray`. Separate multiple values with `;`.
+- `Тип`: `auto` (video by `.mp4`/`.webm`, everything else is an image), or an
+  explicit `image`, `gif`, `video`. Needed for URLs without an extension.
+- `Ширина`: `full`, `min` or a pixel count.
+- `URL EN`: when empty, the English version shows the Russian file.
 
-### Шаг 4. Проверка
+### Step 4. Check
 
-- размеры медиа — по лимитам из раздела 6;
-- открыть сайт локально (двойной клик по `Запустить сайт.command`);
-- убедиться, что карточка и статья открываются, картинки на месте.
+- media sizes follow the limits in section 6;
+- open the site locally (double-click `Запустить сайт.command`);
+- make sure the card and the article open and images are in place.
 
-Код при этом **не меняется**. Сборку запускать не нужно.
+No code changes are needed. No build is needed.
 
-### 4.1. Окно кейса и его закрытие
+### 4.1. Case dialog and closing
 
-На телефоне кейс открывается как bottom sheet: панель выезжает снизу вверх,
-а при закрытии **уезжает вниз** (`case-sheet-out` в `main.css`). Анимацию
-запускает `closeCaseDialog()` в `js/cases.js`: ставит класс `is-closing`,
-ждёт `animationend` и только потом вызывает `dialog.close()`.
+On phones a case opens as a bottom sheet: the panel slides up, and on close it
+**slides down** (`case-sheet-out` in `main.css`). The animation is started by
+`closeCaseDialog()` in `js/cases.js`: it adds the `is-closing` class, waits for
+`animationend` and only then calls `dialog.close()`.
 
-Поэтому **вызывать `dialog.close()` напрямую нельзя** — окно захлопнется без
-анимации. Все точки закрытия (кнопка «Закрыть», клик вне окна, Escape, свайп
-вниз) идут через `closeCaseDialog()`. Свайп по полоске вверху панели работает
-при любом скролле статьи; свайп по самой статье — только когда она в начале. На планшете и десктопе окно закрывается
-мгновенно, выезда там нет.
+That is why **you must not call `dialog.close()` directly** — the dialog would
+slam shut without animation. Every close path (the "Закрыть" button, a click
+outside, Escape, swipe down) goes through `closeCaseDialog()`. Swiping the strip
+at the top of the panel works at any article scroll position; swiping the
+article itself works only when it is at the top. On tablets and desktops the
+dialog closes instantly; there is no slide there.
 
-Размер наборного текста в статьях — токен `--article-font-size` (`14px`),
-он же действует на таблицы внутри кейса.
+Article body text size is the `--article-font-size` token (`14px`); it also
+applies to tables inside a case.
 
-## 5. marked.min.js — как работает
+## 5. marked.min.js — how it works
 
-`assets/vendor/marked.min.js` — вендорная библиотека **marked v12.0.2**
-(MIT), парсер Markdown в браузере. Это **не контент**, а библиотека.
+`assets/vendor/marked.min.js` is the vendored **marked v12.0.2** (MIT)
+library, a Markdown parser for the browser. It is **not content**, it is a
+library.
 
-- Подключена обычным `<script>` в `index.html` и создаёт **глобальный `marked`**.
-- `js/cases.js` использует `marked.lexer`, `marked.parse`, `marked.parseInline`
-  и собственный `marked.Renderer`.
-- Порядок скриптов важен: marked подключается **до** `js/cases.js`.
-- Не переименовывать, не переносить, не бандлить и не оборачивать в модуль:
-  файл уже минифицирован, выгода от объединения нулевая, а глобальный
-  `marked` сломается.
-- Обновление версии = замена файла; после этого запустить `python3 build_index.py`.
+- Loaded by a plain `<script>` in `index.html`; it creates a **global
+  `marked`**.
+- `js/cases.js` uses `marked.lexer`, `marked.parse`, `marked.parseInline` and
+  its own `marked.Renderer`.
+- Script order matters: marked is loaded **before** `js/cases.js`.
+- Do not rename, move, bundle or wrap it in a module: the file is already
+  minified, merging gains nothing and the global `marked` would break.
+- Updating the version means replacing the file; afterwards run
+  `python3 build_index.py`.
 
-### Санитизация
+### Sanitization
 
-После парсинга HTML фильтруется (`markdownFragment` в `js/cases.js`):
+After parsing, HTML is filtered (`markdownFragment` in `js/cases.js`):
 
-- разрешены только: `P BR HR STRONG EM DEL A IMG H1-H6 UL OL LI BLOCKQUOTE
+- allowed tags only: `P BR HR STRONG EM DEL A IMG H1-H6 UL OL LI BLOCKQUOTE
   PRE CODE TABLE THEAD TBODY TR TH TD FIGURE FIGCAPTION VIDEO SOURCE`;
-- все атрибуты снимаются, кроме обработанных вручную: `href`, `src`, `alt`,
-  `title`, `poster`, `start`;
-- `style`, `class`, `id`, `onclick` и прочие атрибуты, `<script>`, `<iframe>`,
-  `<svg>` вырезаются, неизвестные теги удаляются вместе с содержимым.
+- all attributes are stripped except those handled manually: `href`, `src`,
+  `alt`, `title`, `poster`, `start`;
+- `style`, `class`, `id`, `onclick` and other attributes, `<script>`,
+  `<iframe>`, `<svg>` are removed; unknown tags are dropped with their content.
 
-Отсюда правило: в статьях **нельзя** рассчитывать на inline-стили, классы,
-`<div>`-вёрстку и встраиваемые виджеты. Только обычный Markdown.
+Hence the rule: in articles you **cannot** rely on inline styles, classes,
+`<div>` layout or embedded widgets. Plain Markdown only.
 
-## 6. Медиа: форматы и лимиты
+## 6. Media: formats and limits
 
-Разрешены: **jpeg, png, gif, mp4, webm**. Формат **WebP не используется** —
-решение владельца, не предлагать и не добавлять.
+Allowed: **jpeg, png, gif, mp4, webm**. **WebP is not used** — an owner
+decision; do not suggest or add it.
 
-| Тип | Лимит | Комментарий |
+| Type | Limit | Comment |
 | --- | --- | --- |
-| JPG | ширина ≤ 1400 px, 150–250 КБ | основной формат фото и обложек |
-| PNG | только если нужна прозрачность | иначе переводить в JPG |
-| GIF | ≤ 500 КБ | короткие циклы; GIF плохо сжимается |
-| MP4 | 720p, ≤ 10 МБ, `+faststart` | основной формат видео |
-| WebM | ≤ 10 МБ | альтернатива MP4 |
+| JPG | width ≤ 1400 px, 150–250 KB | main format for photos and covers |
+| PNG | only when transparency is needed | otherwise convert to JPG |
+| GIF | ≤ 500 KB | short loops; GIF compresses poorly |
+| MP4 | 720p, ≤ 10 MB, `+faststart` | main video format |
+| WebM | ≤ 10 MB | alternative to MP4 |
 
-- **Автопроигрывание видео зависит от звуковой дорожки.** Без дорожки ролик
-  играет сам, с дорожкой — только по действию пользователя. Список готовит
-  `build_index.py` через `ffprobe` в `assets/video/audio-manifest.json`:
-  `audio` и `duration` (длительность показывает кнопка у аватарки, не загружая
-  файл). Громкость не оценивается, важен сам факт наличия дорожки. Та же
-  сборка достаёт первый кадр в `<имя>-poster.jpg` рядом с роликом — это
-  заглушка карточки, пока видео не загрузилось. После добавления или замены
-  видео запустите сборку: иначе новый файл попадёт в «со звуком», а постера
-  не будет и `check_site.py` упадёт.
-- **Размеры всех медиа лежат в том же манифесте** (`width`, `height`).
-  Благодаря им скелетон загрузки сразу совпадает с будущей картинкой или
-  роликом, а вёрстка не прыгает. Обновляется той же сборкой; если картинку
-  заменили, запустите `build_index.py`.
-  В просмотрщике кадров ролик стартует сразу при открытии, но без звука: звук
-  включает пользователь кнопкой в плеере. При листании ролик ставится на паузу.
-- Имена файлов — латиница, цифры, дефисы. Без пробелов и кириллицы.
-- Замена файла **с тем же именем** — рабочий способ обновить медиа.
-  Кэш GitHub Pages — 10 минут, столько может показываться старая версия.
-- Одинаковые файлы лучше не дублировать по папкам, но если кейс самодостаточен —
-  дубликат допустим.
-- Тяжёлое видео и GIF проверять после заливки: `du -sh` и вес конкретного файла.
+- **Video autoplay depends on the audio track.** Without a track the clip plays
+  by itself; with a track only after a user action. `build_index.py` prepares
+  the list via `ffprobe` in `assets/video/audio-manifest.json`: `audio` and
+  `duration` (the avatar button shows the duration without loading the file).
+  Loudness is not evaluated; only the presence of a track matters. The same
+  build extracts the first frame into `<name>-poster.jpg` next to the clip —
+  a card placeholder until the video loads. After adding or replacing a video,
+  run the build: otherwise the new file is treated as having sound, no poster
+  exists, and `check_site.py` fails.
+- **All media sizes live in the same manifest** (`width`, `height`). Thanks to
+  them the loading skeleton matches the future image or clip immediately and
+  the layout does not jump. Updated by the same build; if you replaced an
+  image, run `build_index.py`.
+  In the frame viewer a clip starts immediately on open but muted: the user
+  enables sound with a player button. On paging, the clip is paused.
+- File names: Latin letters, digits, hyphens. No spaces or Cyrillic.
+- Replacing a file **under the same name** is a working way to update media.
+  GitHub Pages cache is 10 minutes; the old version may be served that long.
+- Avoid duplicating identical files across folders, but if a case must be
+  self-contained, a duplicate is acceptable.
+- Check heavy video and GIF after upload: `du -sh` and the size of the
+  specific file.
 
-## 7. Темы (светлая и тёмная)
+## 7. Themes (light and dark)
 
-Сайт имеет две темы: `body[data-theme="light"]` и `body[data-theme="dark"]`,
-переключение — `js/theme.js`, выбор запоминается.
+The site has two themes: `body[data-theme="light"]` and `body[data-theme="dark"]`.
+Switching is handled by `js/theme.js`, and the choice is remembered.
 
-- Любые новые медиа проверять **в обеих темах**: прозрачные PNG/GIF должны
-  читаться на светлом и на тёмном фоне.
-- Не вшивать белый или чёрный фон в прозрачные ассеты.
-- Скриншоты интерфейсов, светлые макеты — на тёмной теме они выглядят
-  как светлые прямоугольники, это нормально, но рамку/фон не добавлять.
+- Check any new media **in both themes**: transparent PNG/GIF must be readable
+  on light and dark backgrounds.
+- Do not bake a white or black background into transparent assets.
+- UI screenshots and light mockups look like light rectangles in the dark
+  theme; that is normal — do not add a frame or background.
 
-## 8. Мультиязычность (RU / EN)
+## 8. Multilingual (RU / EN)
 
-- Язык хранится в `<html lang>`, переключатель меняет тексты на лету.
-- В `site.md` каждый текст — пара `Русский | English`. Пустой EN = русский.
-- В разметке `index.html` пары хранятся в `data-ru` / `data-en`.
-- Статья кейса: отдельные `.md` на каждый язык, пути в `URL RU` / `URL EN`.
-  Пустой `URL EN` → английская версия открывает русский файл.
-- При добавлении кейса без английского перевода оставляйте `URL EN` пустым,
-  но **не** оставляйте пустыми English-ячейки у `Название` и `Описание` —
-  лучше продублировать русский текст, чем показать пустую карточку.
+- The language lives in `<html lang>`; the switch changes texts on the fly.
+- In `site.md` every text is a pair `Русский | English`. Empty EN = Russian.
+- In `index.html` markup pairs are stored in `data-ru` / `data-en`.
+- A case article is a separate `.md` per language, with paths in `URL RU` /
+  `URL EN`. Empty `URL EN` means the English version opens the Russian file.
+- When adding a case without an English translation, leave `URL EN` empty, but
+  do **not** leave the English cells of `Название` and `Описание` empty —
+  duplicating the Russian text is better than showing an empty card.
 
-## 9. Производительность: что уже сделано и что нельзя ломать
+## 9. Performance: what is done and must not be broken
 
-Эти решения приняты осознанно, не откатывать:
+These decisions were made deliberately; do not roll them back:
 
-- **Шрифты урезаны** до символов из контента (`pyftsubset`, все вариативные оси
-  сохранены). Если добавили текст с новыми символами (другая письменность,
-  редкие знаки) — запустить `python3 subset_fonts.py`, иначе символы
-  подставятся из системного шрифта. Требуется `pip3 install fonttools brotli`.
-  Оригиналы шрифтов — вне репозитория, путь передаётся аргументом.
-- **У шрифтов есть версия в URL** (`?v=hash`), её расставляет `build_index.py`
-  и в CSS (`url("../assets/fonts/...")`), и в `<link rel="preload">`. Это
-  критично: iOS Safari упорно кэширует шрифты по адресу и после замены файла
-  может продолжать отдавать старую (или битую) копию — текст уходит на
-  системный шрифт, и выглядит это как «шрифт не загрузился». Не убирать
-  версии из CSS вручную: они пересчитываются при каждой сборке.
-- **`site.md` кэшируется** на проде (`cache: 'default'`) и всегда свежий
-  локально. Не возвращать `cache: 'no-store'` для продакшена.
-- **Логотип в подвале** — `loading="lazy"`, не убирать: он весит ~260 КБ.
-- **Иконки переключателя темы встроены в CSS как data URI.** Это не прихоть:
-  иконки нарисованы через `mask`, а если файл маски не загрузился, браузер
-  рисует вместо иконки пустоту — на тёмном фоне кнопка «пропадает». Файлы
-  `assets/icons/sun-20.svg` и `moon-20.svg` остаются источником: поменяли
-  иконку — перекодируйте её в data URI в правилах `.icon--sun` / `.icon--moon`
-  (`css/main.css`).
-- **Аватарка** — постер + подмена на анимацию после загрузки.
-- **Видео в карточках не грузятся до скролла.** Пока карточка далеко, стоит
-  постер-заглушка; ролик подключается, когда кадр подходит к экрану.
-- **«Видео о себе» (18 МБ) не грузится при открытии сайта.** Ссылка лежит в
-  `data-src`, файл скачивается по клику на аватарку, длительность берётся из
-  манифеста.
-- **Статьи подогреваются** при наведении на ссылку кейса (`prefetchCase`).
-- **Изображения из Markdown** получают `loading="lazy"` автоматически.
-- **Фоновая сетка точек** (`js/page-dots.js`, canvas `.page-dots`): точки
-  отталкиваются от курсора и вспыхивают, клик даёт волну. Пока курсор
-  двигается, сетка видна; когда он замирает на 0.45 с, точки плавно гаснут
-  и остаются невидимыми, пока курсор снова не сдвинется (как на bencho.dev).
-  Включается только при `(hover: hover) and (pointer: fine)` и без
-  `prefers-reduced-motion`; цикл останавливается, когда сетка погасла и всё
-  успокоилось. Шаг сетки 20 px и радиус точки 0.75 px — как в HeroDots
-  на bencho.dev; в светлой теме яркость умножается на 1.2, в тёмной — на 1
-  (поэтому на белом точки выглядят мельче, хотя геометрия та же — это
-  оптическая иллюзия, а не разные размеры). Цвет берётся из
-  `--color-text-primary` через пробный элемент (у `body` цвет с transition,
-  сразу после смены темы читается старый). Не добавлять дрейф и таймеры.
-- **Медиа обведены тонкой линией** (`--media-hairline`: 5% чёрного в светлой
-  теме, 8% белого в тёмной). В карточках кейсов, артефактах, публикациях,
-  фото «Обо мне» и обложках архива линия — слой `::after` поверх кадра (при
-  зуме остаётся на месте), в статье кейса — `outline` на самом файле.
-  Без обводки: логотипы кейсов, аватарка с видео, GIF в футере и Fancybox.
-- **Окно кейса на планшете и десктопе — фиксированной высоты** (`100dvh − 64px`,
-  на планшете `−128px`): загрузка, статья и ошибка не меняют размер окна.
-  Скелетон повторяет порядок статьи (медиа → заголовок → текст), а состояние
-  «не удалось загрузить» центрируется по вертикали, поля симметричные.
-- **Анимация открытия окон — без `fill-mode`** (`animation: overlay-in … ease`,
-  без `both`). Анимация прозрачности на самом `<dialog>` оставляет его
-  композитным слоем, и Chrome перестаёт размывать фон под крестиком закрытия
-  и подсказкой «Не забудьте включить звук». У анимаций закрытия `both`
-  остаётся: там прозрачность 0 нужна до вызова `dialog.close()`.
+- **Fonts are subset** to the characters used in the content (`pyftsubset`,
+  all variable axes kept). If you add text with new characters (another
+  script, rare symbols), run `python3 subset_fonts.py`, otherwise the
+  characters fall back to a system font. Requires `pip3 install fonttools
+  brotli`. Font originals live outside the repository; the path is passed as an
+  argument.
+- **Fonts have a version in the URL** (`?v=hash`), set by `build_index.py`
+  both in CSS (`url("../assets/fonts/...")`) and in `<link rel="preload">`.
+  This is critical: iOS Safari caches fonts by URL stubbornly and after a file
+  replacement may keep serving the old (or broken) copy — text falls back to a
+  system font and looks like "the font failed to load". Do not remove versions
+  from CSS by hand: they are recalculated on every build.
+- **`site.md` is cached** in production (`cache: 'default'`) and always fresh
+  locally. Do not bring back `cache: 'no-store'` for production.
+- **The footer logo** uses `loading="lazy"`; do not remove it — it weighs
+  ~260 KB.
+- **Theme switch icons are embedded in CSS as data URIs.** This is not a whim:
+  the icons are drawn with `mask`, and if the mask file fails to load the
+  browser paints nothing — on a dark background the button "disappears". The
+  files `assets/icons/sun-20.svg` and `moon-20.svg` remain the source: if you
+  change an icon, re-encode it into a data URI in the `.icon--sun` /
+  `.icon--moon` rules (`css/main.css`).
+- **Avatar** — poster plus swap to the animation after loading.
+- **Card videos do not load before scroll.** While a card is far away a poster
+  placeholder is shown; the clip is attached when the frame approaches the
+  viewport.
+- **The "video about me" (18 MB) does not load on page open.** The link sits in
+  `data-src`; the file downloads on avatar click, and the duration comes from
+  the manifest.
+- **Case articles are prefetched** on hovering a case link (`prefetchCase`).
+- **Images from Markdown** get `loading="lazy"` automatically.
+- **Background dot grid** (`js/page-dots.js`, canvas `.page-dots`): dots repel
+  from the cursor and flash; a click sends a wave. While the cursor moves the
+  grid is visible; when it stops for 0.45 s the dots fade out and stay
+  invisible until the cursor moves again (like bencho.dev). Enabled only with
+  `(hover: hover) and (pointer: fine)` and without `prefers-reduced-motion`;
+  the loop stops once the grid has faded and everything settled. Grid step is
+  20 px and dot radius 0.75 px — same as HeroDots on bencho.dev; in the light
+  theme brightness is multiplied by 1.2, in the dark by 1 (that is why dots on
+  white look smaller even though the geometry is identical — an optical
+  illusion, not different sizes). Colour is taken from
+  `--color-text-primary` via a probe element (`body` has a color transition,
+  so right after a theme change the old value would be read). Do not add drift
+  or timers.
+- **Media have a thin outline** (`--media-hairline`: 5% black in the light
+  theme, 8% white in the dark). In case cards, artifacts, publications, the
+  "Обо мне" photo and archive covers the line is an `::after` layer above the
+  frame (it stays put on zoom); in a case article it is an `outline` on the
+  file itself. No outline: case logos, avatar and about video, footer GIF and
+  Fancybox.
+- **The case dialog on tablet and desktop has a fixed height** (`100dvh − 64px`,
+  `−128px` on tablet): loading, article and error do not change the dialog
+  size. The skeleton follows the article order (media → title → text), and the
+  "failed to load" state is vertically centred with symmetric padding.
+- **Dialog opening animations have no `fill-mode`** (`animation: overlay-in …
+  ease`, without `both`). An opacity animation on the `<dialog>` itself leaves
+  it as a composited layer, and Chrome stops blurring the background under the
+  close button and the "Don't forget to turn on the sound" hint. Closing
+  animations keep `both`: there opacity 0 is needed until `dialog.close()`.
 
-## 10. Сборка и публикация
+## 10. Build and publish
 
 ```bash
-# только если меняли css/js, Title или Site URL:
+# only if css/js, Title or Site URL changed:
 python3 build_index.py
 
-# проверка локально:
-# двойной клик по «Запустить сайт.command»
+# check locally:
+# double-click "Запустить сайт.command"
 
 git add -A
-git commit -m "что изменено"
+git commit -m "what changed"
 git push
 ```
 
-GitHub Pages пересобирает сайт за 30–60 секунд.
+GitHub Pages rebuilds the site in 30–60 seconds.
 
-**Когда сборка НЕ нужна:** добавление кейса, замена картинок/видео,
-правки текстов в `site.md` и `cases/*.md`.
+**When no build is needed:** adding a case, replacing images/video, editing
+texts in `site.md` and `cases/*.md`.
 
-### 10.1. Проверка перед пушем
+### 10.1. Pre-push check
 
-`python3 scripts/check_site.py` — битые ссылки, пути к медиа, один `h1`,
-валидный JSON-LD, отсутствие `text-rendering: optimizeLegibility` в CSS
-(он ломал шрифты в Safari) и ссылок на WebP. Тот же скрипт плюс проверка
-актуальности версий ресурсов запускается в CI на каждый пуш:
-`.github/workflows/check.yml`. Если проверка упала — публиковать нельзя.
+`python3 scripts/check_site.py` — broken links, media paths, one `h1`, valid
+JSON-LD, absence of `text-rendering: optimizeLegibility` in CSS (it broke fonts
+in Safari) and of WebP references. The same script plus a resource-version
+check runs in CI on every push: `.github/workflows/check.yml`. If the check
+fails, do not publish.
 
-### 10.2. Страница 404
+### 10.2. 404 page
 
-`404.html` — статическая страница для несуществующих адресов. Цифра набрана
-той же типографикой, что крупные контакты (селектор `.link--display,
-.not-found__code` в `main.css`), поэтому меняется вместе с токенами контактов.
-`build_index.py` проставляет в неё те же версии css/js, что и в `index.html` —
-не забывайте про неё при переименовании стилей. Стоит `noindex, follow`:
-сама страница в поиск не попадает, но ссылки с неё обходятся.
+`404.html` is a static page for unknown addresses. The number uses the same
+typography as the large contacts (selector `.link--display,
+.not-found__code` in `main.css`), so it changes together with contact tokens.
+`build_index.py` injects the same css/js versions into it as into `index.html`
+— remember it when renaming styles. It is `noindex, follow`: the page itself
+does not enter search, but links from it are followed.
 
-## 11. Чего не делать
+## 11. What not to do
 
-- Не менять вручную `?v=` у css/js в `index.html` — это делает `build_index.py`.
-- Не переименовывать и не переносить `css/`, `js/`, `assets/`, `cases/`.
-- Не добавлять сборщики, фреймворки, npm-зависимости, CDN-скрипты.
-- Не добавлять WebP.
-- Не встраивать контент в JS/HTML: тексты живут в `site.md` и `cases/`.
-- Не удалять `.nojekyll` — иначе Pages включит Jekyll.
-- Не коммитить `.DS_Store`, архивы и исходники видео.
+- Do not edit `?v=` for css/js in `index.html` by hand — `build_index.py`
+  does that.
+- Do not rename or move `css/`, `js/`, `assets/`, `cases/`.
+- Do not add bundlers, frameworks, npm dependencies or CDN scripts.
+- Do not add WebP.
+- Do not embed content in JS/HTML: texts live in `site.md` and `cases/`.
+- Do not delete `.nojekyll` — otherwise Pages enables Jekyll.
+- Do not commit `.DS_Store`, archives or video sources.
 
-## 12. Разделение работы
+## 12. Division of work
 
-| Задача | Кто |
+| Task | Who |
 | --- | --- |
-| Новый кейс: папка, статья, ассеты, блок в `site.md` | агент |
-| Замена медиа внутри кейса | агент |
-| Аватарка, видео о себе, фото, CV | владелец вручную |
-| Тексты главной, контакты, подвал | владелец вручную |
-| Правки вёрстки, стилей, скриптов | агент по отдельной задаче |
+| New case: folder, article, assets, block in `site.md` | agent |
+| Replacing media inside a case | agent |
+| Avatar, about video, photo, CV | owner by hand |
+| Home copy, contacts, footer | owner by hand |
+| Layout, style, script changes | agent on a separate task |
 
-## 13. Тема и язык: как определяется (не «исправлять»)
+## 13. Theme and language: how they are resolved (do not "fix")
 
-**Тема** (`js/theme.js`) — от **местного времени посетителя**, а не от системной
-настройки:
+**Theme** (`js/theme.js`) comes from the **visitor's local time**, not from the
+system setting:
 
-- 07:00–20:59 — светлая, 21:00–06:59 — тёмная;
-- ручной выбор запоминается в `sessionStorage` и держится до закрытия вкладки;
-- пересчёт при перезагрузке, на живой странице тема не переключается сама.
+- 07:00–20:59 — light, 21:00–06:59 — dark;
+- a manual choice is stored in `sessionStorage` and lasts until the tab closes;
+- recalculated on reload; on a live page the theme does not switch by itself.
 
-Скрипт стоит в начале `<body>`, чтобы не мигало. Если менять логику —
-`resolveTheme(hour, savedTheme)` единственная точка принятия решения.
+The script sits at the start of `<body>` to avoid a flash. If you change the
+logic, `resolveTheme(hour, savedTheme)` is the single decision point.
 
-**Язык** (`js/main.js`) — `localStorage` → первый поддерживаемый язык браузера
-(`navigator.languages`) → русский. Автоопределение не сохраняется, чтобы при
-следующем визите снова учитывать настройки браузера. Переключение меняет
-`<html lang>`, заголовок вкладки и мета-описания.
+**Language** (`js/main.js`) — `localStorage` → first supported browser language
+(`navigator.languages`) → Russian. Auto-detection is not saved, so the next
+visit again respects browser settings. Switching updates `<html lang>`, the tab
+title and meta descriptions.
 
-## 14. SEO и ATS: что лежит в index.html
+## 14. SEO and ATS: what is in index.html
 
-- `<title>`, `meta description`, `canonical`, `robots`, `theme-color` — статично
-  в разметке, потому что краулеры читают её до выполнения скриптов.
-- `js/main.js` (`metaDescriptions`) поддерживает `description`, `og:description`,
-  `twitter:description`, `og:locale` в согласии с языком интерфейса.
-  При правке описания меняйте **и статичный `<meta>`, и этот объект**.
-- JSON-LD (`Person` + `WebSite`) — структурированные данные для Google/Яндекса.
-  Правьте `sameAs` и `knowsAbout` при смене ссылок и специализации.
-- `<noscript>` — статическая версия: имя, роль, список кейсов, контакты.
-  Основной контент грузится из `site.md`, поэтому без JS страница иначе пустая.
-- `robots.txt` + `sitemap.xml` в корне. `site.md` и `cases/*.md` **нельзя**
-  закрывать в robots: поисковик должен их прочитать, чтобы отрисовать контент.
-- `lastmod` в `sitemap.xml` **не правится руками**: `build_index.py` берёт дату
-  последнего коммита, менявшего `site.md` или `cases/`. Поэтому при правках
-  контента запускайте сборку — иначе CI покажет расхождение.
-- **Один `h1` на страницу**: имя в hero (`#heroName`). Описание — это `<p>`,
-  не заголовок. `h1` внутри `<noscript>` виден только без JS.
-- Комментарий в начале `index.html` — инструкция для ATS и ИИ-агентов.
-  Держите его в согласии с фактами: если меняется должность, город, стек или
-  статус поиска работы — обновите и комментарий, и JSON-LD.
-- При смене домена обновить: `canonical`, `og:url` (генерируется из `Site URL`
-  в `site.md`), JSON-LD `url`/`@id`, `sitemap.xml`, `robots.txt`.
+- `<title>`, meta description, `canonical`, `robots`, `theme-color` are static
+  in the markup because crawlers read it before scripts run.
+- `js/main.js` (`metaDescriptions`) keeps `description`, `og:description`,
+  `twitter:description`, `og:locale` in sync with the interface language.
+  When editing a description, change **both** the static `<meta>` and this
+  object.
+- JSON-LD (`Person` + `WebSite`) — structured data for Google/Yandex. Update
+  `sameAs` and `knowsAbout` when links or specialization change.
+- `<noscript>` — a static version: name, role, list of cases, contacts. The
+  main content is loaded from `site.md`, so without JS the page would otherwise
+  be empty.
+- `robots.txt` + `sitemap.xml` in the root. `site.md` and `cases/*.md` **must
+  not** be disallowed in robots: search engines must read them to render the
+  content.
+- `lastmod` in `sitemap.xml` is **not edited by hand**: `build_index.py` takes
+  the date of the last commit that changed `site.md` or `cases/`. That is why
+  content edits require a build — otherwise CI reports a mismatch.
+- **One `h1` per page**: the name in the hero (`#heroName`). The description
+  is a `<p>`, not a heading. The `h1` inside `<noscript>` is visible only
+  without JS.
+- The comment at the top of `index.html` is an instruction for ATS and AI
+  agents. Keep it consistent with the facts: if the role, city, stack or job
+  status change, update both the comment and the JSON-LD.
+- When the domain changes, update: `canonical`, `og:url` (generated from
+  `Site URL` in `site.md`), JSON-LD `url`/`@id`, `sitemap.xml`, `robots.txt`.
 
-## 15. Звуки интерфейса (js/ui-sounds.js)
+## 15. UI sounds (js/ui-sounds.js)
 
-Звуки — это готовый набор процедурных пресетов из скилла **sound**
-(https://github.com/mishanaer/sound), без аудиофайлов и зависимостей.
+Sounds are a ready set of procedural presets from the **sound** skill
+(https://github.com/mishanaer/sound), with no audio files and no dependencies.
 
-**Модуль `js/ui-sounds.js` копируется из скилла без изменений.** Не переводить
-комментарии, не оборачивать, не рефакторить, не добавлять настройки, громкость,
-кнопку mute, новые пресеты и предзагрузку. Обновление — заменить файл целиком
-и обновить хеш в `main.js` (см. ниже).
+**`js/ui-sounds.js` is copied from the skill unchanged.** Do not translate
+comments, wrap, refactor, add settings, volume, a mute button, new presets or
+preloading. To update, replace the file entirely and refresh the hash in
+`main.js` (see below).
 
-Пресеты: `press`, `click`, `tap`, `hover`, `select`, `toggle`, `tick`.
-Один звук на одно взаимодействие.
+Presets: `press`, `click`, `tap`, `hover`, `select`, `toggle`, `tick`.
+One sound per interaction.
 
-Где подключено:
+Where it is wired:
 
-- `main.js` — делегированный обработчик ссылок: обычные ссылки и `mailto:`
-  дают `click`, CTA и `[data-fancybox]` (картинки, артефакты) — `tap`.
-  Карточки кейсов `[data-open-case]` здесь пропускаются: у них свой звук.
-- `cases.js` — кнопки, переключатели, карточки кейсов, закрытие окна.
-  Обработчики ставят `event.uiSoundHandled = true`, поэтому вложенный элемент
-  не дублирует звук родителя.
-- Пустое место, текст и фон **не озвучиваются**. Глобального «тапа по любому
-  клику» быть не должно.
-- **Три кнопки первого экрана звучат по-своему** (`js/action-sounds.js`):
-  Telegram — `landed`, CV — `till`, презентация — `perk`. Это короткие
-  синтезированные пресеты из библиотеки Cabra Sound (bencho.dev/sounds),
-  без аудиофайлов; общий обработчик ссылок в `main.js` отдаёт им звук и
-  выходит, поэтому двойного клика нет. Список закрытый: остальным элементам
-  остаются пресеты из `ui-sounds.js`.
+- `main.js` — the delegated link handler: regular links and `mailto:` play
+  `click`, CTAs and `[data-fancybox]` (images, artifacts) play `tap`. Case
+  cards `[data-open-case]` are skipped here: they have their own sound.
+- `cases.js` — buttons, switches, case cards, dialog close. Handlers set
+  `event.uiSoundHandled = true`, so a nested element does not duplicate the
+  parent's sound.
+- Empty space, text and background are **not** sonified. There must be no
+  global "tap on any click".
+- **The three hero buttons have their own sounds** (`js/action-sounds.js`):
+  Telegram — `landed`, CV — `till`, presentation — `perk`. These are short
+  synthesized presets from the Cabra Sound library (bencho.dev/sounds), with no
+  audio files; the shared link handler in `main.js` gives them their sound and
+  returns, so there is no double click. The list is closed: everything else
+  uses presets from `ui-sounds.js`.
 
-`prefers-reduced-motion` (reduce motion) модуль соблюдает сам: при включённой
-системной настройке `prefers-reduced-motion` звук выключается. Это требование
-скилла — не обходить.
+`prefers-reduced-motion` (reduce motion) is honoured by the module itself: when
+the system setting is on, sound is disabled. This is a skill requirement — do
+not bypass it.
 
-**Хеш версии в `js/main.js`** (`import('./ui-sounds.js?v=...')`) обновляется
-вручную: `build_index.py` версионирует только `href`/`src` в `index.html`.
-После замены файла: `shasum -a 256 js/ui-sounds.js | cut -c1-12`.
+**The version hash in `js/main.js`** (`import('./ui-sounds.js?v=...')`) is
+updated by hand: `build_index.py` versions only `href`/`src` in `index.html`.
+After replacing the file: `shasum -a 256 js/ui-sounds.js | cut -c1-12`.
 
-Если на iPhone тишина — сначала проверить переключатель «Бесшумный» на корпусе
-и `prefers-reduced-motion` (reduce motion) в настройках: iOS глушит Web Audio
-по обоим.
+If there is silence on an iPhone, first check the "Silent" switch on the body
+and `prefers-reduced-motion` (reduce motion) in settings: iOS mutes Web Audio
+for both.
 
-## 16. Как контент превращается в страницу
+## 16. How content becomes a page
 
-Порядок важен: если переставить скрипты, часть контента не появится.
+Order matters: if you reorder the scripts, some content will not appear.
 
-1. `index.html` — оболочка. Здесь только разметка-каркас, `<noscript>` для
-   поисковиков и ИИ-агентов и подключение файлов с версиями `?v=`. Текстов
-   главной тут нет.
-2. `js/content-state.js` — грузится в `<head>`, до стилей. Сразу рисует
-   скелетоны, читает `site.md` (локально `no-store`, на проде `default`),
-   делает один повтор при сбое и таймаут 10 с. Один и тот же промис отдаётся
-   и главной, и окну кейса.
-3. `js/cases.js` — `marked.lexer` → разделы → `compile()`. Там же проверки:
-   якоря навигации существуют, есть кнопки `Telegram` и `CV`, у карточки есть
-   первая картинка. Дальше рендер: шапка, тексты (пары `data-ru` / `data-en`),
-   карточки кейсов, архив, артефакты, «Обо мне», публикации, контакты, подвал.
-4. **Карточка кейса.** Верх — логотип, название с годом, описание, ссылки,
-   теги. Низ — кадры из таблицы «Галерея» (до 6 вместе с обложкой). Клик по
-   названию или строке ссылок открывает окно кейса. Клик по кадру открывает
-   просмотрщик Fancybox, листание ограничено кадрами этого кейса.
-5. **Окно кейса** — `<dialog id="caseDialog">`. Статья грузится по `URL RU` /
-   `URL EN` из `site.md`, парсится `marked.parse` и чистится по белому списку
-   тегов и атрибутов. Пока грузится — скелетон в порядке статьи, при ошибке —
-   то же окно фиксированной высоты с кнопкой «Обновить». Закрытие всегда через
-   `closeCaseDialog()`, иначе не будет анимации.
-6. **Медиа.** `assets/video/audio-manifest.json` хранит наличие звука,
-   длительность и размеры кадров. По нему карточки ставят постер-заглушку,
-   скелетон совпадает по пропорциям, а ролик без звука играет сам. Манифест
-   пересобирает `build_index.py`.
-7. `js/main.js` — меню, плавные якоря, язык, тема, «видео о себе» по клику,
-   привязки Fancybox и общие звуки. `js/theme.js` стоит в начале `<body>`,
-   чтобы не мигало. `js/page-dots.js` — фоновая сетка, `js/action-sounds.js` —
-   три звука кнопок первого экрана.
-8. `build_index.py` — версии CSS/JS/шрифтов, Open Graph, `lastmod` в sitemap,
-   манифест видео и постеры. `scripts/check_site.py` — проверки, которые
-   повторяет CI.
+1. `index.html` — the shell. It holds only the frame markup, `<noscript>` for
+   search engines and AI agents, and links to files with `?v=` versions. Home
+   copy is not here.
+2. `js/content-state.js` — loaded in `<head>`, before styles. It immediately
+   draws skeletons, reads `site.md` (`no-store` locally, `default` in
+   production), retries once on failure and times out after 10 s. The same
+   promise is shared by the home page and the case dialog.
+3. `js/cases.js` — `marked.lexer` → sections → `compile()`. Checks live there
+   too: navigation anchors exist, `Telegram` and `CV` buttons exist, a card has
+   its first image. Then rendering: hero, texts (`data-ru` / `data-en` pairs),
+   case cards, archive, artifacts, "Обо мне", publications, contacts, footer.
+4. **Case card.** Top — logo, title with year, description, links, tags.
+   Bottom — frames from the "Галерея" table (up to 6 including the cover).
+   Clicking the title or a link row opens the case dialog. Clicking a frame
+   opens the Fancybox viewer, limited to that case's frames.
+5. **Case dialog** — `<dialog id="caseDialog">`. The article is loaded from
+   `URL RU` / `URL EN` in `site.md`, parsed by `marked.parse` and sanitized
+   against a tag/attribute whitelist. While loading — a skeleton in the article
+   order; on error — the same fixed-height dialog with a "Обновить" button.
+   Closing always goes through `closeCaseDialog()`, otherwise there is no
+   animation.
+6. **Media.** `assets/video/audio-manifest.json` stores sound presence,
+   duration and frame sizes. Cards use it for poster placeholders, the skeleton
+   matches proportions, and a silent clip plays by itself. The manifest is
+   rebuilt by `build_index.py`.
+7. `js/main.js` — menu, smooth anchors, language, theme, "video about me" on
+   click, Fancybox bindings and shared sounds. `js/theme.js` sits at the start
+   of `<body>` to avoid a flash. `js/page-dots.js` — the background grid,
+   `js/action-sounds.js` — three hero button sounds.
+8. `build_index.py` — CSS/JS/font versions, Open Graph, `lastmod` in the
+   sitemap, video manifest and posters. `scripts/check_site.py` — the checks CI
+   repeats.
 
-## 17. Если повторяете этот сайт
+## 17. If you reuse this site
 
-Сайт задуман как «контент отдельно, код отдельно». Повторить можно, не
-трогая JS, если сохранить структуру `site.md` и папок.
+The site is designed as "content apart, code apart". You can reuse it without
+touching JS if you keep the `site.md` structure and folder layout.
 
-### 17.1. Порядок действий
+### 17.1. Steps
 
-1. Скопируйте репозиторий целиком, а не только `index.html`: без `js/`,
-   `css/`, `cases/` и `assets/` страница пустая.
-2. Поменяйте адрес: `Site URL` в `site.md`, затем `canonical` и `og:url`
-   в `index.html`, `url` / `@id` в JSON-LD, `robots.txt`, `sitemap.xml`.
-   После этого — `python3 build_index.py`.
-3. Замените контент в `site.md`, сохранив названия разделов (см. 3.2).
-   Начните с `Настройки вкладки`, `Навигация`, `Главный заголовок`, `Кнопки`.
-4. Добавьте кейсы по разделу 4: папка `cases/<slug>/`, статья, ассеты,
-   блок `### Кейс: <slug>`. Первая строка статьи — то же медиа, что обложка.
-5. Проверьте медиа по лимитам из раздела 6. WebP не использовать. Имена —
-   латиница, цифры, дефисы.
-6. Шрифты: положите свои `.woff2`, пропишите `@font-face` в `css/base.css`
-   или `variables.css`, затем `python3 subset_fonts.py` (нужны `fonttools`
-   и `brotli`) и `build_index.py`. Проверьте кириллицу, латиницу и знаки
-   препинания, которые есть в текстах. Лицензии на шрифты — отдельно.
-7. Аватарка и «видео о себе»: постер = первый кадр, видео — в `data-src`,
-   длительность и звук придут из манифеста после сборки.
-8. Опубликуйте: GitHub → Settings → Pages → Deploy from a branch, ветка
-   `main`, папка `/ (root)`. Файл `.nojekyll` обязателен, иначе Pages
-   включит Jekyll и может выкинуть файлы.
-9. Включите CI из `.github/workflows/check.yml`: он ловит битые ссылки,
-   забытую сборку версий и запрещённые вещи вроде WebP.
+1. Copy the whole repository, not just `index.html`: without `js/`, `css/`,
+   `cases/` and `assets/` the page is empty.
+2. Change the address: `Site URL` in `site.md`, then `canonical` and `og:url`
+   in `index.html`, `url` / `@id` in JSON-LD, `robots.txt`, `sitemap.xml`.
+   Then run `python3 build_index.py`.
+3. Replace content in `site.md`, keeping section names (see 3.2). Start with
+   `Настройки вкладки`, `Навигация`, `Главный заголовок`, `Кнопки`.
+4. Add cases as described in section 4: folder `cases/<slug>/`, article,
+   assets, block `### Кейс: <slug>`. The first line of the article is the same
+   media as the cover.
+5. Check media against the limits in section 6. Do not use WebP. File names —
+   Latin letters, digits, hyphens.
+6. Fonts: add your `.woff2` files, declare them in `css/base.css` or
+   `variables.css`, then run `python3 subset_fonts.py` (requires `fonttools`
+   and `brotli`) and `build_index.py`. Check Cyrillic, Latin and the punctuation
+   used in the texts. Font licences are a separate matter.
+7. Avatar and "video about me": poster = first frame, video in `data-src`;
+   duration and sound come from the manifest after the build.
+8. Publish: GitHub → Settings → Pages → Deploy from a branch, branch `main`,
+   folder `/ (root)`. The `.nojekyll` file is mandatory, otherwise Pages
+   enables Jekyll and may drop files.
+9. Enable CI from `.github/workflows/check.yml`: it catches broken links,
+   uncommitted build results and forbidden things like WebP.
 
-### 17.2. Где что менять
+### 17.2. Where to change what
 
-| Что нужно | Где |
+| What you need | Where |
 | --- | --- |
-| Цвета, отступы, радиусы, типографика | `css/variables.css` |
-| Сетка страницы и брейкпоинты | `css/layout.css` |
-| Компоненты: карточки, окна, кнопки | `css/main.css` |
-| Тексты главной и пути к медиа | `site.md` |
-| Статьи кейсов | `cases/<slug>/<slug>-case.md` |
-| Логика карточек, окон, просмотрщика | `js/cases.js` |
-| Меню, язык, тема, видео о себе | `js/main.js`, `js/theme.js` |
-| Фоновая сетка точек | `js/page-dots.js` |
-| Версии ресурсов, OG, sitemap, манифест | `build_index.py` |
-| Проверки перед публикацией | `scripts/check_site.py` |
+| Colours, spacing, radii, typography | `css/variables.css` |
+| Page grid and breakpoints | `css/layout.css` |
+| Components: cards, dialogs, buttons | `css/main.css` |
+| Home copy and media paths | `site.md` |
+| Case articles | `cases/<slug>/<slug>-case.md` |
+| Card, dialog and viewer logic | `js/cases.js` |
+| Menu, language, theme, about video | `js/main.js`, `js/theme.js` |
+| Background dot grid | `js/page-dots.js` |
+| Resource versions, OG, sitemap, manifest | `build_index.py` |
+| Pre-publish checks | `scripts/check_site.py` |
 
-### 17.3. Чек-лист перед публикацией
+### 17.3. Pre-publish checklist
 
-- 1440, 1280, 1024, 768 и 390 px: карточки, окно кейса, меню.
-- Светлая и тёмная темы: обводки медиа, точки, текст на подложках.
-- RU и EN: пустой английский не должен давать пустую карточку.
-- Телефон: окно кейса выезжает и уезжает, свайп вниз закрывает,
-  видео не грузится до скролла.
-- `prefers-reduced-motion`: без анимаций и без звука.
-- Без JS: `<noscript>` показывает имя, кейсы и контакты.
-- `python3 scripts/check_site.py` и `python3 build_index.py` — без диффа
-  (кроме `sitemap.xml`, который CI прощает).
+- 1440, 1280, 1024, 768 and 390 px: cards, case dialog, menu.
+- Light and dark themes: media outlines, dots, text on overlays.
+- RU and EN: empty English must not produce an empty card.
+- Phone: the case dialog slides in and out, swipe down closes it, video does
+  not load before scroll.
+- `prefers-reduced-motion`: no animations and no sound.
+- Without JS: `<noscript>` shows the name, cases and contacts.
+- `python3 scripts/check_site.py` and `python3 build_index.py` — no diff
+  (except `sitemap.xml`, which CI forgives).
 
-## 18. Ловушки, на которые мы уже наступили
+## 18. Traps we have already hit
 
-| Симптом | Причина | Что делать |
+| Symptom | Cause | What to do |
 | --- | --- | --- |
-| Пропал blur под крестиком и подсказкой | `fill-mode: both` у анимации на `<dialog>` | у открытия без `both`, у закрытия можно |
-| Плашка «Не забудьте включить звук» наезжает на видео | `scale` на самом окне: `position: fixed` внутри считается от него | масштабировать только ролик, окно — `fade` |
-| Окно кейса прыгает по высоте | высота по содержимому | фиксированная высота, ошибка по центру |
-| На iOS «шрифт не загрузился» | Safari кэширует шрифт по URL | `?v=hash` в CSS и preload, не убирать |
-| После деплоя видна старая версия | кэш GitHub Pages ~10 минут | подождать или сменить имя файла |
-| Сломались переносы в текстах | потеряны неразрывные пробелы | сохранять NBSP и `U+2011` |
-| В адресе остаётся `#works` | обычный переход по якорю | `cleanHash` в `main.js` |
-| После тапа видна обводка фокуса | программный фокус в Safari | класс `is-pointer-open` |
-| Видео со звуком не играет само | политика автоплея | это норма: звук включает пользователь |
-| Двойной звук на одном клике | вложенные обработчики | `event.uiSoundHandled = true` |
-| Окно закрывается без анимации | прямой `dialog.close()` | только `closeCaseDialog()` |
-| `backdrop-filter` не работает в Safari | нет префикса | дублировать `-webkit-backdrop-filter` |
-| Прыжки высоты на телефоне | `100vh` без учёта панелей | `100dvh` и `safe-area` |
-| Hover-эффект залипает на тач-экране | `:hover` без медиазапроса | `@media (hover: hover)` |
-| Не работают стили из Markdown | санитайзер вырезает `class` и `style` | только обычный Markdown |
-| Локально пусто при двойном клике по `index.html` | `fetch` не работает по `file://` | запускать через «Запустить сайт.command» |
-| Правка ушла в папку-двойник | два каталога с разными тире Unicode | проверять `pwd` и `git status` |
-| CI падает после правки CSS/JS | забыт `build_index.py` | запустить сборку и закоммитить |
-| `git push` отклонён | владелец успел запушить | `git pull --rebase origin main`, затем push |
+| Blur under the close button and hint disappeared | `fill-mode: both` on the `<dialog>` animation | opening without `both`, closing may keep it |
+| "Don't forget to turn on the sound" hint overlaps the video | `scale` on the dialog itself: `position: fixed` children resolve against it | scale only the player, dialog uses `fade` |
+| Case dialog jumps in height | height driven by content | fixed height, error centred |
+| "The font failed to load" on iOS | Safari caches a font by URL | `?v=hash` in CSS and preload, do not remove |
+| Old version still visible after deploy | GitHub Pages cache ~10 minutes | wait or rename the file |
+| Line breaks in texts broke | non-breaking spaces lost | keep NBSP and `U+2011` |
+| `#works` stays in the address | default anchor navigation | `cleanHash` in `main.js` |
+| Focus outline visible after a tap | programmatic focus in Safari | `is-pointer-open` class |
+| Video with sound does not autoplay | autoplay policy | expected: the user enables sound |
+| Double sound on one click | nested handlers | `event.uiSoundHandled = true` |
+| Dialog closes without animation | direct `dialog.close()` | only `closeCaseDialog()` |
+| `backdrop-filter` does not work in Safari | missing prefix | duplicate `-webkit-backdrop-filter` |
+| Height jumps on phones | `100vh` ignoring browser bars | `100dvh` and `safe-area` |
+| Hover effect sticks on touch | `:hover` without a media query | `@media (hover: hover)` |
+| Markdown styles do not work | the sanitizer strips `class` and `style` | plain Markdown only |
+| Local page is empty after double-clicking `index.html` | `fetch` does not work over `file://` | run via `Запустить сайт.command` |
+| An edit landed in a look-alike folder | two directories with different Unicode dashes | check `pwd` and `git status` |
+| CI fails after a CSS/JS edit | `build_index.py` was not run | run the build and commit |
+| `git push` rejected | the owner pushed meanwhile | `git pull --rebase origin main`, then push |

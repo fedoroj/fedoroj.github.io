@@ -1,99 +1,101 @@
-# Сайт-портфолио Сергея Фёдорова
+# Sergey Fedorov — portfolio site
 
-Личный сайт продуктового дизайнера: кейсы, архив, артефакты, публикации и контакты.
+Personal site of a product designer: cases, archive, artifacts, publications
+and contacts.
 
-**Сайт:** https://fedoroj.github.io/
+**Live site:** https://fedoroj.github.io/
 
-Статический сайт без сборщика, фреймворков и зависимостей: чистые HTML, CSS и JS.
-Контент лежит в Markdown и читается в рантайме, поэтому новая работа или правка
-текста не требует изменений в коде.
+*Русская версия: [README.ru.md](README.ru.md).*
 
-## Что внутри
+A static site with no bundler, frameworks or dependencies: plain HTML, CSS and
+JS. Content lives in Markdown and is read at runtime, so a new case or a text
+edit requires no code changes.
 
-- **Контент отдельно от кода.** Тексты главной и пути к медиа — в `site.md`,
-  статьи кейсов — в `cases/<slug>/<slug>-case.md`.
-- **Две темы.** Светлая и тёмная, по умолчанию выбираются по местному времени
-  посетителя; ручной выбор запоминается до закрытия вкладки.
-- **Два языка.** Русский и английский, переключатель меняет тексты, заголовок
-  вкладки и мета-описания без перезагрузки.
-- **Медиа с заботой о трафике.** Постеры вместо автозагрузки видео, ленивая
-  загрузка кадров, отложенное «видео о себе», отдельные кадры для телефона.
-- **Доступность и reduced motion.** Анимации и звуки интерфейса отключаются при
-  системной настройке `prefers-reduced-motion`; без JS остаётся `<noscript>`-
-  версия с именем, кейсами и контактами.
-- **Проверки в CI.** Каждый пуш проверяет ссылки, версии ресурсов и запрещённые
-  вещи вроде WebP.
+## What is inside
 
-## Локальный запуск
+- **Content apart from code.** Home copy and media paths live in `site.md`;
+  case articles live in `cases/<slug>/<slug>-case.md`.
+- **Two themes.** Light and dark, chosen by the visitor's local time by default;
+  a manual choice is remembered until the tab closes.
+- **Two languages.** Russian and English; the switch updates copy, the tab
+  title and meta descriptions without a reload.
+- **Media that respects traffic.** Posters instead of eager video, lazy frames,
+  a deferred "video about me", separate crops for phones.
+- **Accessibility and reduced motion.** Interface animations and sounds are
+  disabled under the system `prefers-reduced-motion` setting; without JS a
+  `<noscript>` version keeps the name, cases and contacts.
+- **CI checks.** Every push validates links, resource versions and forbidden
+  things such as WebP.
 
-Открывать `index.html` двойным кликом нельзя: контент подгружается через
-`fetch`, а по `file://` браузер это блокирует. Нужен локальный сервер.
+## Run locally
+
+Do not open `index.html` by double-clicking: content is loaded with `fetch`,
+which browsers block over `file://`. A local server is required.
 
 ```bash
-# из корня репозитория
+# from the repository root
 python3 -m http.server 8000
-# затем открыть http://127.0.0.1:8000/
+# then open http://127.0.0.1:8000/
 ```
 
-На macOS можно просто дважды кликнуть `Запустить сайт.command` — он поднимает
-такой же сервер.
+On macOS you can simply double-click `Запустить сайт.command`; it starts the
+same kind of server.
 
-## Структура
+## Structure
 
 ```
-index.html              оболочка страницы, подключает css и js
-404.html                страница для несуществующих адресов
-site.md                 контент главной: тексты, медиа, список кейсов
-cases/<slug>/           статья кейса и его ассеты
+index.html              page shell, loads css and js
+404.html                page for unknown addresses
+site.md                 home content: texts, media, list of cases
+cases/<slug>/           case article and its assets
 css/                    reset, variables, base, layout, main
-js/                     загрузка контента, карточки, окна, тема, звуки
-assets/                 шрифты, изображения, видео, логотипы, вендоры
-build_index.py          версии css/js/шрифтов, Open Graph, sitemap, манифест видео
-subset_fonts.py         пересборка подмножеств шрифтов
-scripts/check_site.py   проверки перед публикацией
-.github/workflows/      CI на каждый пуш
-AGENTS.md               подробные правила работы с проектом
+js/                     content loading, cards, dialogs, theme, sounds
+assets/                 fonts, images, video, logos, vendor
+build_index.py          css/js/font versions, Open Graph, sitemap, video manifest
+subset_fonts.py         rebuilds font subsets
+scripts/check_site.py   pre-publish checks
+.github/workflows/      CI on every push
+AGENTS.md               detailed project rules
 ```
 
-## Как менять контент
+## Editing content
 
-1. Тексты главной — в `site.md`. Каждая строка таблицы — поле, тексты задаются
-   парой `Русский | English`; пустой английский означает «взять русский».
-2. Новый кейс — папка `cases/<slug>/` со статьёй и ассетами плюс блок
-   `### Кейс: <slug>` в `site.md`.
-3. Медиа: JPEG, PNG, GIF, MP4, WebM. WebP не используется. Ориентиры: JPG до
-   1400 px и 150–250 КБ, GIF до 500 КБ, видео 720p до 10 МБ.
-4. Типографика: в текстах стоят неразрывные пробелы и неразрывные дефисы.
-   При правках их нужно сохранять, иначе поедут переносы.
+1. Home copy lives in `site.md`. Every table row is a field; texts are pairs
+   `Русский | English`, and an empty English cell means "use Russian".
+2. A new case is a folder `cases/<slug>/` with an article and assets plus a
+   `### Кейс: <slug>` block in `site.md`.
+3. Media: JPEG, PNG, GIF, MP4, WebM. WebP is not used. Guidance: JPG up to
+   1400 px and 150–250 KB, GIF up to 500 KB, video 720p up to 10 MB.
+4. Typography: texts contain non-breaking spaces and non-breaking hyphens.
+   Preserve them when editing, or line breaks will break.
 
-Названия разделов `site.md` — это ключи, по которым код находит блоки. Их
-нельзя переименовывать. Полные правила, лимиты и частые ошибки — в
-[AGENTS.md](AGENTS.md).
+Section names in `site.md` are keys the code looks up; they must not be renamed.
+Full rules, limits and common mistakes are in [AGENTS.md](AGENTS.md).
 
-## Сборка и проверки
+## Build and checks
 
-Сборка нужна только при изменении CSS/JS, заголовка вкладки или адреса сайта:
+A build is needed only when CSS/JS, the tab title or the site address changes:
 
 ```bash
 python3 build_index.py
 python3 scripts/check_site.py
 ```
 
-`build_index.py` проставляет версии `?v=hash` у стилей, скриптов и шрифтов,
-пересобирает Open Graph, `lastmod` в `sitemap.xml`, манифест видео с размерами
-и постерами. CI дополнительно проверяет, что сборка закоммичена.
+`build_index.py` adds `?v=hash` versions to styles, scripts and fonts, rebuilds
+Open Graph, `lastmod` in `sitemap.xml`, and the video manifest with sizes and
+posters. CI additionally verifies that the build result is committed.
 
-Добавление кейса, замена картинок или правка текстов сборки **не требуют**.
+Adding a case, replacing images or editing texts needs **no build**.
 
-## Публикация
+## Publishing
 
-GitHub Pages публикует ветку `main` из корня репозитория. После пуша сайт
-обновляется за 30–60 секунд. Файл `.nojekyll` обязателен: без него Pages
-включает Jekyll и может выбросить часть файлов.
+GitHub Pages publishes branch `main` from the repository root. After a push the
+site updates in 30–60 seconds. The `.nojekyll` file is mandatory: without it
+Pages enables Jekyll and may drop some files.
 
-## Материалы и лицензия
+## Materials and licence
 
-Код можно читать и использовать как пример. Тексты, кейсы, изображения, видео,
-шрифты и звуки принадлежат автору и не предназначены для повторного
-использования без разрешения. Сторонние библиотеки сохраняют свои лицензии:
-`marked` (MIT) и Fancybox лежат в `assets/vendor/`.
+The code can be read and used as an example. Texts, cases, images, video, fonts
+and sounds belong to the author and are not intended for reuse without
+permission. Third-party libraries keep their own licences: `marked` (MIT) and
+Fancybox are in `assets/vendor/`.
