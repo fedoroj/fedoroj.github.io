@@ -378,6 +378,10 @@ These decisions were made deliberately; do not roll them back:
   files `assets/icons/sun-20.svg` and `moon-20.svg` remain the source: if you
   change an icon, re-encode it into a data URI in the `.icon--sun` /
   `.icon--moon` rules (`css/main.css`).
+  The mobile menu triangles come from
+  `assets/icons/chevron-triangle-fill-down-13.svg` / `-up-13.svg`, also as data
+  URIs and shown at 13 px; the old `chevron-up-20` / `chevron-down-20` files are
+  no longer used by the menu.
 - **Avatar** — poster plus swap to the animation after loading.
 - **Card videos do not load before scroll.** While a card is far away a poster
   placeholder is shown; the clip is attached when the frame approaches the
