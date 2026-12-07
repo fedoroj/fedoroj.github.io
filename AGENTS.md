@@ -393,7 +393,12 @@ These decisions were made deliberately; do not roll them back:
   desktop it runs only while the button is hovered or focused, on phones
   (`hover: none` / `pointer: coarse`) it runs by default while the button is on
   screen. The loop stops off-screen; `prefers-reduced-motion` disables the
-  canvas entirely. One canvas is added only to `#telegramCTA`.
+  canvas entirely. One canvas is added only to `#telegramCTA`. Layer order is
+  explicit: the gradient and inset shadow live on `.btn--brand-telegram::before`
+  (`z-index: 0`), the canvas sits above them (`z-index: 1`), text and icon
+  above the canvas (`z-index: 2`); the button has `isolation: isolate`. Do not
+  put the gradient or shadow back on the button itself — the shadow paints over
+  the particles.
 - **Background dot grid** (`js/page-dots.js`, canvas `.page-dots`): dots repel
   from the cursor and flash; a click sends a wave. While the cursor moves the
   grid is visible; when it stops for 0.45 s the dots fade out and stay

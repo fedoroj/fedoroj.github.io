@@ -266,28 +266,40 @@ section {
   --btn-text-hover: var(--button-telegram-text);
   border: none;
   border-radius: 999px;
-  background-image: var(--button-telegram-gradient);
-  box-shadow: var(--button-telegram-inset);
+  background-color: var(--btn-bg);
   user-select: none;
   -webkit-user-select: none;
   touch-action: manipulation;
   transition: filter var(--button-press-duration) ease,
     scale var(--button-press-duration) ease;
 }
-/* Пыль на кнопке Telegram: canvas лежит под текстом и обрезается
-   по скруглению кнопки. Механика — js/telegram-particles.js. */
+/* Пыль на кнопке Telegram. Слои по z-index: заливка с градиентом и inset-тень
+   (::before) → canvas с частицами → текст и иконка. Механика —
+   js/telegram-particles.js. */
 .btn--brand-telegram {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
+}
+.btn--brand-telegram::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background-color: var(--btn-bg);
+  background-image: var(--button-telegram-gradient);
+  box-shadow: var(--button-telegram-inset);
+  pointer-events: none;
 }
 .btn--brand-telegram > :not(.btn-particles) {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 .btn-particles {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
