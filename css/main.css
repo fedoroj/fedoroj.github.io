@@ -539,7 +539,7 @@ section {
 .hero-image {
   width: var(--hero-avatar-size);
   max-width: 100%;
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-2-5);
 }
 
 .avatar {
