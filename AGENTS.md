@@ -387,6 +387,9 @@ These decisions were made deliberately; do not roll them back:
   icons sit in one grid cell, so the button never changes size; under
   `prefers-reduced-motion` the swap is instant. Keep them stacked — switching
   to flex would shift the layout during the animation.
+- **On phones the menu, language and theme controls are not selectable**
+  (`user-select: none` under 768px): a long press must not select "МЕНЮ" or
+  "EN"/"RU". Desktop keeps normal text selection.
 - **Avatar** — poster plus swap to the animation after loading.
 - **Card videos do not load before scroll.** While a card is far away a poster
   placeholder is shown; the clip is attached when the frame approaches the

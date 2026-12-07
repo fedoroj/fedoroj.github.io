@@ -854,6 +854,17 @@ section {
   .menu-toggle .menu-toggle__chevron { transition: none; }
 }
 
+/* На телефоне долгое нажатие не должно выделять подписи «МЕНЮ», «EN»/«RU».
+   На десктопе выделение оставляем как есть. */
+@media (max-width: 767px) {
+  .menu-toggle,
+  .lang-btn,
+  .theme-switch {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
 /* Размер только стрелки «Наверх», не ссылок и обложек. */
 .back-to-top .icon {
   width: var(--icon-size-back-to-top);
