@@ -1,7 +1,9 @@
 /* Фоновая сетка точек: canvas под контентом, точки отталкиваются от курсора
-   и вспыхивают, клик даёт расходящуюся волну. Без зависимостей и без таймеров:
-   один requestAnimationFrame, который останавливается, когда всё успокоилось.
-   Включается только на устройствах с курсором и без prefers-reduced-motion. */
+   и вспыхивают, клик даёт расходящуюся волну. Пока курсор не двигается, точки
+   гаснут, как на bencho.dev, и снова проявляются при движении. Без зависимостей
+   и без таймеров: один requestAnimationFrame, который останавливается, когда
+   всё успокоилось. Включается только на устройствах с курсором и без
+   prefers-reduced-motion. */
 (() => {
   'use strict';
 
@@ -30,6 +32,10 @@
   const DAMPING = 2 * Math.sqrt(SPRING) * 0.6;
   const RIPPLES = { radius: 90, life: 0.9, force: 18, width: 20 };
   const BASE = 0.51; // насколько ярко точка светится при вспышке
+  // Видимость сетки: горит, пока курсор двигается, и гаснет, когда он замер.
+  const PRESENCE_HOLD = 0.45;  // секунд после последнего движения
+  const PRESENCE_IN = 0.12;    // плавность появления
+  const PRESENCE_OUT = 0.22;   // плавность исчезновения
   // Пятна яркости: [x, y, сила] в долях от размера окна.
   const SPOTS = [
     [0.1, 0.28, 0.22], [0.9, 0.2, 0.2], [0.8, 0.88, 0.17], [0.2, 0.92, 0.13],
@@ -49,6 +55,7 @@
   let frameId = 0;
   let lastTime = 0;
   let lastPointerAt = 0;
+  let presence = 0;
 
   // Цвет точек = цвет основного текста. Берём его с пробного элемента без
   // transition: у body цвет плавно меняется при смене темы, и сразу после
@@ -108,6 +115,13 @@
     let moving = ripples.length > 0;
     const seconds = now / 1000;
 
+    // Общая видимость сетки: появляется от движения, гаснет, когда курсор замер.
+    const awake = (now - lastPointerAt) / 1000 < PRESENCE_HOLD || ripples.length > 0;
+    const presenceTarget = awake ? 1 : 0;
+    const step = 1 - Math.exp(-dt / (presenceTarget ? PRESENCE_IN : PRESENCE_OUT));
+    presence += (presenceTarget - presence) * step;
+    if (!presenceTarget && presence < 0.002) presence = 0;
+
     for (const dot of dots) {
       let tx = 0;
       let ty = 0;
@@ -153,7 +167,7 @@
         Math.abs(dot.vx) > 0.5 || Math.abs(dot.vy) > 0.5 ||
         dot.hot > 0.012) moving = true;
 
-      const alpha = Math.max(dot.base * 0.28, dot.hot * BASE) * themeBoost;
+      const alpha = Math.max(dot.base * 0.28, dot.hot * BASE) * themeBoost * presence;
       if (alpha < 0.012) continue;
       const radius = RADIUS * (1 + dot.hot * 0.3);
       ctx.fillStyle = `rgba(${ink[0]}, ${ink[1]}, ${ink[2]}, ${Math.min(1, alpha).toFixed(3)})`;
@@ -164,10 +178,10 @@
       if (seconds && dot.hot > 0.012) moving = true;
     }
 
-    // Когда курсор давно стоит и всё успокоилось, цикл останавливается:
-    // последний кадр остаётся на экране, а CPU не тратится впустую.
+    // Когда курсор давно стоит, сетка погасла и всё успокоилось, цикл
+    // останавливается: на экране пусто, а CPU не тратится впустую.
     const idle = now - lastPointerAt > 1200 && !ripples.length;
-    if (moving && !idle) schedule();
+    if ((moving && !idle) || presence > 0.002) schedule();
     else lastTime = 0;
   }
 
@@ -179,15 +193,17 @@
   }, { passive: true });
 
   window.addEventListener('pointerdown', event => {
+    lastPointerAt = performance.now();
     ripples.push({ x: event.clientX, y: event.clientY, at: performance.now() });
     if (ripples.length > 5) ripples.shift();
     schedule();
   }, { passive: true });
 
-  // Ушли из окна — точки успокаиваются и цикл останавливается.
+  // Ушли из окна — сетка гаснет, точки успокаиваются, цикл останавливается.
   document.addEventListener('pointerleave', () => {
     pointerX = -9999;
     pointerY = -9999;
+    lastPointerAt = 0;
     schedule();
   });
 
