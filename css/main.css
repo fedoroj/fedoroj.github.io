@@ -2411,7 +2411,8 @@ html:has(#aboutVideoDialog[open], #caseDialog[open]),
 }
 /* Логотип в навигации на десктопе — свой курсор под текущий язык. */
 @media (min-width: 1025px) {
-  .fixed-nav .logo {
+  .fixed-nav .logo,
+  .fixed-nav .logo :where(*) {
     cursor: var(--cursor-logo);
   }
 }
