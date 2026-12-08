@@ -19,7 +19,7 @@
 | default | assets/cursors/cursor-default-ru.svg?v=92b6601f9e75 | assets/cursors/cursor-default-eng.svg?v=cd104334dd6b |
 | link | assets/cursors/cursor-pointer-ru.svg?v=7fd69b31583b | assets/cursors/cursor-pointer-eng.svg?v=203fd967efcd |
 | logo | assets/cursors/cursor-pointer-sf-ru.svg?v=ff806eee0f23 | assets/cursors/cursor-pointer-sf-eng.svg?v=25bc678b13c8 |
-| zoom | assets/cursors/cursor-zoom-in.svg?v=e877f5e3e008 | |
+| zoom | assets/cursors/cursor-zoom-in.svg?v=a9ddf40f4d1a | |
 | email | assets/cursors/cursor-mail-ru.svg?v=987fda16ba5b | assets/cursors/cursor-mail-eng.svg?v=db7d6f950990 |
 | avatar | assets/cursors/cursor-avatar-ru.svg?v=86e40f8dacfc | assets/cursors/cursor-avatar-eng.svg?v=d084b209254d |
 | close | assets/cursors/cursor-close-modal.svg?v=3154ad4d7f82 | |
