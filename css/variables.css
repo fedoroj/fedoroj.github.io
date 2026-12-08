@@ -982,7 +982,7 @@
   --cursor-avatar-en: url("../assets/cursors/cursor-avatar-eng.svg?v=d084b209254d") 0 0, pointer;
   --cursor-logo-ru: url("../assets/cursors/cursor-pointer-sf-ru.svg?v=ff806eee0f23") 4 4, pointer;
   --cursor-logo-en: url("../assets/cursors/cursor-pointer-sf-eng.svg?v=25bc678b13c8") 4 4, pointer;
-  --cursor-zoom: url("../assets/cursors/cursor-zoom-in.svg?v=a9ddf40f4d1a") 13 13, zoom-in;
+  --cursor-zoom: url("../assets/cursors/cursor-zoom-in.svg?v=81e2855054c3") 13 13, zoom-in;
   --cursor-close: url("../assets/cursors/cursor-close-modal.svg?v=3154ad4d7f82") 0 0, pointer;
   --cursor-text: url("../assets/cursors/cursor-text.svg?v=ed12d94f6f3e") 12 14, text;
   --cursor-default: var(--cursor-default-ru);
