@@ -299,12 +299,13 @@
   const cursorSettings = {
     default: [0, 0, 'default'], link: [0, 0, 'pointer'],
     email: [0, 0, 'pointer'], avatar: [0, 0, 'pointer'],
+    logo: [4, 4, 'pointer'], zoom: [13, 13, 'zoom-in'],
     close: [0, 0, 'pointer'], text: [12, 14, 'text']
   };
   function cursorValues(section) {
     const settings = section['Курсоры'] ? Object.fromEntries(rows(section, 'Курсоры').map(([key, ru, en]) => [key, { ru, en: en || ru }])) : {};
     return Object.entries(cursorSettings).flatMap(([key, [x, y, fallback]]) => {
-      const shared = key === 'close' || key === 'text';
+      const shared = key === 'close' || key === 'text' || key === 'zoom';
       return (shared ? ['ru'] : ['ru', 'en']).map(lang => {
         const path = settings[key]?.[lang];
         return [`--cursor-${key}${shared ? '' : '-' + lang}`, path ? `url(${JSON.stringify(url(path, base, true))}) ${x} ${y}, ${fallback}` : null];

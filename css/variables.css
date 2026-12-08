@@ -980,18 +980,23 @@
   --cursor-email-en: url("../assets/cursors/cursor-mail-eng.svg?v=db7d6f950990") 0 0, pointer;
   --cursor-avatar-ru: url("../assets/cursors/cursor-avatar-ru.svg?v=86e40f8dacfc") 0 0, pointer;
   --cursor-avatar-en: url("../assets/cursors/cursor-avatar-eng.svg?v=d084b209254d") 0 0, pointer;
+  --cursor-logo-ru: url("../assets/cursors/cursor-pointer-sf-ru.svg?v=ff806eee0f23") 4 4, pointer;
+  --cursor-logo-en: url("../assets/cursors/cursor-pointer-sf-eng.svg?v=25bc678b13c8") 4 4, pointer;
+  --cursor-zoom: url("../assets/cursors/cursor-zoom-in.svg?v=e877f5e3e008") 13 13, zoom-in;
   --cursor-close: url("../assets/cursors/cursor-close-modal.svg?v=3154ad4d7f82") 0 0, pointer;
   --cursor-text: url("../assets/cursors/cursor-text.svg?v=ed12d94f6f3e") 12 14, text;
   --cursor-default: var(--cursor-default-ru);
   --cursor-link: var(--cursor-link-ru);
   --cursor-email: var(--cursor-email-ru);
   --cursor-avatar: var(--cursor-avatar-ru);
+  --cursor-logo: var(--cursor-logo-ru);
 }
 html[lang="en"] {
   --cursor-default: var(--cursor-default-en);
   --cursor-link: var(--cursor-link-en);
   --cursor-email: var(--cursor-email-en);
   --cursor-avatar: var(--cursor-avatar-en);
+  --cursor-logo: var(--cursor-logo-en);
 }
 
 /* ТЕГИ КЕЙСОВ — базовые цвета выбираются по имени в site.md.

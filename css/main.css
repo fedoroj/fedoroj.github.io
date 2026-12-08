@@ -2409,6 +2409,18 @@ html:has(#aboutVideoDialog[open], #caseDialog[open]),
 [data-fancybox-close] * {
   cursor: var(--cursor-close);
 }
+/* Логотип в навигации на десктопе — свой курсор под текущий язык. */
+@media (min-width: 1025px) {
+  .fixed-nav .logo {
+    cursor: var(--cursor-logo);
+  }
+}
+/* Кадры, которые открываются в просмотрщике: курсор «приблизить».
+   Внутри Fancybox правило не срабатывает — у него нет data-fancybox. */
+a[data-fancybox],
+a[data-fancybox] :where(*) {
+  cursor: var(--cursor-zoom);
+}
 
 /* На сенсорных экранах feedback только при удержании пальца, без задержки отпускания. */
 @media (hover: none), (pointer: coarse) {
