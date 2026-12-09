@@ -426,9 +426,11 @@ These decisions were made deliberately; do not roll them back:
 - **Background dot grid** (`js/page-dots.js`, canvas `.page-dots`): dots repel
   from the cursor and flash; a click sends a wave. While the cursor moves the
   grid is visible; when it stops for 0.45 s the dots fade out and stay
-  invisible until the cursor moves again (like bencho.dev). Enabled only with
-  `(hover: hover) and (pointer: fine)` and without `prefers-reduced-motion`;
-  the loop stops once the grid has faded and everything settled. Grid step is
+  invisible until the cursor moves again (like bencho.dev). On devices with a
+  cursor it is enabled with `(hover: hover) and (pointer: fine)`; on touch
+  screens the grid never stays visible and a tap only sends the wave. Disabled
+  under `prefers-reduced-motion`; the loop stops once the grid has faded and
+  everything settled. Grid step is
   20 px and dot radius 0.75 px — same as HeroDots on bencho.dev; in the light
   theme brightness is multiplied by 1.2, in the dark by 1 (that is why dots on
   white look smaller even though the geometry is identical — an optical

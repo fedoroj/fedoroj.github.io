@@ -2,8 +2,8 @@
    и вспыхивают, клик даёт расходящуюся волну. Пока курсор не двигается, точки
    гаснут, как на bencho.dev, и снова проявляются при движении. Без зависимостей
    и без таймеров: один requestAnimationFrame, который останавливается, когда
-   всё успокоилось. Включается только на устройствах с курсором и без
-   prefers-reduced-motion. */
+   всё успокоилось. На тач-экранах сетка не висит постоянно: тап даёт только
+   волну от точки нажатия. Отключается при prefers-reduced-motion. */
 (() => {
   'use strict';
 
@@ -12,10 +12,13 @@
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-  if (!fine.matches || reduced.matches) {
+  if (reduced.matches) {
     canvas.remove();
     return;
   }
+  // На тач-экранах курсора нет, поэтому сетка не висит постоянно: она
+  // проявляется только на тап и расходится волной от точки нажатия.
+  const touchOnly = !fine.matches;
 
   const ctx = canvas.getContext('2d');
   if (!ctx) {
@@ -107,7 +110,7 @@
 
   // Текст и ссылки: над ними точки чуть прозрачнее, чтобы не мешать чтению
   // и не спорить с интерактивными элементами.
-  const TEXT_SELECTOR = 'p, h1, h2, h3, h4, h5, h6, li, dt, dd, figcaption, blockquote, td, th, pre, code, label, textarea, [contenteditable="true"], a[href], .about-value, .footer-meta, .footer-note, .work-year, .work-tag, .experience-heading, .experience-date';
+  const TEXT_SELECTOR = 'p, h1, h2, h3, h4, h5, h6, li, dt, dd, figcaption, blockquote, td, th, pre, code, label, textarea, [contenteditable="true"], a[href], .section-label, .about-value, .footer-meta, .footer-note, .work-year, .work-tag, .experience-heading, .experience-date';
   function isTextTarget(target) {
     if (!(target instanceof Element)) return false;
     if (target.closest(TEXT_SELECTOR)) return true;
@@ -203,7 +206,7 @@
     else lastTime = 0;
   }
 
-  window.addEventListener('pointermove', event => {
+  if (!touchOnly) window.addEventListener('pointermove', event => {
     pointerX = event.clientX;
     pointerY = event.clientY;
     overText = isTextTarget(event.target);
@@ -212,7 +215,7 @@
   }, { passive: true });
 
   window.addEventListener('pointerdown', event => {
-    overText = isTextTarget(event.target);
+    if (!touchOnly) overText = isTextTarget(event.target);
     lastPointerAt = performance.now();
     ripples.push({ x: event.clientX, y: event.clientY, at: performance.now() });
     if (ripples.length > 5) ripples.shift();
@@ -220,7 +223,7 @@
   }, { passive: true });
 
   // Ушли из окна — сетка гаснет, точки успокаиваются, цикл останавливается.
-  document.addEventListener('pointerleave', () => {
+  if (!touchOnly) document.addEventListener('pointerleave', () => {
     pointerX = -9999;
     pointerY = -9999;
     overText = false;

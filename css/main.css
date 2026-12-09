@@ -154,12 +154,36 @@ section {
   gap: var(--space-2);
 }
 .hero-status__dot {
+  position: relative;
   flex: none;
   width: var(--status-dot-size);
   height: var(--status-dot-size);
   border-radius: var(--radius-circle);
   background: var(--color-status-available);
   animation: status-pulse var(--duration-status-pulse) ease-in-out infinite;
+}
+/* Мини-радар: кольцо стартует, когда точка полностью непрозрачна,
+   расширяется и гаснет за первую половину цикла. */
+.hero-status__dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--color-status-available);
+  border-radius: inherit;
+  animation: status-radar var(--duration-status-pulse) ease-out infinite;
+  pointer-events: none;
+}
+@keyframes status-radar {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  55%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
 }
 @keyframes status-pulse {
   0%,
@@ -171,8 +195,12 @@ section {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-status__dot {
+  .hero-status__dot,
+  .hero-status__dot::after {
     animation: none;
+  }
+  .hero-status__dot::after {
+    display: none;
   }
 }
 
@@ -491,6 +519,14 @@ section {
   text-decoration-color: var(--link-underline-color-hover);
   transition-duration: var(--link-transition-hover);
 }
+}
+/* Язык в шапке ведёт себя как на десктопе: один вариант и красный hover,
+   хотя кнопка живёт в плавающей шапке. */
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .site-header .lang-btn:hover {
+    color: var(--link-color-hover);
+    border-color: var(--link-color-hover);
+  }
 }
 
 /* Зум меню не меняет размеры строк и не сдвигает соседние пункты.
@@ -937,6 +973,12 @@ section {
 
 .lang-btn.active {
   color: var(--color-text-primary);
+}
+
+/* Одна кнопка за раз, как на телефоне: показываем только язык,
+   на который можно переключиться. Активный скрыт. */
+.fixed-lang .lang-btn.active {
+  display: none;
 }
 
 /* Обо мне: фото, вступление и остальные блоки одной ширины — --about-panel-width.
@@ -2348,7 +2390,7 @@ section {
 }
 
 .icon--check {
-  --icon-url: url("../assets/icons/check.svg");
+  --icon-url: url("../assets/icons/check-fill-20.svg");
 }
 /* Toast — один компонент для уведомлений, тексты находятся в site.md. */
 .toast {
@@ -2406,7 +2448,7 @@ html { cursor: var(--cursor-default); }
        input[type="search"], input[type="password"], input[type="tel"],
        input[type="url"], input[type="number"],
        .about-value, .footer-meta, .footer-note, .work-year, .work-tag,
-       .experience-heading, .experience-date) {
+       .experience-heading, .experience-date, .section-label) {
   cursor: var(--cursor-text);
 }
 /* Кликабельная карточка сохраняет курсор ссылки и над вложенными текстами. */
@@ -2593,7 +2635,8 @@ a[data-fancybox] :where(*) {
   }
 }
 @media (max-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .site-header .header-outline:hover {
+  /* Язык — исключение: у него красный hover, как у переключателя на десктопе. */
+  .site-header .header-outline:not(.lang-btn):hover {
     background-color: var(--btn-bg-hover);
     border-color: var(--btn-border-hover);
     color: var(--btn-text-hover);
