@@ -702,6 +702,12 @@ updateHeaderState();
     if (name) anchor.download = name;
     anchor.rel = 'noopener';
     anchor.style.display = 'none';
+    // Синтетический клик не должен доходить до общего обработчика ссылок
+    // и играть второй звук поверх звука пункта меню.
+    anchor.addEventListener('click', function (event) {
+      event.stopPropagation();
+      event.uiSoundHandled = true;
+    }, { once: true });
     document.body.append(anchor);
     anchor.click();
     anchor.remove();
@@ -801,6 +807,7 @@ updateHeaderState();
     button.addEventListener('click', function (event) {
       event.preventDefault();
       event.stopPropagation();
+      event.uiSoundHandled = true;
       uiSounds?.playUISound('click');
       closeMenu();
       action();
