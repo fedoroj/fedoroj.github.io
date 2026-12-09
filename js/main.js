@@ -498,6 +498,23 @@ function configureToast(values) {
   Object.keys(toastLabels).forEach(function(key) { if (values[key]) toastLabels[key] = values[key]; });
   updateToastLabel();
 }
+function resetToastOffset(toast) {
+  toast.style.setProperty('--toast-dx', '0px');
+  toast.style.setProperty('--toast-dy', '0px');
+}
+function hideToast() {
+  var toast = document.getElementById('siteToast');
+  clearTimeout(toastTimer); clearTimeout(toastHideTimer);
+  toast.classList.remove('is-visible', 'is-dragging', 'is-swipe-out');
+  resetToastOffset(toast);
+  toastHideTimer = setTimeout(function() { toast.hidden = true; }, 180);
+}
+function scheduleToastHide() {
+  var toast = document.getElementById('siteToast');
+  clearTimeout(toastTimer);
+  var duration = parseFloat(getComputedStyle(toast).getPropertyValue('--toast-display-duration')) || 3000;
+  toastTimer = setTimeout(hideToast, duration);
+}
 function showToast(failed, key) {
   var toast = document.getElementById('siteToast');
   clearTimeout(toastTimer); clearTimeout(toastHideTimer);
@@ -505,15 +522,69 @@ function showToast(failed, key) {
   toast.dataset.kind = failed ? 'error' : 'success';
   toast.querySelector('.icon').className = 'icon ' + (failed ? 'icon--close' : 'icon--check');
   updateToastLabel();
+  toast.classList.remove('is-dragging', 'is-swipe-out');
+  resetToastOffset(toast);
   toast.hidden = false;
   toast.getBoundingClientRect();
   toast.classList.add('is-visible');
-  var duration = parseFloat(getComputedStyle(toast).getPropertyValue('--toast-display-duration')) || 3000;
-  toastTimer = setTimeout(function() {
-    toast.classList.remove('is-visible');
-    toastHideTimer = setTimeout(function() { toast.hidden = true; }, 180);
-  }, duration);
+  scheduleToastHide();
 }
+function dismissToast(dx, dy) {
+  var toast = document.getElementById('siteToast');
+  clearTimeout(toastTimer); clearTimeout(toastHideTimer);
+  toast.classList.remove('is-dragging');
+  toast.classList.add('is-visible', 'is-swipe-out');
+  toast.style.setProperty('--toast-dx', (dx * 3) + 'px');
+  toast.style.setProperty('--toast-dy', (dy * 3) + 'px');
+  toastHideTimer = setTimeout(function() {
+    toast.hidden = true;
+    toast.classList.remove('is-visible', 'is-swipe-out');
+    resetToastOffset(toast);
+  }, 180);
+}
+(function initToastGestures() {
+  var toast = document.getElementById('siteToast');
+  if (!toast) return;
+  var drag = null;
+  toast.addEventListener('pointerdown', function(event) {
+    if (toast.hidden || event.button !== 0) return;
+    event.stopPropagation();
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    clearTimeout(toastTimer); clearTimeout(toastHideTimer);
+    toast.classList.remove('is-swipe-out');
+    toast.classList.add('is-dragging');
+    try { toast.setPointerCapture(event.pointerId); } catch (error) {}
+  });
+  toast.addEventListener('pointermove', function(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    event.preventDefault();
+    toast.style.setProperty('--toast-dx', (event.clientX - drag.x) + 'px');
+    toast.style.setProperty('--toast-dy', (event.clientY - drag.y) + 'px');
+  });
+  toast.addEventListener('pointerup', function(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    var dx = event.clientX - drag.x;
+    var dy = event.clientY - drag.y;
+    var distance = Math.hypot(dx, dy);
+    drag = null;
+    toast.classList.remove('is-dragging');
+    try { toast.releasePointerCapture(event.pointerId); } catch (error) {}
+    event.stopPropagation();
+    if (distance > 48) dismissToast(dx, dy);
+    else if (distance < 4) hideToast();
+    else { resetToastOffset(toast); scheduleToastHide(); }
+  });
+  toast.addEventListener('pointercancel', function() {
+    if (!drag) return;
+    drag = null;
+    toast.classList.remove('is-dragging');
+    resetToastOffset(toast);
+    scheduleToastHide();
+  });
+  toast.addEventListener('click', function(event) {
+    event.stopPropagation();
+  });
+})();
 async function copyEmail(address) {
   try {
     if (!navigator.clipboard) throw new Error('Clipboard API unavailable');
@@ -645,6 +716,7 @@ document.addEventListener('pointermove', function (event) {
 
   var menuOpen = false;
   var lastFocus = null;
+  var indicator = null;
   var TEXT_TARGETS = 'p, h1, h2, h3, h4, h5, h6, li, dt, dd, figcaption, blockquote, td, th, pre, code, label, .section-label, .work-year, .work-tag, .work-caption, .work-description, .archive-detail, .about-value, .footer-meta, .footer-note, .experience-heading, .experience-date, .publication-title, .publication-description';
 
   var contextMenuLabels = {
@@ -861,12 +933,31 @@ document.addEventListener('pointermove', function (event) {
     return { back: history.length > 1, forward: true };
   }
 
+  function moveIndicator(target) {
+    if (!indicator) return;
+    if (!target || target.disabled) {
+      indicator.classList.remove('is-active');
+      return;
+    }
+    var menuRect = menu.getBoundingClientRect();
+    var rect = target.getBoundingClientRect();
+    indicator.style.top = (rect.top - menuRect.top + menu.scrollTop) + 'px';
+    indicator.style.left = (rect.left - menuRect.left) + 'px';
+    indicator.style.width = rect.width + 'px';
+    indicator.style.height = rect.height + 'px';
+    indicator.classList.add('is-active');
+  }
+
   function build(target) {
     menu.replaceChildren();
+    indicator = document.createElement('div');
+    indicator.className = 'context-menu__indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    menu.append(indicator);
     var context = detect(target);
     item(t('Связаться'), function () { window.open(telegramHref(), '_blank', 'noopener'); }, 'context-menu__icon--telegram');
     item(t('Нанять'), function () { location.href = emailHref(); }, 'context-menu__icon--mail');
-    item(t('Связаться в LinkedIn'), function () { window.open(linkedinHref(), '_blank', 'noopener'); }, 'context-menu__icon--telegram');
+    item(t('Связаться в LinkedIn'), function () { window.open(linkedinHref(), '_blank', 'noopener'); }, 'context-menu__icon--linkedin');
 
     var groups = [];
     if (context.link) {
@@ -950,6 +1041,7 @@ document.addEventListener('pointermove', function (event) {
       menu.hidden = true;
     }
     menu.replaceChildren();
+    indicator = null;
     if (restoreFocus !== false && lastFocus && lastFocus.isConnected) {
       lastFocus.focus({ preventScroll: true });
     }
@@ -988,10 +1080,16 @@ document.addEventListener('pointermove', function (event) {
 
   menu.addEventListener('pointerover', function (event) {
     var target = event.target.closest('.context-menu__item');
-    if (target && target !== document.activeElement) target.focus({ preventScroll: true });
+    if (target && !target.disabled) {
+      if (target !== document.activeElement) target.focus({ preventScroll: true });
+      moveIndicator(target);
+    } else {
+      moveIndicator(null);
+    }
   });
-  // Ушли курсором из меню — снимаем подсветку с последнего пункта.
+  // Ушли курсором из меню — снимаем подсветку и возвращаем фокус контейнеру.
   menu.addEventListener('pointerleave', function () {
+    moveIndicator(null);
     if (document.activeElement && document.activeElement.closest('.context-menu__item')) {
       menu.focus({ preventScroll: true });
     }
@@ -1009,11 +1107,15 @@ document.addEventListener('pointermove', function (event) {
         items[event.key === 'ArrowDown' ? 0 : items.length - 1].focus();
       } else {
         var step = event.key === 'ArrowDown' ? 1 : -1;
-        items[(index + step + items.length) % items.length].focus();
+        var next = items[(index + step + items.length) % items.length];
+        next.focus();
+        moveIndicator(next);
       }
     } else if (event.key === 'Home' || event.key === 'End') {
       event.preventDefault();
-      items[event.key === 'Home' ? 0 : items.length - 1].focus();
+      var edge = items[event.key === 'Home' ? 0 : items.length - 1];
+      edge.focus();
+      moveIndicator(edge);
     } else if (event.key === 'Tab') {
       closeMenu();
     }

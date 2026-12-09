@@ -47,6 +47,7 @@ js/
 assets/                 fonts, images, video, logos, preview, cursors, icons, vendor
   icons/mail-16.svg     source for the Hire icon (inlined in the menu CSS)
   icons/check-fill-20.svg  source for the inlined toast check
+  icons/linkedin-20.svg  source for the LinkedIn menu icon
   images/avatar-feather-*.svg  three masks for the soft avatar edge
 build_index.py          css/js/font versions + Open Graph from site.md
 subset_fonts.py         rebuilds font subsets
@@ -417,6 +418,10 @@ These decisions were made deliberately; do not roll them back:
   `assets/icons/check-fill-20.svg`). On the first toast the mask must not be a
   separate request that arrives after the text. This is the same rule as the
   theme icons.
+- **Toast** (`#siteToast`) is interactive: a click dismisses it and a pointer
+  drag in any direction over 48 px swipes it away; otherwise it auto-hides.
+  Its pointer events stop propagation so it does not close an open case dialog.
+  Keep `pointer-events: auto`; do not lock it to `none`.
 - **The tools block expands smoothly** at every breakpoint: `setToolsExpanded`
   in `cases.js` animates the text height between the 3-line clamp and the full
   content over 250 ms, keeping `line-clamp` off while collapsing so the text is
@@ -483,13 +488,15 @@ These decisions were made deliberately; do not roll them back:
   `site.md` → `## Контекстное меню`; the JS only keeps fallback copy. It always
   shows contact, hire and LinkedIn, then image/video/link/text actions, with
   icons only on those personal actions (Birman's rule: do not icon every row);
-  LinkedIn temporarily uses the Telegram icon until its own arrives. Empty space
+  LinkedIn has its own icon. Empty space
   adds Back/Forward/Reload after the same single divider; Back and Forward are
-  disabled when the Navigation API or history says they are unavailable. It
-  blocks page scrolling with wheel/keyboard/touch events but keeps the
-  scrollbar visible; do not lock it with `overflow: hidden`. A temporary
-  download anchor must stop propagation, otherwise the global link handler
-  adds a second click sound.
+  disabled when the Navigation API or history says they are unavailable.
+  Hover is one shared indicator (`context-menu__indicator`) that slides between
+  rows; do not put a background back on individual items. Disabled items use
+  the custom `--cursor-default`. It blocks page scrolling with
+  wheel/keyboard/touch events but keeps the scrollbar visible; do not lock it
+  with `overflow: hidden`. A temporary download anchor must stop propagation,
+  otherwise the global link handler adds a second click sound.
 - **Outline button glow**: a `::before` on `.btn--outline` and
   `.btn.back-to-top` is masked to the 1 px border ring (`mask-composite:
   exclude`). A delegated `pointermove` updates `--btn-glow-x/y`; the glow is
