@@ -215,6 +215,12 @@ main {
     border-radius: var(--mobile-header-radius);
     animation: header-drop var(--mobile-header-transition) ease;
   }
+  /* Прокрутили обратно к началу: fixed-шапка не исчезает рывком. */
+  .site-header.is-pinned.is-fading-out {
+    opacity: 0;
+    transition: opacity 180ms ease;
+    pointer-events: none;
+  }
   @keyframes header-drop {
     from {
       transform: translateY(calc(-100% - var(--mobile-header-offset-top)));
@@ -229,6 +235,10 @@ main {
     }
     .site-header.is-pinned {
       animation: none;
+    }
+    .site-header.is-pinned.is-fading-out {
+      opacity: 0;
+      transition: none;
     }
   }
   .site-header:has(.fixed-nav.is-open) {

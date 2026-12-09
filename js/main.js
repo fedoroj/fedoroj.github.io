@@ -660,9 +660,26 @@ document.addEventListener('click', function(event) {
 // CTA появляются, когда hero полностью прошёл под верхней границей окна.
 var headerActions = document.getElementById('headerActions');
 var headerHero = document.getElementById('hero');
+// ?header=motion — тестовый вариант появления двух новых кнопок.
+var headerMotion = new URLSearchParams(location.search).get('header') === 'motion';
+var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 function updateHeaderActions() {
   var visible = !headerHero.hasAttribute('data-cms-pending') && window.matchMedia('(max-width: 1024px)').matches && headerHero.getBoundingClientRect().bottom <= 0;
+  var wasVisible = !headerActions.hidden;
   headerActions.hidden = !visible;
+  if (visible && !wasVisible && headerMotion && !reducedMotion.matches && headerActions.animate) {
+    headerActions.querySelectorAll('.btn').forEach(function(button, index) {
+      button.animate([
+        { opacity: 0, transform: 'translateX(12px)' },
+        { opacity: 1, transform: 'translateX(0)' }
+      ], {
+        duration: 220,
+        delay: index * 45,
+        easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)',
+        fill: 'both'
+      });
+    });
+  }
 }
 // Три состояния плавающей шапки: нулевое (без стекла), первое (стекло)
 // и второе (стекло + CTA). Пока меню раскрыто, состояние не трогаем.
@@ -675,23 +692,46 @@ if (siteHeader) {
 }
 // Вторая шапка появляется через 120px прокрутки.
 var HEADER_PIN_AT = 120;
+var headerFadeTimer = 0;
 function updateHeaderState() {
   if (!siteHeader || !headerSpacer) return;
   if (!window.matchMedia('(max-width: 1024px)').matches) {
-    siteHeader.classList.remove('is-pinned');
+    clearTimeout(headerFadeTimer); headerFadeTimer = 0;
+    siteHeader.classList.remove('is-pinned', 'is-fading-out');
     headerSpacer.classList.remove('is-active');
     return;
   }
-  if (siteHeader.querySelector('.fixed-nav.is-open')) return;
-  var pinned = window.scrollY > HEADER_PIN_AT;
-  if (pinned === siteHeader.classList.contains('is-pinned')) return;
-  if (pinned) {
-    headerSpacer.classList.add('is-active');
-    siteHeader.classList.add('is-pinned');
-  } else {
-    siteHeader.classList.remove('is-pinned');
-    headerSpacer.classList.remove('is-active');
+  if (siteHeader.querySelector('.fixed-nav.is-open')) {
+    clearTimeout(headerFadeTimer); headerFadeTimer = 0;
+    siteHeader.classList.remove('is-fading-out');
+    return;
   }
+  var pinned = window.scrollY > HEADER_PIN_AT;
+  if (pinned) {
+    clearTimeout(headerFadeTimer); headerFadeTimer = 0;
+    siteHeader.classList.remove('is-fading-out');
+    if (!siteHeader.classList.contains('is-pinned')) {
+      headerSpacer.classList.add('is-active');
+      siteHeader.classList.add('is-pinned');
+    }
+    return;
+  }
+  if (reducedMotion.matches) {
+    siteHeader.classList.remove('is-pinned', 'is-fading-out');
+    headerSpacer.classList.remove('is-active');
+    return;
+  }
+  if (!siteHeader.classList.contains('is-pinned') || siteHeader.classList.contains('is-fading-out')) return;
+  siteHeader.classList.add('is-fading-out');
+  headerFadeTimer = setTimeout(function() {
+    headerFadeTimer = 0;
+    if (window.scrollY > HEADER_PIN_AT) {
+      siteHeader.classList.remove('is-fading-out');
+      return;
+    }
+    siteHeader.classList.remove('is-pinned', 'is-fading-out');
+    headerSpacer.classList.remove('is-active');
+  }, 200);
 }
 
 var headerFrame = 0;

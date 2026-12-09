@@ -2435,7 +2435,8 @@ section {
   to { background-position: -50% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.content-state[data-content-state="loading"], .media-state[data-media-state="loading"], .case-skeleton__shape) {
+  :is(.content-state[data-content-state="loading"], .media-state[data-media-state="loading"], .case-skeleton__shape),
+  .avatar[data-media-state="loading"] .avatar__media {
     animation: none;
   }
 }
@@ -2485,6 +2486,21 @@ section {
 }
 .avatar.media-state {
   aspect-ratio: var(--hero-avatar-ratio);
+}
+/* Скелетон аватарки живёт в маскированной обёртке, а не квадратом 200px. */
+.avatar.media-state:not([data-media-state="ready"]) {
+  background: transparent;
+}
+.avatar[data-media-state="loading"] .avatar__media {
+  background-color: var(--media-placeholder-bg);
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    var(--skeleton-highlight) 50%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  animation: skeleton-loading var(--skeleton-duration) ease-in-out infinite;
 }
 .avatar:not([data-media-state="ready"]) .avatar__control {
   visibility: hidden;
@@ -2869,7 +2885,8 @@ a[data-fancybox] :where(*) {
   gap: var(--space-2);
   width: 100%;
   margin: 0;
-  padding: var(--space-1-5) var(--space-2);
+  /* Чуть больше снизу: оптика Geist Mono и иконок совпадает по центру. */
+  padding: 5.5px var(--space-2) 6.5px;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;

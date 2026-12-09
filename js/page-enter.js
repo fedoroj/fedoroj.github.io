@@ -9,8 +9,32 @@
   let contentReady = false;
   let fallback;
 
+  let startTimer = 0;
+  function scheduleStart() {
+    if (started) return;
+    clearTimeout(startTimer);
+    startTimer = setTimeout(() => {
+      let frames = 0;
+      let stable = 0;
+      let lastY = window.scrollY;
+      const tick = () => {
+        if (window.scrollY === lastY) stable += 1;
+        else { lastY = window.scrollY; stable = 0; }
+        frames += 1;
+        // Ждём восстановления позиции скролла после reload, но не дольше ~20 кадров.
+        if (stable >= 2 || frames >= 20) start();
+        else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, 30);
+  }
+
   function start() {
-    if (started || document.readyState === 'loading') return;
+    if (started) return;
+    if (document.readyState === 'loading') {
+      scheduleStart();
+      return;
+    }
     started = true;
     clearTimeout(fallback);
     try {
@@ -58,14 +82,14 @@
 
   document.addEventListener('site-content-ready', () => {
     contentReady = true;
-    start();
+    scheduleStart();
   }, { once: true });
   document.addEventListener('DOMContentLoaded', () => {
-    if (contentReady) start();
+    if (contentReady) scheduleStart();
     // При медленном Markdown или ошибке CMS не держим страницу невидимой.
-    else fallback = setTimeout(start, 1500);
+    else fallback = setTimeout(scheduleStart, 1500);
   }, { once: true });
   reducedMotion.addEventListener('change', event => {
-    if (event.matches) start();
+    if (event.matches) scheduleStart();
   });
 })();

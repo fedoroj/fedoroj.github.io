@@ -423,6 +423,10 @@ These decisions were made deliberately; do not roll them back:
   to the dominant axis. The cursor stays the custom `--cursor-default`, not a
   grab hand. Its pointer events stop propagation so it does not close an open
   case dialog. Keep `pointer-events: auto`; do not lock it to `none`.
+- **Page entrance** (`js/page-enter.js`) waits for the content and for the
+  scroll position to settle before revealing the visible elements, so a reload
+  in the middle of the page blurs/fades the current section rather than the
+  hero that is about to scroll away. Do not remove the scroll-settle step.
 - **The tools block expands smoothly** at every breakpoint: `setToolsExpanded`
   in `cases.js` animates the text height between the 3-line clamp and the full
   content over 250 ms, keeping `line-clamp` off while collapsing so the text is
@@ -439,7 +443,9 @@ These decisions were made deliberately; do not roll them back:
   "EN"/"RU". Desktop keeps normal text selection.
 - **Avatar** — poster plus swap to the animation after loading. The visual
   edge is the three-mask soft feather described in 3.1.1; the mask sits on the
-  wrapper and the video alone scales on hover.
+  wrapper and the video alone scales on hover. The loading skeleton is painted
+  on `.avatar__media`, not `.avatar`, so it is clipped by the same masks and
+  never appears as a 200 px square.
 - **Card videos do not load before scroll.** While a card is far away a poster
   placeholder is shown; the clip is attached when the frame approaches the
   viewport.
@@ -625,10 +631,12 @@ at every width.
   drops in. A spacer keeps the header height in the flow, so the page does not
   jump.
 - **CTA**: once the hero has scrolled past, CV and Telegram are added to the
-  right cluster.
+  right cluster. With the `?header=motion` prototype flag they fade and slide
+  in with a 45 ms stagger; without the flag they appear as before.
 
-The zero state does not animate and scrolls away with the page. Reduced motion
-disables the drop-in animation.
+The zero state does not animate and scrolls away with the page. Scrolling back
+to the top fades the pinned glass bar out (`is-fading-out`) before it becomes
+static again. Reduced motion disables both the drop-in and the fade.
 
 **Main navigation** (≥768 px): all items use the primary colour, so there is no
 black/grey active highlight. The active item gets a trailing `←` via
