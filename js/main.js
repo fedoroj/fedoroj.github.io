@@ -637,24 +637,33 @@ updateHeaderState();
   var lastFocus = null;
   var TEXT_TARGETS = 'p, h1, h2, h3, h4, h5, h6, li, dt, dd, figcaption, blockquote, td, th, pre, code, label, .section-label, .work-year, .work-tag, .work-caption, .work-description, .archive-detail, .about-value, .footer-meta, .footer-note, .experience-heading, .experience-date, .publication-title, .publication-description';
 
-  var labels = {
-    contact: ['Связаться с Сергеем', 'Connect with Serge'],
-    hire: ['Нанять Сергея', 'Hire Serge'],
-    copyImage: ['Копировать изображение', 'Copy Image'],
-    openImage: ['Открыть изображение в новой вкладке', 'Open Image in New Tab'],
-    saveImage: ['Сохранить изображение', 'Save Image'],
-    openVideo: ['Открыть видео в новой вкладке', 'Open Video in New Tab'],
-    saveFrame: ['Сохранить кадр видео как', 'Save Video Frame As'],
-    saveVideo: ['Сохранить видео как', 'Save Video As'],
-    copy: ['Копировать', 'Copy'],
-    openLink: ['Открыть ссылку в новой вкладке', 'Open Link in New Tab'],
-    openWindow: ['Открыть ссылку в новом окне', 'Open Link in New Window'],
-    copyLink: ['Скопировать адрес ссылки', 'Copy Link Address'],
-    inspect: ['Просмотреть код', 'Inspect Code']
+  var contextMenuLabels = {
+    'Связаться': { ru: 'Связаться с Сергеем', en: 'Connect with Serge' },
+    'Нанять': { ru: 'Нанять Сергея', en: 'Hire Serge' },
+    'Копировать изображение': { ru: 'Копировать изображение', en: 'Copy Image' },
+    'Открыть изображение': { ru: 'Открыть изображение в новой вкладке', en: 'Open Image in New Tab' },
+    'Сохранить изображение': { ru: 'Сохранить изображение', en: 'Save Image' },
+    'Открыть видео': { ru: 'Открыть видео в новой вкладке', en: 'Open Video in New Tab' },
+    'Сохранить кадр видео': { ru: 'Сохранить кадр видео как', en: 'Save Video Frame As' },
+    'Сохранить видео': { ru: 'Сохранить видео как', en: 'Save Video As' },
+    'Копировать': { ru: 'Копировать', en: 'Copy' },
+    'Открыть ссылку': { ru: 'Открыть ссылку в новой вкладке', en: 'Open Link in New Tab' },
+    'Открыть ссылку в окне': { ru: 'Открыть ссылку в новом окне', en: 'Open Link in New Window' },
+    'Скопировать адрес ссылки': { ru: 'Скопировать адрес ссылки', en: 'Copy Link Address' }
   };
-
-  function t(value) {
-    return document.documentElement.lang === 'en' ? value[1] : value[0];
+  function configureContextMenu(values) {
+    if (!values) return;
+    Object.keys(contextMenuLabels).forEach(function (key) {
+      var value = values[key];
+      if (value && (value.ru || value.en)) contextMenuLabels[key] = value;
+    });
+  }
+  window.configureContextMenu = configureContextMenu;
+  function t(key) {
+    var value = contextMenuLabels[key] || {};
+    return document.documentElement.lang === 'en'
+      ? (value.en || value.ru || '')
+      : (value.ru || value.en || '');
   }
   function telegramHref() {
     var link = document.getElementById('telegramCTA');
@@ -767,38 +776,27 @@ updateHeaderState();
       showToast(true, 'Не удалось');
     }
   }
-  function openSource() {
-    // Браузер не даёт открыть view-source: из скрипта, поэтому открываем
-    // новую вкладку сразу и показываем в ней сырой HTML страницы текстом.
-    var tab = window.open('', '_blank');
-    if (!tab) { showToast(true, 'Не удалось'); return; }
-    tab.opener = null;
-    fetch(location.href.split('#')[0], { cache: 'no-store' }).then(function (response) {
-      if (!response.ok) throw new Error('source');
-      return response.text();
-    }).then(function (text) {
-      var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-      var url = URL.createObjectURL(blob);
-      tab.location.href = url;
-      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
-    }).catch(function () {
-      try { tab.close(); } catch (error) {}
-      showToast(true, 'Не удалось');
-    });
-  }
-
   function separator() {
     var line = document.createElement('div');
     line.className = 'context-menu__separator';
     line.setAttribute('role', 'separator');
     menu.append(line);
   }
-  function item(label, action) {
+  function item(label, action, icon) {
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'context-menu__item';
     button.setAttribute('role', 'menuitem');
-    button.textContent = label;
+    if (icon) {
+      var iconNode = document.createElement('span');
+      iconNode.className = 'context-menu__icon ' + icon;
+      iconNode.setAttribute('aria-hidden', 'true');
+      button.append(iconNode);
+    }
+    var text = document.createElement('span');
+    text.className = 'context-menu__label';
+    text.textContent = label;
+    button.append(text);
     button.addEventListener('click', function (event) {
       event.preventDefault();
       event.stopPropagation();
@@ -828,46 +826,46 @@ updateHeaderState();
   function build(target) {
     menu.replaceChildren();
     var context = detect(target);
-    item(t(labels.contact), function () { window.open(telegramHref(), '_blank', 'noopener'); });
-    item(t(labels.hire), function () { location.href = emailHref(); });
+    item(t('Связаться'), function () { window.open(telegramHref(), '_blank', 'noopener'); }, 'context-menu__icon--telegram');
+    item(t('Нанять'), function () { location.href = emailHref(); }, 'context-menu__icon--mail');
 
     var groups = [];
     if (context.link) {
       var href = context.link.href;
       groups.push([
-        [t(labels.openLink), function () { window.open(href, '_blank', 'noopener'); }],
-        [t(labels.openWindow), function () { window.open(href, '_blank', 'popup,width=1024,height=768,noopener'); }],
-        [t(labels.copyLink), function () { copyText(href); }]
+        [t('Открыть ссылку'), function () { window.open(href, '_blank', 'noopener'); }],
+        [t('Открыть ссылку в окне'), function () { window.open(href, '_blank', 'popup,width=1024,height=768,noopener'); }],
+        [t('Скопировать адрес ссылки'), function () { copyText(href); }]
       ]);
     }
     if (context.image && context.imageSrc) {
       var imageSrc = context.imageSrc;
       groups.push([
-        [t(labels.copyImage), function () { copyImage(imageSrc); }],
-        [t(labels.openImage), function () { window.open(imageSrc, '_blank', 'noopener'); }],
-        [t(labels.saveImage), function () { download(imageSrc, fileName(imageSrc, 'image')); }]
+        [t('Копировать изображение'), function () { copyImage(imageSrc); }],
+        [t('Открыть изображение'), function () { window.open(imageSrc, '_blank', 'noopener'); }],
+        [t('Сохранить изображение'), function () { download(imageSrc, fileName(imageSrc, 'image')); }]
       ]);
     }
     if (context.video && context.videoSrc) {
       var video = context.video;
       var videoSrc = context.videoSrc;
       groups.push([
-        [t(labels.openVideo), function () { window.open(videoSrc, '_blank', 'noopener'); }],
-        [t(labels.saveFrame), function () { saveFrame(video); }],
-        [t(labels.saveVideo), function () { download(videoSrc, fileName(videoSrc, 'video')); }]
+        [t('Открыть видео'), function () { window.open(videoSrc, '_blank', 'noopener'); }],
+        [t('Сохранить кадр видео'), function () { saveFrame(video); }],
+        [t('Сохранить видео'), function () { download(videoSrc, fileName(videoSrc, 'video')); }]
       ]);
     }
     if (!context.link && !context.image && !context.video && context.text) {
       var text = context.text;
-      groups.push([[t(labels.copy), function () { copyText(text); }]]);
+      groups.push([[t('Копировать'), function () { copyText(text); }]]);
     }
 
-    groups.forEach(function (group) {
+    if (groups.length) {
       separator();
-      group.forEach(function (entry) { item(entry[0], entry[1]); });
-    });
-    separator();
-    item(t(labels.inspect), openSource);
+      groups.forEach(function (group) {
+        group.forEach(function (entry) { item(entry[0], entry[1]); });
+      });
+    }
   }
 
   function place(x, y) {
@@ -881,8 +879,26 @@ updateHeaderState();
     menu.style.top = top + 'px';
   }
 
+  var scrollLockPadding = null;
+  function lockPageScroll() {
+    if (scrollLockPadding !== null) return;
+    scrollLockPadding = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.classList.add('context-menu-open');
+    if (scrollLockPadding > 0) {
+      var basePadding = parseFloat(getComputedStyle(document.body).paddingRight) || 0;
+      document.body.style.paddingRight = (basePadding + scrollLockPadding) + 'px';
+    }
+  }
+  function unlockPageScroll() {
+    if (scrollLockPadding === null) return;
+    document.documentElement.classList.remove('context-menu-open');
+    document.body.style.paddingRight = '';
+    scrollLockPadding = null;
+  }
+
   function openMenu(event) {
     closeMenu(false);
+    lockPageScroll();
     lastFocus = document.activeElement;
     build(event.target);
     menu.style.left = event.clientX + 'px';
@@ -904,6 +920,7 @@ updateHeaderState();
       menu.hidden = true;
     }
     menu.replaceChildren();
+    unlockPageScroll();
     if (restoreFocus !== false && lastFocus && lastFocus.isConnected) {
       lastFocus.focus({ preventScroll: true });
     }
@@ -922,10 +939,14 @@ updateHeaderState();
   document.addEventListener('pointerdown', function (event) {
     if (menuOpen && !menu.contains(event.target)) closeMenu();
   }, true);
-  window.addEventListener('scroll', function () { closeMenu(); }, { passive: true });
   window.addEventListener('resize', function () { closeMenu(); });
   window.addEventListener('blur', function () { closeMenu(); });
   document.addEventListener('languagechange', function () { closeMenu(); });
+
+  menu.addEventListener('pointerover', function (event) {
+    var target = event.target.closest('.context-menu__item');
+    if (target && target !== document.activeElement) target.focus({ preventScroll: true });
+  });
 
   menu.addEventListener('keydown', function (event) {
     var items = [].slice.call(menu.querySelectorAll('.context-menu__item'));

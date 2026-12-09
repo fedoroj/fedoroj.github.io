@@ -2704,61 +2704,102 @@ a[data-fancybox] :where(*) {
 
 /* --------------------------------------------
    Кастомное контекстное меню. Поверхность как у раскрытого
-   мобильного меню: фон темы, blur и обводка.
+   мобильного меню: белое/чёрное, blur и мягкая обводка.
    -------------------------------------------- */
+html.context-menu-open,
+html.context-menu-open body {
+  overflow: hidden;
+}
 .context-menu {
   position: fixed;
   inset: auto;
   z-index: 2147483000;
   box-sizing: border-box;
   width: max-content;
-  min-width: 240px;
-  max-width: min(320px, calc(100vw - 16px));
+  min-width: 220px;
+  max-width: min(300px, calc(100vw - 16px));
   max-height: calc(100dvh - 16px);
   margin: 0;
-  padding: var(--space-2);
+  padding: var(--space-1-5);
   overflow-y: auto;
   overscroll-behavior: contain;
-  border: var(--border-width-thin) solid var(--color-border-mobile-header);
-  border-radius: var(--mobile-header-radius);
+  border: var(--border-width-thin) solid var(--palette-black-10);
+  border-radius: var(--radius-md);
   background: var(--color-mobile-header);
   -webkit-backdrop-filter: blur(var(--blur-mobile-header));
   backdrop-filter: blur(var(--blur-mobile-header));
   color: var(--color-text-primary);
   font-family: var(--font-main);
-  font-size: var(--fs-base);
-  line-height: var(--lh-heading);
+  font-size: 12px;
+  line-height: 16px;
+  box-shadow:
+    0 8px 24px var(--palette-black-10),
+    0 2px 6px var(--palette-black-5);
   animation: context-menu-in 140ms ease;
   transform-origin: top left;
+}
+[data-theme="dark"] .context-menu {
+  border-color: var(--palette-white-10);
+  box-shadow: 0 12px 32px var(--palette-black-50);
 }
 .context-menu[hidden] {
   display: none;
 }
 .context-menu__item {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   width: 100%;
   margin: 0;
-  padding: var(--space-2) var(--space-2-5);
+  padding: var(--space-1-5) var(--space-2);
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
   color: inherit;
   font: inherit;
   text-align: left;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   cursor: var(--cursor-link);
 }
-.context-menu__item:hover,
-.context-menu__item:focus-visible {
-  background: var(--color-fill-neutral-soft-hover);
+.context-menu__item:hover {
+  background: var(--palette-black-5);
+}
+[data-theme="dark"] .context-menu__item:hover {
+  background: var(--palette-white-10);
+}
+.context-menu__item:focus {
+  background: var(--palette-black-5);
   outline: none;
+}
+[data-theme="dark"] .context-menu__item:focus {
+  background: var(--palette-white-10);
+}
+.context-menu__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.context-menu__icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: var(--context-icon) center / contain no-repeat;
+  mask: var(--context-icon) center / contain no-repeat;
+}
+.context-menu__icon--telegram {
+  --context-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQgNSAxNCAxNCI+PHBhdGggZD0iTTUuNDMxODcgMTEuODczM0M4LjkzMDYyIDEwLjM0OTMgMTEuMjYzMSA5LjM0NDUgMTIuNDI5NCA4Ljg1OUMxNS43NjMxIDcuNDcyODIgMTYuNDU1IDcuMjMyMDcgMTYuOTA2OSA3LjIyMzkxQzE3LjAwNjIgNy4yMjIzMiAxNy4yMjc1IDcuMjQ2ODggMTcuMzcxOSA3LjM2MzZDMTcuNDkxOSA3LjQ2MjAzIDE3LjUyNTYgNy41OTUxNiAxNy41NDI1IDcuNjg4NjNDMTcuNTU3NSA3Ljc4MiAxNy41NzgxIDcuOTk0ODIgMTcuNTYxMiA4LjE2MDk0QzE3LjM4MTIgMTAuMDU4NCAxNi41OTk0IDE0LjY2MzEgMTYuMjAxOSAxNi43ODg0QzE2LjAzNSAxNy42ODc2IDE1LjcwMzEgMTcuOTg5MSAxNS4zODI1IDE4LjAxODZDMTQuNjg1IDE4LjA4MjcgMTQuMTU2MiAxNy41NTgxIDEzLjQ4MTIgMTcuMTE1OEMxMi40MjU2IDE2LjQyMzMgMTEuODI5NCAxNS45OTI0IDEwLjgwMzcgMTUuMzE2OUM5LjYxODc1IDE0LjUzNjEgMTAuMzg3NSAxNC4xMDY5IDExLjA2MjUgMTMuNDA1N0MxMS4yMzg3IDEzLjIyMjEgMTQuMzEgMTAuNDI5MyAxNC4zNjgxIDEwLjE3NkMxNC4zNzU2IDEwLjE0NDMgMTQuMzgzMSAxMC4wMjYyIDE0LjMxMTkgOS45NjM5NEMxNC4yNDI1IDkuOTAxNSAxNC4xMzk0IDkuOTIyODggMTQuMDY0NCA5LjkzOTc1QzEzLjk1NzUgOS45NjM3NSAxMi4yNzE5IDExLjA3OSA5LjAwMTg3IDEzLjI4NTNDOC41MjM3NSAxMy42MTQyIDguMDkwNjIgMTMuNzc0NSA3LjcwMDYyIDEzLjc2NjFDNy4yNzMxMiAxMy43NTY5IDYuNDQ4MTIgMTMuNTIzOCA1LjgzNSAxMy4zMjQ3QzUuMDg1IDEzLjA4MDQgNC40ODY4NyAxMi45NTEyIDQuNTM5MzcgMTIuNTM2M0M0LjU2NTYyIDEyLjMyMDMgNC44NjM3NSAxMi4wOTkyIDUuNDMxODcgMTEuODczM1oiIGZpbGw9ImN1cnJlbnRDb2xvciIvPjwvc3ZnPgo=");
+}
+.context-menu__icon--mail {
+  --context-icon: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB4PSIxLjc1IiB5PSIzLjI1IiB3aWR0aD0iMTIuNSIgaGVpZ2h0PSI5LjUiIHJ4PSIxLjc1IiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjEuMyIvPgogIDxwYXRoIGQ9Ik0yLjUgNC42IDggOC4yNSAxMy41IDQuNiIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K");
 }
 .context-menu__separator {
   height: var(--border-width-thin);
-  margin: var(--space-1) var(--space-2);
-  background: var(--color-border-subtle);
+  margin: var(--space-1) var(--space-1-5);
+  background: var(--palette-black-10);
+}
+[data-theme="dark"] .context-menu__separator {
+  background: var(--palette-white-10);
 }
 @keyframes context-menu-in {
   from {

@@ -435,6 +435,23 @@ Asana, ClickUp, Notion, Bitrix24, Figma, FigJam, Miro, Framer, Tilda, Pen and pa
 | Метаданные | © Сергей Фёдоров. 2025 → Сегодня. Версия 1.0 MVP. Код доступен на [Github](https://github.com/fedoroj/fedoroj.github.io) | © Serge Fedorov. 2025 → Today. Version 1.0 MVP. Source code on [GitHub](https://github.com/fedoroj/fedoroj.github.io) |
 | Примечание | Half-vibecoded with ♡. Если будете копировать / улучшать сайт — скиньте в лс [тг](https://t.me/fedoroj), хоть посмотрю | Half-vibecoded with ♡. If you copy / improve this site, send me a [Telegram message](https://t.me/fedoroj), I’d love to see it |
 
+## Контекстное меню
+
+| Поле | Русский | English |
+| --- | --- | --- |
+| Связаться | Связаться с Сергеем | Connect with Serge |
+| Нанять | Нанять Сергея | Hire Serge |
+| Копировать изображение | Копировать изображение | Copy Image |
+| Открыть изображение | Открыть изображение в новой вкладке | Open Image in New Tab |
+| Сохранить изображение | Сохранить изображение | Save Image |
+| Открыть видео | Открыть видео в новой вкладке | Open Video in New Tab |
+| Сохранить кадр видео | Сохранить кадр видео как | Save Video Frame As |
+| Сохранить видео | Сохранить видео как | Save Video As |
+| Копировать | Копировать | Copy |
+| Открыть ссылку | Открыть ссылку в новой вкладке | Open Link in New Tab |
+| Открыть ссылку в окне | Открыть ссылку в новом окне | Open Link in New Window |
+| Скопировать адрес ссылки | Скопировать адрес ссылки | Copy Link Address |
+
 ## Уведомления
 
 | Поле | Русский | English |

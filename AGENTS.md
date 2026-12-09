@@ -120,6 +120,7 @@ Required `site.md` keys:
   `### Сводка`, `### Опыт работы`, `### Инструменты RU` / `### Инструменты EN`
 - `## Публикации`, `## Контакты`, `## Футер`
 - `## Уведомления` and `## Состояния контента` — toast, loading and error copy
+- `## Контекстное меню` — labels for the custom right-click menu (RU/EN pairs)
 - `## Инструкция` — the "how the site works" text at the bottom of the page
 
 ## 4. Adding or updating a case

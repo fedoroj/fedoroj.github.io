@@ -408,8 +408,9 @@
     const tabSettings = s['Настройки вкладки'] ? fields(s, 'Настройки вкладки', []) : {};
     const favicon = tabSettings.Favicon ? url(tabSettings.Favicon.ru, base, true) : null;
     const toastLabels = s['Уведомления'] ? fields(s, 'Уведомления', []) : {};
+    const contextMenuLabels = s['Контекстное меню'] ? fields(s, 'Контекстное меню', []) : {};
     const loadingLabels = s['Состояния контента'] ? fields(s, 'Состояния контента', []) : {};
-    return { cursors: cursorValues(s), tabSettings, favicon, toastLabels, loadingLabels, nav, hero, avatar, avatarMedia: url(media['Превью'] || media.GIF, base, true), avatarType: mediaType(media['Превью'] || media.GIF, media['Тип превью'] || 'auto'), avatarPoster: media['Постер'] ? url(media['Постер'], base, true) : null, video: url(media['Видео'], base, true),
+    return { cursors: cursorValues(s), tabSettings, favicon, toastLabels, contextMenuLabels, loadingLabels, nav, hero, avatar, avatarMedia: url(media['Превью'] || media.GIF, base, true), avatarType: mediaType(media['Превью'] || media.GIF, media['Тип превью'] || 'auto'), avatarPoster: media['Постер'] ? url(media['Постер'], base, true) : null, video: url(media['Видео'], base, true),
       description, state, caseCloseLabel, buttons, works, cards, archive, archiveCards, gallery, artifacts, about, aboutPhoto, aboutSummary, aboutExperience, aboutTools, aboutIntro, publications, publicationItems, contacts, contactLinks, footer };
   }
   // В DOM живёт только версия текущего брейкпоинта: второй файл не грузим.
@@ -777,6 +778,7 @@
     }));
     ContentState.configure(data.loadingLabels);
     configureToast(data.toastLabels);
+    if (window.configureContextMenu) window.configureContextMenu(data.contextMenuLabels);
     if (data.tabSettings.Title) translated(document.querySelector('title'), data.tabSettings.Title);
     if (data.favicon) document.getElementById('siteFavicon').href = data.favicon;
     const text = (selector, value) => translated(document.querySelector(selector), value);
