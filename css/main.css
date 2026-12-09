@@ -326,6 +326,12 @@ section {
   border-color: var(--btn-border-hover);
   text-decoration: none;
 }
+/* Outline-кнопки: на ховере меняется только обводка, заливка остаётся
+   прозрачной, как в покое. «Наверх» — тот же визуальный тип кнопки. */
+.btn--outline:hover,
+.btn.back-to-top:hover {
+  background-color: var(--btn-bg);
+}
 }
 @media (hover: none), (pointer: coarse) {
 .btn:active {

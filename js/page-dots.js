@@ -37,6 +37,8 @@
   const PRESENCE_HOLD = 0.45;  // секунд после последнего движения
   const PRESENCE_IN = 0.12;    // плавность появления
   const PRESENCE_OUT = 0.22;   // плавность исчезновения
+  const TEXT_ALPHA = 0.6;      // доля яркости точки над текстом
+  const TEXT_FADE = 0.2;       // плавность перехода к текстовой прозрачности
   // Пятна яркости: [x, y, сила] в долях от размера окна.
   const SPOTS = [
     [0.1, 0.28, 0.22], [0.9, 0.2, 0.2], [0.8, 0.88, 0.17], [0.2, 0.92, 0.13],
@@ -57,6 +59,8 @@
   let lastTime = 0;
   let lastPointerAt = 0;
   let presence = 0;
+  let overText = false;
+  let textAlpha = 1;
 
   // Цвет точек = цвет основного текста. Берём его с пробного элемента без
   // transition: у body цвет плавно меняется при смене темы, и сразу после
@@ -101,6 +105,15 @@
     schedule();
   }
 
+  // Текст и текстовые блоки: над ними точки чуть прозрачнее, чтобы не мешать чтению.
+  const TEXT_SELECTOR = 'p, h1, h2, h3, h4, h5, h6, li, dt, dd, figcaption, blockquote, td, th, pre, code, label, textarea, [contenteditable="true"], .about-value, .footer-meta, .footer-note, .work-year, .work-tag, .experience-heading, .experience-date';
+  function isTextTarget(target) {
+    if (!(target instanceof Element)) return false;
+    if (target.closest(TEXT_SELECTOR)) return true;
+    const cursor = getComputedStyle(target).cursor || '';
+    return /(^|,\s*)text\s*$/.test(cursor);
+  }
+
   function schedule() {
     if (!frameId && !document.hidden) frameId = requestAnimationFrame(draw);
   }
@@ -122,6 +135,9 @@
     const step = 1 - Math.exp(-dt / (presenceTarget ? PRESENCE_IN : PRESENCE_OUT));
     presence += (presenceTarget - presence) * step;
     if (!presenceTarget && presence < 0.002) presence = 0;
+
+    const alphaTarget = overText ? TEXT_ALPHA : 1;
+    textAlpha += (alphaTarget - textAlpha) * (1 - Math.exp(-dt / TEXT_FADE));
 
     for (const dot of dots) {
       let tx = 0;
@@ -168,7 +184,7 @@
         Math.abs(dot.vx) > 0.5 || Math.abs(dot.vy) > 0.5 ||
         dot.hot > 0.012) moving = true;
 
-      const alpha = Math.max(dot.base * 0.28, dot.hot * BASE) * themeBoost * presence;
+      const alpha = Math.max(dot.base * 0.28, dot.hot * BASE) * themeBoost * presence * textAlpha;
       if (alpha < 0.012) continue;
       const radius = RADIUS * (1 + dot.hot * 0.3);
       ctx.fillStyle = `rgba(${ink[0]}, ${ink[1]}, ${ink[2]}, ${Math.min(1, alpha).toFixed(3)})`;
@@ -189,11 +205,13 @@
   window.addEventListener('pointermove', event => {
     pointerX = event.clientX;
     pointerY = event.clientY;
+    overText = isTextTarget(event.target);
     lastPointerAt = performance.now();
     schedule();
   }, { passive: true });
 
   window.addEventListener('pointerdown', event => {
+    overText = isTextTarget(event.target);
     lastPointerAt = performance.now();
     ripples.push({ x: event.clientX, y: event.clientY, at: performance.now() });
     if (ripples.length > 5) ripples.shift();
@@ -204,6 +222,7 @@
   document.addEventListener('pointerleave', () => {
     pointerX = -9999;
     pointerY = -9999;
+    overText = false;
     lastPointerAt = 0;
     schedule();
   });
