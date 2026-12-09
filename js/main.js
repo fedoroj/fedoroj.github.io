@@ -628,6 +628,7 @@ updateHeaderState();
   var menu = document.createElement('div');
   menu.className = 'context-menu';
   menu.setAttribute('role', 'menu');
+  menu.tabIndex = -1;
   var supportsPopover = typeof menu.showPopover === 'function';
   if (supportsPopover) menu.setAttribute('popover', 'manual');
   else menu.hidden = true;
@@ -907,8 +908,7 @@ updateHeaderState();
     else menu.hidden = false;
     menuOpen = true;
     place(event.clientX, event.clientY);
-    var first = menu.querySelector('.context-menu__item');
-    if (first) first.focus({ preventScroll: true });
+    menu.focus({ preventScroll: true });
   }
 
   function closeMenu(restoreFocus) {
@@ -947,6 +947,12 @@ updateHeaderState();
     var target = event.target.closest('.context-menu__item');
     if (target && target !== document.activeElement) target.focus({ preventScroll: true });
   });
+  // Ушли курсором из меню — снимаем подсветку с последнего пункта.
+  menu.addEventListener('pointerleave', function () {
+    if (document.activeElement && document.activeElement.closest('.context-menu__item')) {
+      menu.focus({ preventScroll: true });
+    }
+  });
 
   menu.addEventListener('keydown', function (event) {
     var items = [].slice.call(menu.querySelectorAll('.context-menu__item'));
@@ -956,9 +962,12 @@ updateHeaderState();
       closeMenu();
     } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
-      var step = event.key === 'ArrowDown' ? 1 : -1;
-      var next = (index + step + items.length) % items.length;
-      items[next].focus();
+      if (index < 0) {
+        items[event.key === 'ArrowDown' ? 0 : items.length - 1].focus();
+      } else {
+        var step = event.key === 'ArrowDown' ? 1 : -1;
+        items[(index + step + items.length) % items.length].focus();
+      }
     } else if (event.key === 'Home' || event.key === 'End') {
       event.preventDefault();
       items[event.key === 'Home' ? 0 : items.length - 1].focus();

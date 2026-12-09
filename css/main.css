@@ -2773,6 +2773,9 @@ html.context-menu-open body {
 [data-theme="dark"] .context-menu__item:focus {
   background: var(--palette-white-10);
 }
+.context-menu:focus {
+  outline: none;
+}
 .context-menu__label {
   min-width: 0;
   overflow: hidden;
