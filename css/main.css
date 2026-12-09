@@ -575,6 +575,19 @@ section {
   height: 100%;
   object-fit: cover;
 }
+/* Тестовый вариант: ?avatar=feather. Мягкий край 20px по периметру,
+   центр остаётся резким; кнопка плея маской не затрагивается. */
+.avatar.is-feather .avatar__image {
+  --avatar-feather: 20px;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 var(--avatar-feather), #000 calc(100% - var(--avatar-feather)), transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 var(--avatar-feather), #000 calc(100% - var(--avatar-feather)), transparent 100%);
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 var(--avatar-feather), #000 calc(100% - var(--avatar-feather)), transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 var(--avatar-feather), #000 calc(100% - var(--avatar-feather)), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
 
 .avatar__control {
   position: absolute;
