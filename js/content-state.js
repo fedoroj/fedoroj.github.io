@@ -159,10 +159,17 @@
       watchedMedia.add(media);
       // У обложек используем существующую рамку, чтобы не менять размеры и hover.
       let slot = media.parentElement;
-      if (!slot.matches('.avatar, .work-figure__link, .gallery-item > a, .publication-image')) {
+      // У аватарки медиа лежит во внутренней обёртке с маской, а состояние
+      // загрузки и кнопка плея живут на самой кнопке .avatar.
+      const avatar = media.closest('.avatar');
+      if (avatar && slot !== avatar) {
+        slot = avatar;
+      } else if (!slot.matches('.avatar, .work-figure__link, .gallery-item > a, .publication-image')) {
         slot = document.createElement('span'); slot.className = 'media-slot';
         media.replaceWith(slot); slot.append(media);
       }
+      // Элемент, в котором обязано оставаться медиа: у аватарки это обёртка.
+      const holder = media.parentElement;
       slot.classList.add('media-state');
       slot.querySelectorAll(':scope > .media-state__message').forEach(node => node.remove());
       const message = document.createElement('span'); message.className = 'media-state__message';
@@ -175,14 +182,14 @@
       } };
       watched.set(media, state);
       function ratio() {
-        if (!media.isConnected || media.parentElement !== slot) return;
+        if (!media.isConnected || media.parentElement !== holder) return;
         const width = media.naturalWidth || media.videoWidth || Number(media.getAttribute('width'));
         const height = media.naturalHeight || media.videoHeight || Number(media.getAttribute('height'));
         if (width && height) slot.style.setProperty('--media-ratio', `${width} / ${height}`);
       }
       function set(value) {
         // События старого файла после смены обложки не меняют состояние новой.
-        if (!media.isConnected || media.parentElement !== slot) return;
+        if (!media.isConnected || media.parentElement !== holder) return;
         clearTimeout(timer); timer = null;
         ratio(); slot.dataset.mediaState = value;
         // Загрузку показывает skeleton; текст нужен только при ошибке медиа.

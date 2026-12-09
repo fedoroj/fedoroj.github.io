@@ -557,7 +557,7 @@ section {
   padding: var(--space-0);
   overflow: hidden;
   border: var(--border-width-none);
-  border-radius: var(--radius-l);
+  border-radius: var(--avatar-radius);
   background: transparent;
   color: var(--color-text-on-media);
   font: inherit;
@@ -581,17 +581,24 @@ section {
   height: 100%;
   object-fit: cover;
 }
-/* Тестовый вариант: ?avatar=feather. Маска — размытый на 20px скруглённый
-   квадрат 170×170; она лежит на обёртке и не двигается при hover-зуме.
-   В этом режиме клип скруглением снимаем: иначе он обрезает мягкий край. */
-.avatar.is-feather {
-  overflow: visible;
-}
+/* Тестовый вариант: ?avatar=feather. Край растворяется размытым скруглённым
+   квадратом (stdDeviation 14 в SVG) плюс коротким градиентом у самой границы,
+   чтобы не оставалось резкого обреза. Маска лежит на обёртке, поэтому при
+   hover-зуме двигается только видео, а край стоит на месте. */
 .avatar.is-feather .avatar__media {
-  overflow: visible;
-  border-radius: 0;
-  -webkit-mask: url("../assets/images/avatar-feather-mask.svg") center / 135% 135% no-repeat;
-  mask: url("../assets/images/avatar-feather-mask.svg") center / 135% 135% no-repeat;
+  --avatar-edge: 12px;
+  -webkit-mask-image:
+    url("../assets/images/avatar-feather-mask.svg"),
+    linear-gradient(to right, transparent 0, #000 var(--avatar-edge), #000 calc(100% - var(--avatar-edge)), transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 var(--avatar-edge), #000 calc(100% - var(--avatar-edge)), transparent 100%);
+  mask-image:
+    url("../assets/images/avatar-feather-mask.svg"),
+    linear-gradient(to right, transparent 0, #000 var(--avatar-edge), #000 calc(100% - var(--avatar-edge)), transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 var(--avatar-edge), #000 calc(100% - var(--avatar-edge)), transparent 100%);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
 .avatar__control {
