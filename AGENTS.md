@@ -37,7 +37,7 @@ js/
   content-state.js      loads site.md, skeletons, lazy media
   cases.js              parses content, cards, case dialog, media viewer
   main.js               menu, anchors, theme and language, about video, Fancybox,
-                        custom context menu
+                        custom context menu, outline-button glow
   theme.js              theme by local time (runs before paint)
   page-enter.js         page entrance
   page-dots.js          background dot grid on canvas
@@ -45,6 +45,9 @@ js/
   action-sounds.js      three sounds for the hero buttons
   ui-sounds.js          preset set from the sound skill (do not edit)
 assets/                 fonts, images, video, logos, preview, cursors, icons, vendor
+  icons/mail-16.svg     source for the Hire icon (inlined in the menu CSS)
+  icons/check-fill-20.svg  source for the inlined toast check
+  images/avatar-feather-*.svg  three masks for the soft avatar edge
 build_index.py          css/js/font versions + Open Graph from site.md
 subset_fonts.py         rebuilds font subsets
 scripts/check_site.py   pre-publish checks (run in CI)
@@ -84,19 +87,35 @@ Main sections: `Главный заголовок`, `Аватарка`, `Опи�
 
 | Parameter | Value |
 | --- | --- |
-| `Превью` | `assets/images/greeting-serge-gif.gif` |
-| `Постер` | `assets/images/greeting-serge-poster.jpg` |
+| `Превью` | `assets/video/avatar-serge-2025.mp4` |
+| `Постер` | `assets/images/avatar-serge-2025-poster.jpg` |
 | `Тип превью` | `auto` |
 
-`Постер` is an optional static frame (the first frame of the animation). It is
-shown instantly, and the GIF replaces it once loaded. This exists because the
-avatar weighs ~850 KB and without a poster delays the first screen.
+`Постер` is an optional static frame (the first frame of the preview). It is
+shown instantly, and the video replaces it once loaded. Without a poster the
+first screen waits for the clip.
 
 - Poster formats: **only `.jpg` / `.jpeg` / `.png`**.
-- The poster must be the **first frame** of the GIF, otherwise the swap is
+- The poster must be the **first frame** of the preview, otherwise the swap is
   visibly jarring. If the first frame has a background, use `.jpg`; if it is
   transparent, use `.png`.
-- If the field is empty, or the preview is a video, no poster is used.
+- If the field is empty, no poster is used.
+
+### 3.1.1. Soft avatar edge
+
+The avatar is visually larger than its layout box: `.avatar` stays 200×200
+(the hero column), while `.avatar__media` is 220×220 (10 px overhang per side).
+The media is clipped by three SVG masks on the wrapper:
+`avatar-feather-wide.svg` (170×170, `stdDeviation 16`),
+`avatar-feather-tight.svg` (`stdDeviation 10`) and `avatar-feather-rim.svg`
+(`stdDeviation 3`), intersected. The wrapper is the masked layer, so the hover
+zoom scales only the video and the feathered edge stays still.
+
+- Visible radius is `--avatar-radius: 32px`; mask `rx` is 29 at the 1.1 scale.
+- The play control sits at `bottom: 24px` to clear the soft edge.
+- `content-state.js` keeps `data-media-state` on `.avatar`, not on
+  `.avatar__media`. Moving it back to the wrapper hides the play control.
+- This is the default look; there are no `?avatar=` flags anymore.
 
 ### 3.2. Section names are keys, not decoration
 
@@ -371,6 +390,9 @@ These decisions were made deliberately; do not roll them back:
   replacement may keep serving the old (or broken) copy — text falls back to a
   system font and looks like "the font failed to load". Do not remove versions
   from CSS by hand: they are recalculated on every build.
+- **The display font is named `"Lebowski by Pragmatica"`** in the `@font-face`
+  rules and in `--font-section-heading`. Do not shorten it to `"Lebowski"`:
+  Figma capture resolves the installed font by its full name.
 - **`site.md` is cached** in production (`cache: 'default'`) and always fresh
   locally. Do not bring back `cache: 'no-store'` for production.
 - **The footer logo** uses `loading="lazy"`; do not remove it — it weighs
@@ -386,6 +408,15 @@ These decisions were made deliberately; do not roll them back:
   `chevron-up-13`, `chevron-up-20` and `chevron-down-20` are not used. The same
   single-chevron flip (at every breakpoint) is used by `.disclosure-toggle`
   ("Раскрыть / Свернуть инструменты").
+- **Custom cursors** live in `site.md` → `## Курсоры` (RU/EN file per state)
+  and become `--cursor-*` variables via `cases.js`. The desktop logo uses the
+  SF pointer; every `a[data-fancybox]` uses `cursor-zoom-in`, while the
+  Fancybox viewer keeps its own native cursor. Do not hardcode cursor URLs in
+  CSS or JS.
+- **The toast check icon is embedded in CSS as a data URI** (source:
+  `assets/icons/check-fill-20.svg`). On the first toast the mask must not be a
+  separate request that arrives after the text. This is the same rule as the
+  theme icons.
 - **The tools block expands smoothly** at every breakpoint: `setToolsExpanded`
   in `cases.js` animates the text height between the 3-line clamp and the full
   content over 250 ms, keeping `line-clamp` off while collapsing so the text is
@@ -400,7 +431,9 @@ These decisions were made deliberately; do not roll them back:
 - **On phones the menu, language and theme controls are not selectable**
   (`user-select: none` under 768px): a long press must not select "МЕНЮ" or
   "EN"/"RU". Desktop keeps normal text selection.
-- **Avatar** — poster plus swap to the animation after loading.
+- **Avatar** — poster plus swap to the animation after loading. The visual
+  edge is the three-mask soft feather described in 3.1.1; the mask sits on the
+  wrapper and the video alone scales on hover.
 - **Card videos do not load before scroll.** While a card is far away a poster
   placeholder is shown; the clip is attached when the frame approaches the
   viewport.
@@ -439,8 +472,37 @@ These decisions were made deliberately; do not roll them back:
   white look smaller even though the geometry is identical — an optical
   illusion, not different sizes). Colour is taken from
   `--color-text-primary` via a probe element (`body` has a color transition,
-  so right after a theme change the old value would be read). Do not add drift
-  or timers.
+  so right after a theme change the old value would be read). Over text and
+  links the dots drop to 60% brightness; `.section-label` is in the target
+  list because the Selected works heading is a `<div>`, not a heading. Do not
+  add drift or timers.
+- **Custom context menu** (`js/main.js`): desktop fine-pointer devices only.
+  It replaces the native menu except in inputs, textareas and
+  `contenteditable`. The menu lives in the top layer as a `popover`, so it is
+  visible above case dialogs and Fancybox. Labels live in
+  `site.md` → `## Контекстное меню`; the JS only keeps fallback copy. It always
+  shows contact/hire, then image/video/link/text actions, with icons only on
+  the two personal actions (Birman's rule: do not icon every row). It blocks
+  page scrolling with wheel/keyboard/touch events but keeps the scrollbar
+  visible; do not lock it with `overflow: hidden`. A temporary download anchor
+  must stop propagation, otherwise the global link handler adds a second click
+  sound.
+- **Outline button glow**: a `::before` on `.btn--outline` and
+  `.btn.back-to-top` is masked to the 1 px border ring (`mask-composite:
+  exclude`). A delegated `pointermove` updates `--btn-glow-x/y`; the glow is
+  pure black in the light theme and pure white in the dark theme at opacity 1.
+  The border itself keeps its default colour on hover. The mask keeps the
+  effect inside the button; do not remove it. Hidden where the control has no
+  border (zero header state, desktop theme/language) and under reduce motion.
+- **Availability dot**: 6 px, 2.6 s cycle. It stays fully opaque until the
+  radar ring reaches its limit at 65%, then extinguishes; the ring grows to 3×
+  and fades over the same 65%. In the dark theme the core is white with a green
+  ring and green glow; in the light theme it stays green. Under
+  `prefers-reduced-motion` the dot remains visible and the ring is removed.
+- **Fancybox scrollbar**: the viewer hides the page scrollbar (its CSS sets
+  `overflow: visible` on `html` plus `hide-scrollbar` on body). Do not force it
+  back: a browser scrollbar paints above the viewer overlay. The stable
+  `scrollbar-gutter` reserves the width, so nothing shifts.
 - **Media have a thin outline** (`--media-hairline`: 5% black in the light
   theme, 8% white in the dark). In case cards, artifacts, publications, the
   "Обо мне" photo and archive covers the line is an `::after` layer above the
@@ -535,6 +597,25 @@ logic, `resolveTheme(hour, savedTheme)` is the single decision point.
 visit again respects browser settings. Switching updates `<html lang>`, the tab
 title and meta descriptions.
 
+Only one language button is visible: the language you can switch to. The active
+button is hidden by `.fixed-lang .lang-btn.active { display: none; }`; clicking
+the visible one toggles the language. Hover is the accent colour. This applies
+at every width.
+
+**Floating header** (≤1024 px) has three states:
+
+- **zero**: static in the page flow, full-bleed at 0 offsets, no background,
+  blur, border or radius. Theme and language are 32×32 squares without a
+  border; the open menu expands in the flow without a separate surface.
+- **pinned**: after 120 px of scrolling, a fixed glass bar (4/8 px offsets)
+  drops in. A spacer keeps the header height in the flow, so the page does not
+  jump.
+- **CTA**: once the hero has scrolled past, CV and Telegram are added to the
+  right cluster.
+
+The zero state does not animate and scrolls away with the page. Reduced motion
+disables the drop-in animation.
+
 ## 14. SEO and ATS: what is in index.html
 
 - `<title>`, meta description, `canonical`, `robots`, `theme-color` are static
@@ -586,6 +667,9 @@ Where it is wired:
   parent's sound.
 - Empty space, text and background are **not** sonified. There must be no
   global "tap on any click".
+- The context menu plays `tap` on opening and `click` on an item. Its
+  temporary download anchor stops propagation and sets `uiSoundHandled`, so a
+  Save action does not play a second click.
 - **The three hero buttons have their own sounds** (`js/action-sounds.js`):
   Telegram — `landed`, CV — `till`, presentation — `perk`. These are short
   synthesized presets from the Cabra Sound library (bencho.dev/sounds), with no
@@ -635,8 +719,9 @@ Order matters: if you reorder the scripts, some content will not appear.
    matches proportions, and a silent clip plays by itself. The manifest is
    rebuilt by `build_index.py`.
 7. `js/main.js` — menu, smooth anchors, language, theme, "video about me" on
-   click, Fancybox bindings and shared sounds. `js/theme.js` sits at the start
-   of `<body>` to avoid a flash. `js/page-dots.js` — the background grid,
+   click, Fancybox bindings, shared sounds, the custom context menu and the
+   outline-button glow. `js/theme.js` sits at the start of `<body>` to avoid a
+   flash. `js/page-dots.js` — the background grid,
    `js/action-sounds.js` — three hero button sounds.
 8. `build_index.py` — CSS/JS/font versions, Open Graph, `lastmod` in the
    sitemap, video manifest and posters. `scripts/check_site.py` — the checks CI
@@ -684,6 +769,9 @@ touching JS if you keep the `site.md` structure and folder layout.
 | Case articles | `cases/<slug>/<slug>-case.md` |
 | Card, dialog and viewer logic | `js/cases.js` |
 | Menu, language, theme, about video | `js/main.js`, `js/theme.js` |
+| Context menu, outline glow, header states | `js/main.js`, `css/main.css`, `css/layout.css` |
+| Context menu labels | `site.md` → `## Контекстное меню` |
+| Soft avatar edge | `assets/images/avatar-feather-*.svg`, `css/main.css` |
 | Background dot grid | `js/page-dots.js` |
 | Resource versions, OG, sitemap, manifest | `build_index.py` |
 | Pre-publish checks | `scripts/check_site.py` |
@@ -714,6 +802,12 @@ touching JS if you keep the `site.md` structure and folder layout.
 | Focus outline visible after a tap | programmatic focus in Safari | `is-pointer-open` class |
 | Video with sound does not autoplay | autoplay policy | expected: the user enables sound |
 | Double sound on one click | nested handlers | `event.uiSoundHandled = true` |
+| Toast icon appears after the text | mask SVG fetched on the first toast | inline it as a data URI |
+| Double sound on Save image/video | the synthetic download anchor bubbles to the link sound handler | stop propagation on the anchor and mark it handled |
+| Context menu item stays highlighted after leaving | the item keeps focus | move focus back to the menu container on `pointerleave` |
+| Page scrollbar disappears when a menu opens | locking with `overflow: hidden` | block wheel/keyboard/touch instead; keep the scrollbar |
+| Outline glow spills outside the button | unmasked pseudo-element | keep the 1 px `mask-composite: exclude` ring |
+| Selected works heading has no text cursor and dots do not dim | it is a `.section-label` div, not an `h2` | keep `.section-label` in the text-target lists |
 | Dialog closes without animation | direct `dialog.close()` | only `closeCaseDialog()` |
 | `backdrop-filter` does not work in Safari | missing prefix | duplicate `-webkit-backdrop-filter` |
 | Height jumps on phones | `100vh` ignoring browser bars | `100dvh` and `safe-area` |
