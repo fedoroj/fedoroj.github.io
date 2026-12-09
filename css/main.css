@@ -977,7 +977,8 @@ section {
   font-weight: var(--fw-regular);
   background: none;
   border: none;
-  color: var(--lang-color, var(--color-text-secondary-alpha));
+  /* Единственная видимая кнопка языка контрастна, как иконка темы. */
+  color: var(--lang-color, var(--color-text-primary));
   cursor: var(--cursor-link);
   padding: var(--space-0);
 }
