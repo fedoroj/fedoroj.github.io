@@ -166,25 +166,70 @@ main {
   }
   .site-header {
     position: fixed;
-    inset: var(--mobile-header-offset-top) var(--mobile-header-offset) auto;
+    /* Нулевое состояние: по полям контента, без стекла и обводки. */
+    inset: var(--space-4) var(--space-4) auto;
     height: auto;
     z-index: 100;
     display: grid;
     /* Логотип 32px внутри области 40px;
        до текста меню — 12px с учётом его padding и margin. */
     grid-template-columns: calc(var(--control-size-header) + var(--space-2) - var(--border-width-thin)) max-content minmax(0, 1fr);
-    grid-template-rows: calc(var(--mobile-header-height) - 2 * var(--border-width-thin)) 0fr;
+    grid-template-rows: var(--mobile-header-height) 0fr;
     align-items: center;
     justify-content: space-between;
-    padding-inline: calc(var(--space-1) - var(--border-width-thin)); /* 3px + обводка 1px */
+    padding-inline: var(--space-0);
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: 0;
+    border-radius: 0;
+    overflow: hidden;
+    transform: translateY(0);
+    transition:
+      grid-template-rows var(--mobile-header-transition) ease,
+      border-radius var(--mobile-header-transition) ease,
+      transform 180ms ease;
+  }
+  /* Прокрутили на высоту шапки: появляется первая fixed-шапка. */
+  .site-header.is-pinned {
+    inset: var(--mobile-header-offset-top) var(--mobile-header-offset) auto;
+    grid-template-rows: calc(var(--mobile-header-height) - 2 * var(--border-width-thin)) 0fr;
+    padding-inline: calc(var(--space-1) - var(--border-width-thin));
     background: var(--color-mobile-header);
     -webkit-backdrop-filter: blur(var(--blur-mobile-header));
     backdrop-filter: blur(var(--blur-mobile-header));
     border: var(--border-width-thin) solid var(--color-border-mobile-header);
     border-radius: var(--mobile-header-radius);
-    overflow: hidden;
-    transition: grid-template-rows var(--mobile-header-transition) ease,
-      border-radius var(--mobile-header-transition) ease;
+    animation: header-drop var(--mobile-header-transition) ease;
+  }
+  /* Пока идёт первый отрезок прокрутки, шапка уезжает вверх. */
+  .site-header.is-leaving {
+    transform: translateY(calc(-100% - var(--space-4)));
+  }
+  /* Раскрытое меню наверху: шапка получает стекло, но остаётся на месте. */
+  .site-header:has(.fixed-nav.is-open) {
+    padding-inline: calc(var(--space-1) - var(--border-width-thin));
+    background: var(--color-mobile-header);
+    -webkit-backdrop-filter: blur(var(--blur-mobile-header));
+    backdrop-filter: blur(var(--blur-mobile-header));
+    border: var(--border-width-thin) solid var(--color-border-mobile-header);
+    border-radius: var(--mobile-header-radius);
+  }
+  @keyframes header-drop {
+    from {
+      transform: translateY(calc(-100% - var(--space-4)));
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header {
+      transition: none;
+    }
+    .site-header.is-pinned {
+      animation: none;
+    }
   }
   .site-header:has(.fixed-nav.is-open) {
     grid-template-rows: calc(var(--mobile-header-height) - 2 * var(--border-width-thin)) 1fr;
@@ -215,8 +260,8 @@ main {
   main {
     min-width: 0;
     width: 100%;
-    /* Контент начинается ниже плавающей шапки с её верхним отступом. */
-    padding-top: calc(var(--mobile-header-height) + var(--mobile-header-offset-top) - var(--space-4));
+    /* Контент начинается ниже шапки: 16px поля body + 40px шапки. */
+    padding-top: var(--mobile-header-height);
   }
   #about,
   #contacts {

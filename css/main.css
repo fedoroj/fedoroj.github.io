@@ -185,6 +185,17 @@ section {
     opacity: 0;
   }
 }
+/* В тёмной теме точка выглядит как яркий сигнал: почти белое ядро,
+   зелёное кольцо и мягкое зелёное свечение. */
+[data-theme="dark"] .hero-status__dot {
+  background: var(--palette-white-100);
+  box-shadow:
+    0 0 6px 1px color-mix(in srgb, var(--color-status-available) 85%, transparent),
+    0 0 14px 3px color-mix(in srgb, var(--color-status-available) 45%, transparent);
+}
+[data-theme="dark"] .hero-status__dot::after {
+  border-color: var(--color-status-available);
+}
 @keyframes status-pulse {
   0%,
   100% {
@@ -195,8 +206,8 @@ section {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-status__dot,
-  .hero-status__dot::after {
+  .hero-status__dot {
+    opacity: 1;
     animation: none;
   }
   .hero-status__dot::after {
@@ -2647,6 +2658,19 @@ a[data-fancybox] :where(*) {
     background-color: var(--btn-bg-hover);
     border-color: var(--btn-border-hover);
     color: var(--btn-text-hover);
+  }
+}
+/* Нулевое состояние шапки: у темы и языка нет обводки, кликабельная
+   область — квадрат 40×40. */
+@media (max-width: 1024px) {
+  .site-header:not(.is-pinned) :is(.theme-switch, .lang-btn).header-outline {
+    box-sizing: border-box;
+    width: var(--control-size-header);
+    height: var(--control-size-header);
+    min-height: var(--control-size-header);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
   }
 }
 

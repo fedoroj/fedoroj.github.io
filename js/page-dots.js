@@ -214,13 +214,34 @@
     schedule();
   }, { passive: true });
 
+  // На тач-экране волна появляется только от тапа: свайп и скролл её не вызывают.
+  let touchStart = null;
   window.addEventListener('pointerdown', event => {
-    if (!touchOnly) overText = isTextTarget(event.target);
+    if (touchOnly) {
+      if (event.isPrimary === false) return;
+      touchStart = { x: event.clientX, y: event.clientY, at: performance.now(), id: event.pointerId };
+      return;
+    }
+    overText = isTextTarget(event.target);
     lastPointerAt = performance.now();
     ripples.push({ x: event.clientX, y: event.clientY, at: performance.now() });
     if (ripples.length > 5) ripples.shift();
     schedule();
   }, { passive: true });
+
+  window.addEventListener('pointerup', event => {
+    if (!touchOnly || !touchStart || event.pointerId !== touchStart.id) return;
+    const moved = Math.hypot(event.clientX - touchStart.x, event.clientY - touchStart.y);
+    const held = performance.now() - touchStart.at;
+    touchStart = null;
+    if (moved > 10 || held > 450) return;
+    lastPointerAt = performance.now();
+    ripples.push({ x: event.clientX, y: event.clientY, at: performance.now() });
+    if (ripples.length > 5) ripples.shift();
+    schedule();
+  }, { passive: true });
+
+  window.addEventListener('pointercancel', () => { touchStart = null; }, { passive: true });
 
   // Ушли из окна — сетка гаснет, точки успокаиваются, цикл останавливается.
   if (!touchOnly) document.addEventListener('pointerleave', () => {

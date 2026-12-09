@@ -199,11 +199,13 @@ function closeMobileMenu(returnFocus) {
   mobileNav.classList.remove('is-open');
   menuToggle.setAttribute('aria-expanded', 'false');
   if (returnFocus) menuToggle.focus({ preventScroll: true });
+  updateHeaderState();
 }
 menuToggle.addEventListener('click', function(event) {
   uiSounds?.playUISound('toggle'); event.uiSoundHandled = true;
   var open = mobileNav.classList.toggle('is-open');
   menuToggle.setAttribute('aria-expanded', String(open));
+  updateHeaderState();
 });
 document.addEventListener('click', function(event) {
   if (!mobileNav.contains(event.target)) closeMobileMenu();
@@ -572,10 +574,36 @@ function updateHeaderActions() {
   var visible = !headerHero.hasAttribute('data-cms-pending') && window.matchMedia('(max-width: 1024px)').matches && headerHero.getBoundingClientRect().bottom <= 0;
   headerActions.hidden = !visible;
 }
+// Три состояния плавающей шапки: нулевое (без стекла), первое (стекло)
+// и второе (стекло + CTA). Пока меню раскрыто, состояние не трогаем.
+var siteHeader = document.querySelector('.site-header');
+function updateHeaderState() {
+  if (!siteHeader) return;
+  if (!window.matchMedia('(max-width: 1024px)').matches) {
+    siteHeader.classList.remove('is-pinned', 'is-leaving');
+    return;
+  }
+  if (siteHeader.querySelector('.fixed-nav.is-open')) return;
+  var height = parseFloat(
+    getComputedStyle(document.documentElement).getPropertyValue('--mobile-header-height')
+  ) || 40;
+  var pinned = window.scrollY > height;
+  siteHeader.classList.toggle('is-pinned', pinned);
+  siteHeader.classList.toggle('is-leaving', window.scrollY > 0 && !pinned);
+}
+
 var headerFrame = 0;
 window.addEventListener('scroll', function() {
-  if (!headerFrame) headerFrame = requestAnimationFrame(function() { headerFrame = 0; updateHeaderActions(); });
+  if (!headerFrame) headerFrame = requestAnimationFrame(function() {
+    headerFrame = 0;
+    updateHeaderActions();
+    updateHeaderState();
+  });
 }, { passive: true });
-window.addEventListener('resize', updateHeaderActions);
+window.addEventListener('resize', function() {
+  updateHeaderActions();
+  updateHeaderState();
+});
 new ResizeObserver(updateHeaderActions).observe(headerHero);
 updateHeaderActions();
+updateHeaderState();
