@@ -71,63 +71,63 @@
    500 Medium, 600 SemiBold, 700 Bold, 800 ExtraBold, 900 Black.
    В .section-label можно менять font-weight числом или токеном --fw-*. */
 @font-face {
-  font-family: "Lebowski";
+  font-family: "Lebowski by Pragmatica";
   font-style: normal;
   font-weight: 100;
   font-display: swap;
   src: url("../assets/fonts/lebowski-thin.woff2?v=0edf2eb08c55") format("woff2");
 }
 @font-face {
-  font-family: "Lebowski";
+  font-family: "Lebowski by Pragmatica";
   font-style: normal;
   font-weight: 200;
   font-display: swap;
   src: url("../assets/fonts/lebowski-extralight.woff2?v=6c07dc39eb35") format("woff2");
 }
 @font-face {
-  font-family: "Lebowski";
+  font-family: "Lebowski by Pragmatica";
   font-style: normal;
   font-weight: 300;
   font-display: swap;
   src: url("../assets/fonts/lebowski-light.woff2?v=c2837aee83a8") format("woff2");
 }
 @font-face {
-  font-family: "Lebowski";
+  font-family: "Lebowski by Pragmatica";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
   src: url("../assets/fonts/lebowski-regular.woff2?v=83202868eea1") format("woff2");
 }
 @font-face {
-  font-family: "Lebowski";
+  font-family: "Lebowski by Pragmatica";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
   src: url("../assets/fonts/lebowski-medium.woff2?v=361c1f7cd515") format("woff2");
 }
 @font-face {
-  font-family: "Lebowski";
+  font-family: "Lebowski by Pragmatica";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
   src: url("../assets/fonts/lebowski-semibold.woff2?v=05871e23cdc2") format("woff2");
 }
 @font-face {
-  font-family: "Lebowski";
+  font-family: "Lebowski by Pragmatica";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
   src: url("../assets/fonts/lebowski-bold.woff2?v=4e43e627d868") format("woff2");
 }
 @font-face {
-  font-family: "Lebowski";
+  font-family: "Lebowski by Pragmatica";
   font-style: normal;
   font-weight: 800;
   font-display: swap;
   src: url("../assets/fonts/lebowski-extrabold.woff2?v=7a7bbc08c96b") format("woff2");
 }
 @font-face {
-  font-family: "Lebowski";
+  font-family: "Lebowski by Pragmatica";
   font-style: normal;
   font-weight: 900;
   font-display: swap;
@@ -358,7 +358,7 @@
   --main-font-letter-spacing: -0.02em;
   --main-font-text-rendering: geometricPrecision;
   --font-roboto: "Roboto Flex", "Arial Narrow", Arial, sans-serif;
-  --font-section-heading: "Lebowski", var(--font-main); /* Имя, Работы, Архивное, Артефакты, Обо мне, Публикации, Контакты */
+  --font-section-heading: "Lebowski by Pragmatica", var(--font-main); /* Имя, Работы, Архивное, Артефакты, Обо мне, Публикации, Контакты */
   --font-stretch-condensed: 5%;
   --font-axes-contact: "GRAD" 0, "XOPQ" 96, "XTRA" 468, "YOPQ" 79, "YTAS" 750, "YTDE" -203, "YTFI" 738, "YTLC" 514, "YTUC" 712, "slnt" 0;
   --font-axes-publication: "GRAD" 150, "XOPQ" 96, "XTRA" 468, "YOPQ" 79, "YTAS" 750, "YTDE" -203, "YTFI" 738, "YTLC" 514, "YTUC" 712, "slnt" 0;
@@ -370,7 +370,7 @@
      Variable: Geist Mono 100–900 (включая курсив), Golos Text 400–900,
      Roboto Flex 100–1000. Промежуточные значения, например 450, работают.
      Не задавайте "wght" в font-variation-settings: это переопределит font-weight.
-     Статический Lebowski: 100–900 с шагом 100.
+     Статический Lebowski by Pragmatica: 100–900 с шагом 100.
      У статических шрифтов промежуточный вес выбирает ближайшее доступное начертание.
      Текущие веса компонентов сохранены. */
   --fw-light: 300;
