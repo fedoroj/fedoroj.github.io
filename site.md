@@ -447,7 +447,7 @@ Asana, ClickUp, Notion, Bitrix24, Figma, FigJam, Miro, Framer, Tilda, Pen and pa
 | Открыть видео | Открыть видео в новой вкладке | Open Video in New Tab |
 | Сохранить кадр видео | Сохранить кадр видео как | Save Video Frame As |
 | Сохранить видео | Сохранить видео как | Save Video As |
-| Копировать | Копировать | Copy |
+| Копировать текст | Копировать текст | Copy text |
 | Открыть ссылку | Открыть ссылку в новой вкладке | Open Link in New Tab |
 | Открыть ссылку в окне | Открыть ссылку в новом окне | Open Link in New Window |
 | Скопировать адрес ссылки | Скопировать адрес ссылки | Copy Link Address |

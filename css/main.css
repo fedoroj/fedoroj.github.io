@@ -2706,10 +2706,6 @@ a[data-fancybox] :where(*) {
    Кастомное контекстное меню. Поверхность как у раскрытого
    мобильного меню: белое/чёрное, blur и мягкая обводка.
    -------------------------------------------- */
-html.context-menu-open,
-html.context-menu-open body {
-  overflow: hidden;
-}
 .context-menu {
   position: fixed;
   inset: auto;

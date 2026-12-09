@@ -647,7 +647,7 @@ updateHeaderState();
     'Открыть видео': { ru: 'Открыть видео в новой вкладке', en: 'Open Video in New Tab' },
     'Сохранить кадр видео': { ru: 'Сохранить кадр видео как', en: 'Save Video Frame As' },
     'Сохранить видео': { ru: 'Сохранить видео как', en: 'Save Video As' },
-    'Копировать': { ru: 'Копировать', en: 'Copy' },
+    'Копировать текст': { ru: 'Копировать текст', en: 'Copy text' },
     'Открыть ссылку': { ru: 'Открыть ссылку в новой вкладке', en: 'Open Link in New Tab' },
     'Открыть ссылку в окне': { ru: 'Открыть ссылку в новом окне', en: 'Open Link in New Window' },
     'Скопировать адрес ссылки': { ru: 'Скопировать адрес ссылки', en: 'Copy Link Address' }
@@ -801,6 +801,7 @@ updateHeaderState();
     button.addEventListener('click', function (event) {
       event.preventDefault();
       event.stopPropagation();
+      uiSounds?.playUISound('click');
       closeMenu();
       action();
     });
@@ -858,7 +859,7 @@ updateHeaderState();
     }
     if (!context.link && !context.image && !context.video && context.text) {
       var text = context.text;
-      groups.push([[t('Копировать'), function () { copyText(text); }]]);
+      groups.push([[t('Копировать текст'), function () { copyText(text); }]]);
     }
 
     if (groups.length) {
@@ -880,26 +881,8 @@ updateHeaderState();
     menu.style.top = top + 'px';
   }
 
-  var scrollLockPadding = null;
-  function lockPageScroll() {
-    if (scrollLockPadding !== null) return;
-    scrollLockPadding = window.innerWidth - document.documentElement.clientWidth;
-    document.documentElement.classList.add('context-menu-open');
-    if (scrollLockPadding > 0) {
-      var basePadding = parseFloat(getComputedStyle(document.body).paddingRight) || 0;
-      document.body.style.paddingRight = (basePadding + scrollLockPadding) + 'px';
-    }
-  }
-  function unlockPageScroll() {
-    if (scrollLockPadding === null) return;
-    document.documentElement.classList.remove('context-menu-open');
-    document.body.style.paddingRight = '';
-    scrollLockPadding = null;
-  }
-
   function openMenu(event) {
     closeMenu(false);
-    lockPageScroll();
     lastFocus = document.activeElement;
     build(event.target);
     menu.style.left = event.clientX + 'px';
@@ -920,7 +903,6 @@ updateHeaderState();
       menu.hidden = true;
     }
     menu.replaceChildren();
-    unlockPageScroll();
     if (restoreFocus !== false && lastFocus && lastFocus.isConnected) {
       lastFocus.focus({ preventScroll: true });
     }
@@ -933,8 +915,22 @@ updateHeaderState();
     if (event.target.closest('.context-menu')) { event.preventDefault(); return; }
     if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
     event.preventDefault();
+    uiSounds?.playUISound('tap');
     openMenu(event);
   }, true);
+
+  function blockPageScroll(event) {
+    if (!menuOpen || menu.contains(event.target)) return;
+    event.preventDefault();
+  }
+  window.addEventListener('wheel', blockPageScroll, { passive: false });
+  window.addEventListener('touchmove', blockPageScroll, { passive: false });
+  window.addEventListener('keydown', function (event) {
+    if (!menuOpen || menu.contains(event.target)) return;
+    if (['PageDown', 'PageUp', 'Home', 'End', ' ', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+      event.preventDefault();
+    }
+  });
 
   document.addEventListener('pointerdown', function (event) {
     if (menuOpen && !menu.contains(event.target)) closeMenu();
