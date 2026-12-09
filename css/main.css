@@ -582,23 +582,11 @@ section {
   object-fit: cover;
 }
 /* Тестовый вариант: ?avatar=feather. Край растворяется размытым скруглённым
-   квадратом (stdDeviation 14 в SVG) плюс коротким градиентом у самой границы,
-   чтобы не оставалось резкого обреза. Маска лежит на обёртке, поэтому при
+   квадратом (stdDeviation 16 в SVG). Маска лежит на обёртке, поэтому при
    hover-зуме двигается только видео, а край стоит на месте. */
 .avatar.is-feather .avatar__media {
-  --avatar-edge: 12px;
-  -webkit-mask-image:
-    url("../assets/images/avatar-feather-mask.svg"),
-    linear-gradient(to right, transparent 0, #000 var(--avatar-edge), #000 calc(100% - var(--avatar-edge)), transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 var(--avatar-edge), #000 calc(100% - var(--avatar-edge)), transparent 100%);
-  mask-image:
-    url("../assets/images/avatar-feather-mask.svg"),
-    linear-gradient(to right, transparent 0, #000 var(--avatar-edge), #000 calc(100% - var(--avatar-edge)), transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 var(--avatar-edge), #000 calc(100% - var(--avatar-edge)), transparent 100%);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+  -webkit-mask: url("../assets/images/avatar-feather-mask.svg") center / 100% 100% no-repeat;
+  mask: url("../assets/images/avatar-feather-mask.svg") center / 100% 100% no-repeat;
 }
 
 .avatar__control {
