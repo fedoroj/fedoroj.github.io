@@ -318,7 +318,7 @@ section {
   border-radius: inherit;
   color: var(--palette-black-100);
   background: radial-gradient(
-    circle 110px at var(--btn-glow-x, 50%) var(--btn-glow-y, 50%),
+    circle var(--btn-glow-size, 90px) at var(--btn-glow-x, 50%) var(--btn-glow-y, 50%),
     currentColor 0%,
     currentColor 20%,
     transparent 80%
@@ -355,6 +355,11 @@ section {
 @media (min-width: 1025px) {
   .fixed-preferences :is(.theme-switch, .lang-btn)::before {
     display: none;
+  }
+}
+@media (max-width: 1024px) {
+  .fixed-preferences :is(.theme-switch, .lang-btn) {
+    --btn-glow-size: 34px;
   }
 }
 
@@ -451,30 +456,35 @@ section {
 .btn--xs {
   --btn-height: var(--button-height-xs);
   --btn-padding: var(--button-padding-xs);
+  --btn-glow-size: 42px;
   --btn-font: var(--button-font-xs);
   --btn-icon: var(--button-icon-xs);
 }
 .btn--sm {
   --btn-height: var(--button-height-sm);
   --btn-padding: var(--button-padding-sm);
+  --btn-glow-size: 52px;
   --btn-font: var(--button-font-sm);
   --btn-icon: var(--button-icon-sm);
 }
 .btn--md {
   --btn-height: var(--button-height-md);
   --btn-padding: var(--button-padding-md);
+  --btn-glow-size: 78px;
   --btn-font: var(--button-font-md);
   --btn-icon: var(--button-icon-md);
 }
 .btn--l {
   --btn-height: var(--button-height-l);
   --btn-padding: var(--button-padding-l);
+  --btn-glow-size: 92px;
   --btn-font: var(--button-font-l);
   --btn-icon: var(--button-icon-l);
 }
 .btn--xl {
   --btn-height: var(--button-height-xl);
   --btn-padding: var(--button-padding-xl);
+  --btn-glow-size: 110px;
   --btn-font: var(--button-font-xl);
   --btn-icon: var(--button-icon-xl);
 }
@@ -557,6 +567,17 @@ section {
 }
 .link--nav.active {
   --_link-color: var(--link-color);
+}
+/* Десктоп и планшет: пункты одного цвета, активный помечен стрелкой. */
+@media (min-width: 768px) {
+  .fixed-nav .link--nav {
+    --_link-color: var(--link-color);
+  }
+  .fixed-nav .link--nav.active::after {
+    content: " \2190";
+    font-family: var(--font-main);
+    font-weight: var(--fw-regular);
+  }
 }
 
 /* Крупные контакты: прежняя типографика, теперь настраивается через --link-display-*. */
@@ -1022,6 +1043,7 @@ section {
   /* То же семейство, что outline-кнопки: прозрачная заливка и размытый фон
      страницы под ней. Класс .btn--outline не добавляем — он перекрасил бы
      кнопку в синий, а у «Наверх» своя палитра. */
+  --btn-glow-size: 30px;
   -webkit-backdrop-filter: blur(var(--button-outline-blur));
   backdrop-filter: blur(var(--button-outline-blur));
   --btn-bg: var(--back-to-top-bg);

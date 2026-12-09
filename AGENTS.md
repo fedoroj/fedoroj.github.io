@@ -491,9 +491,11 @@ These decisions were made deliberately; do not roll them back:
   `.btn.back-to-top` is masked to the 1 px border ring (`mask-composite:
   exclude`). A delegated `pointermove` updates `--btn-glow-x/y`; the glow is
   pure black in the light theme and pure white in the dark theme at opacity 1.
-  The border itself keeps its default colour on hover. The mask keeps the
-  effect inside the button; do not remove it. Hidden where the control has no
-  border (zero header state, desktop theme/language) and under reduce motion.
+  The spot size comes from `--btn-glow-size`, set per button size (back-to-top
+  and header controls are smaller than the hero CV). The border itself keeps
+  its default colour on hover. The mask keeps the effect inside the button;
+  do not remove it. Hidden where the control has no border (zero header state,
+  desktop theme/language) and under reduce motion.
 - **Availability dot**: 6 px, 2.6 s cycle. It stays fully opaque until the
   radar ring reaches its limit at 65%, then extinguishes; the ring grows to 3×
   and fades over the same 65%. In the dark theme the core is white with a green
@@ -615,6 +617,11 @@ at every width.
 
 The zero state does not animate and scrolls away with the page. Reduced motion
 disables the drop-in animation.
+
+**Main navigation** (≥768 px): all items use the primary colour, so there is no
+black/grey active highlight. The active item gets a trailing `←` via
+`::after` on `.link--nav.active` (no extra node), e.g. `Работы ←`. Below 768 px
+the old inactive/active colour distinction stays and the arrow is off.
 
 ## 14. SEO and ATS: what is in index.html
 

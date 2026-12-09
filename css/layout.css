@@ -331,6 +331,7 @@ main {
   .site-header .lang-btn:not(.active) { display: flex; }
   .header-actions .btn {
     --btn-height: var(--control-height-header);
+    --btn-glow-size: 34px;
     flex: none;
     width: auto;
     height: var(--control-height-header);
