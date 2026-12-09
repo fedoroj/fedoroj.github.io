@@ -316,6 +316,7 @@ section {
   z-index: 0;
   padding: var(--button-border-width);
   border-radius: inherit;
+  color: var(--btn-border-hover);
   background: radial-gradient(
     circle 110px at var(--btn-glow-x, 50%) var(--btn-glow-y, 50%),
     currentColor 0%,
@@ -428,6 +429,8 @@ section {
 .btn--outline:hover,
 .btn.back-to-top:hover {
   background-color: var(--btn-bg);
+  /* Обводка остаётся дефолтной: подсвечивается только пятно. */
+  border-color: var(--btn-border);
 }
 }
 @media (hover: none), (pointer: coarse) {
