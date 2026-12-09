@@ -1728,13 +1728,6 @@ section {
   }
 }
 }
-/* Fancybox переводит html в overflow: visible и тем самым убирает полосу
-   прокрутки страницы. Возвращаем её: body всё равно заблокирован, а место
-   под полосу уже зарезервировано scrollbar-gutter. */
-html.with-fancybox {
-  /* fancybox.css подключается после main.css и ставит overflow: visible. */
-  overflow-y: scroll !important;
-}
 /* Сначала Fancybox измеряет доступную область, затем вписывает видео
    по его пропорциям. Убираем библиотечный потолок 960 × 540px. */
 .fancybox__container .has-html5video .fancybox__content {
