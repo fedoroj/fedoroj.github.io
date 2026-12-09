@@ -301,6 +301,57 @@ section {
   backdrop-filter: blur(var(--button-outline-blur));
 }
 
+/* Светящаяся точка на обводке ходит за курсором. Маска оставляет только
+   кольцо толщиной с бордер, поэтому эффект не выходит за кнопку. */
+.btn--outline,
+.btn.back-to-top {
+  position: relative;
+  isolation: isolate;
+}
+.btn--outline::before,
+.btn.back-to-top::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--button-border-width));
+  z-index: 0;
+  padding: var(--button-border-width);
+  border-radius: inherit;
+  background: radial-gradient(
+    circle 110px at var(--btn-glow-x, 50%) var(--btn-glow-y, 50%),
+    currentColor 0%,
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--button-transition) ease;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn--outline:hover::before,
+  .btn.back-to-top:hover::before {
+    opacity: 0.9;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn--outline::before,
+  .btn.back-to-top::before {
+    display: none;
+  }
+}
+/* На десктопе тема и язык — текстовые контролы без рамки, свечение им не нужно. */
+@media (min-width: 1025px) {
+  .fixed-preferences :is(.theme-switch, .lang-btn)::before {
+    display: none;
+  }
+}
+
 /* Brand / Telegram / fill. Button 38: https://csspro.com/css-3d-buttons */
 .btn--brand-telegram {
   /* Без бордера inset-тень доходит до края и не оставляет синий контур.
@@ -2691,6 +2742,9 @@ a[data-fancybox] :where(*) {
   }
   .site-header:not(.is-pinned) .fixed-preferences {
     gap: 0;
+  }
+  .site-header:not(.is-pinned) :is(.theme-switch, .lang-btn)::before {
+    display: none;
   }
 }
 

@@ -621,6 +621,15 @@ new ResizeObserver(updateHeaderActions).observe(headerHero);
 updateHeaderActions();
 updateHeaderState();
 
+// Световая точка на обводке outline-кнопок следует за курсором.
+document.addEventListener('pointermove', function (event) {
+  var button = event.target.closest && event.target.closest('.btn--outline, .btn.back-to-top');
+  if (!button) return;
+  var rect = button.getBoundingClientRect();
+  button.style.setProperty('--btn-glow-x', (event.clientX - rect.left) + 'px');
+  button.style.setProperty('--btn-glow-y', (event.clientY - rect.top) + 'px');
+}, { passive: true });
+
 // Кастомное контекстное меню: только на устройствах с курсором.
 // Меню живёт в top layer через popover, поэтому видно поверх модалок.
 (function () {
