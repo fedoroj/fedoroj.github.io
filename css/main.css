@@ -574,7 +574,7 @@ section {
     --_link-color: var(--link-color);
   }
   .fixed-nav .link--nav.active::after {
-    content: " \2190";
+    content: "\202F\2190";
     font-family: var(--font-main);
     font-weight: var(--fw-regular);
   }
