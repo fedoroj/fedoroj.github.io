@@ -650,6 +650,7 @@ document.addEventListener('pointermove', function (event) {
   var contextMenuLabels = {
     'Связаться': { ru: 'Связаться с Сергеем', en: 'Connect with Serge' },
     'Нанять': { ru: 'Нанять Сергея', en: 'Hire Serge' },
+    'Связаться в LinkedIn': { ru: 'Связаться в LinkedIn', en: 'Connect on LinkedIn' },
     'Копировать изображение': { ru: 'Копировать изображение', en: 'Copy Image' },
     'Открыть изображение': { ru: 'Открыть изображение в новой вкладке', en: 'Open Image in New Tab' },
     'Сохранить изображение': { ru: 'Сохранить изображение', en: 'Save Image' },
@@ -685,6 +686,10 @@ document.addEventListener('pointermove', function (event) {
   function emailHref() {
     var link = document.querySelector('a[href^="mailto:"]');
     return (link && link.getAttribute('href')) || 'mailto:s.i.e.r.j.e.y@gmail.com';
+  }
+  function linkedinHref() {
+    var link = document.querySelector('a[href*="linkedin.com"]');
+    return (link && link.href) || 'https://www.linkedin.com/in/fedoroj/';
   }
   function sameUrl(first, second) {
     if (!first || !second) return false;
@@ -861,6 +866,7 @@ document.addEventListener('pointermove', function (event) {
     var context = detect(target);
     item(t('Связаться'), function () { window.open(telegramHref(), '_blank', 'noopener'); }, 'context-menu__icon--telegram');
     item(t('Нанять'), function () { location.href = emailHref(); }, 'context-menu__icon--mail');
+    item(t('Связаться в LinkedIn'), function () { window.open(linkedinHref(), '_blank', 'noopener'); }, 'context-menu__icon--telegram');
 
     var groups = [];
     if (context.link) {

@@ -481,8 +481,9 @@ These decisions were made deliberately; do not roll them back:
   `contenteditable`. The menu lives in the top layer as a `popover`, so it is
   visible above case dialogs and Fancybox. Labels live in
   `site.md` → `## Контекстное меню`; the JS only keeps fallback copy. It always
-  shows contact/hire, then image/video/link/text actions, with icons only on
-  the two personal actions (Birman's rule: do not icon every row). Empty space
+  shows contact, hire and LinkedIn, then image/video/link/text actions, with
+  icons only on those personal actions (Birman's rule: do not icon every row);
+  LinkedIn temporarily uses the Telegram icon until its own arrives. Empty space
   adds Back/Forward/Reload after the same single divider; Back and Forward are
   disabled when the Navigation API or history says they are unavailable. It
   blocks page scrolling with wheel/keyboard/touch events but keeps the

@@ -441,6 +441,7 @@ Asana, ClickUp, Notion, Bitrix24, Figma, FigJam, Miro, Framer, Tilda, Pen and pa
 | --- | --- | --- |
 | Связаться | Связаться с Сергеем | Connect with Serge |
 | Нанять | Нанять Сергея | Hire Serge |
+| Связаться в LinkedIn | Связаться в LinkedIn | Connect on LinkedIn |
 | Копировать изображение | Копировать изображение | Copy Image |
 | Открыть изображение | Открыть изображение в новой вкладке | Open Image in New Tab |
 | Сохранить изображение | Сохранить изображение | Save Image |
