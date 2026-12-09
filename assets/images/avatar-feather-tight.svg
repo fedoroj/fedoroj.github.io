@@ -4,5 +4,5 @@
       <feGaussianBlur stdDeviation="10"/>
     </filter>
   </defs>
-  <rect x="15" y="15" width="170" height="170" rx="28" fill="white" filter="url(#feather-tight)"/>
+  <rect x="15" y="15" width="170" height="170" rx="29" fill="white" filter="url(#feather-tight)"/>
 </svg>

@@ -589,14 +589,14 @@ section {
   mask: url("../assets/images/avatar-feather-mask.svg") center / 100% 100% no-repeat;
 }
 
-/* Третий тестовый вариант: ?avatar=double. Аватарка выходит за 200-й блок на 14px
+/* Третий тестовый вариант: ?avatar=double. Аватарка выходит за 200-й блок на 10px
    с каждой стороны, но раскладку не меняет. Три маски: широкая задаёт форму,
    узкая подрезает хвост, тонкая гасит самый край видео. */
 .avatar.is-double {
   overflow: visible;
 }
 .avatar.is-double .avatar__media {
-  inset: -14px;
+  inset: -10px;
   -webkit-mask-image:
     url("../assets/images/avatar-feather-wide.svg"),
     url("../assets/images/avatar-feather-tight.svg"),
