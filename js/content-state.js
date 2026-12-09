@@ -192,6 +192,8 @@
         if (!media.isConnected || media.parentElement !== holder) return;
         clearTimeout(timer); timer = null;
         ratio(); slot.dataset.mediaState = value;
+        // Аватарка проявляется один раз; дальнейшие loading не прячут её снова.
+        if (value === 'ready' && slot.classList.contains('avatar')) slot.classList.add('is-revealed');
         // Загрузку показывает skeleton; текст нужен только при ошибке медиа.
         message.hidden = value !== 'error';
         slot.setAttribute('aria-busy', String(value === 'loading'));

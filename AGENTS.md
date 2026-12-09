@@ -445,7 +445,10 @@ These decisions were made deliberately; do not roll them back:
   edge is the three-mask soft feather described in 3.1.1; the mask sits on the
   wrapper and the video alone scales on hover. The loading skeleton is painted
   on `.avatar__media`, not `.avatar`, so it is clipped by the same masks and
-  never appears as a 200 px square.
+  never appears as a 200 px square. The image itself appears from opacity 0 +
+  blur once (`is-revealed` is set on the first `ready` in `content-state.js`),
+  so a poster → animation swap does not hide it again. The play control stays
+  visible while loading; it must not be tied to `data-media-state`.
 - **Card videos do not load before scroll.** While a card is far away a poster
   placeholder is shown; the clip is attached when the frame approaches the
   viewport.
@@ -499,7 +502,10 @@ These decisions were made deliberately; do not roll them back:
   adds Back/Forward/Reload after the same single divider; Back and Forward are
   disabled when the Navigation API or history says they are unavailable.
   Hover is one shared indicator (`context-menu__indicator`) that slides between
-  rows; do not put a background back on individual items. Disabled items and
+  rows; do not put a background back on individual items. Row padding is
+  `6px top / 7px bottom` in whole pixels: the icon and caps of Geist Mono sit
+  above the line-box centre, so the extra bottom padding optically centres the
+  row. Do not use fractional padding — Windows rounds it. Disabled items and
   all their children use the custom `--cursor-default`, not the link cursor.
   It blocks page scrolling with
   wheel/keyboard/touch events but keeps the scrollbar visible; do not lock it
@@ -632,11 +638,15 @@ at every width.
   jump.
 - **CTA**: once the hero has scrolled past, CV and Telegram are added to the
   right cluster. With the `?header=motion` prototype flag they fade and slide
-  in with a 45 ms stagger; without the flag they appear as before.
+  in from the right with a 45 ms stagger, and slide back out the same way when
+  the hero returns; without the flag they appear and disappear at once.
 
 The zero state does not animate and scrolls away with the page. Scrolling back
 to the top fades the pinned glass bar out (`is-fading-out`) before it becomes
-static again. Reduced motion disables both the drop-in and the fade.
+static again: the fade starts only when the bottom of the zero header reaches
+the top of the viewport (`HEADER_FADE_AT` = the header's own height), not
+100–150 px earlier. Reduced motion disables the drop-in, the CTA motion and
+the fade.
 
 **Main navigation** (≥768 px): all items use the primary colour, so there is no
 black/grey active highlight. The active item gets a trailing `←` via

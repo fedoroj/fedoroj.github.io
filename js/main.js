@@ -660,26 +660,58 @@ document.addEventListener('click', function(event) {
 // CTA появляются, когда hero полностью прошёл под верхней границей окна.
 var headerActions = document.getElementById('headerActions');
 var headerHero = document.getElementById('hero');
-// ?header=motion — тестовый вариант появления двух новых кнопок.
+// ?header=motion — прототип: две новые кнопки выезжают и уезжают.
 var headerMotion = new URLSearchParams(location.search).get('header') === 'motion';
 var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+var headerActionsVisible = false;
+var headerActionsTimer = 0;
+var headerActionsAnimations = [];
+function stopHeaderActionsAnimation() {
+  clearTimeout(headerActionsTimer); headerActionsTimer = 0;
+  headerActionsAnimations.forEach(function(animation) { animation.cancel(); });
+  headerActionsAnimations = [];
+}
+function animateHeaderActions(direction) {
+  var buttons = [].slice.call(headerActions.querySelectorAll('.btn'));
+  buttons.forEach(function(button, index) {
+    var from = direction === 'in'
+      ? { opacity: 0, transform: 'translateX(12px)' }
+      : { opacity: 1, transform: 'translateX(0)' };
+    var to = direction === 'in'
+      ? { opacity: 1, transform: 'translateX(0)' }
+      : { opacity: 0, transform: 'translateX(12px)' };
+    headerActionsAnimations.push(button.animate([from, to], {
+      duration: 220,
+      delay: index * 45,
+      easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)',
+      fill: 'both'
+    }));
+  });
+}
+function showHeaderActions() {
+  stopHeaderActionsAnimation();
+  headerActions.hidden = false;
+  headerActionsVisible = true;
+  if (headerMotion && !reducedMotion.matches) animateHeaderActions('in');
+}
+function hideHeaderActions() {
+  if (headerActions.hidden) { headerActionsVisible = false; return; }
+  stopHeaderActionsAnimation();
+  headerActionsVisible = false;
+  if (!headerMotion || reducedMotion.matches) { headerActions.hidden = true; return; }
+  animateHeaderActions('out');
+  headerActionsTimer = setTimeout(function() {
+    headerActions.hidden = true;
+    headerActionsAnimations.forEach(function(animation) { animation.cancel(); });
+    headerActionsAnimations = [];
+    headerActionsTimer = 0;
+  }, 300);
+}
 function updateHeaderActions() {
   var visible = !headerHero.hasAttribute('data-cms-pending') && window.matchMedia('(max-width: 1024px)').matches && headerHero.getBoundingClientRect().bottom <= 0;
-  var wasVisible = !headerActions.hidden;
-  headerActions.hidden = !visible;
-  if (visible && !wasVisible && headerMotion && !reducedMotion.matches && headerActions.animate) {
-    headerActions.querySelectorAll('.btn').forEach(function(button, index) {
-      button.animate([
-        { opacity: 0, transform: 'translateX(12px)' },
-        { opacity: 1, transform: 'translateX(0)' }
-      ], {
-        duration: 220,
-        delay: index * 45,
-        easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)',
-        fill: 'both'
-      });
-    });
-  }
+  if (visible === headerActionsVisible) return;
+  if (visible) showHeaderActions();
+  else hideHeaderActions();
 }
 // Три состояния плавающей шапки: нулевое (без стекла), первое (стекло)
 // и второе (стекло + CTA). Пока меню раскрыто, состояние не трогаем.
@@ -692,6 +724,8 @@ if (siteHeader) {
 }
 // Вторая шапка появляется через 120px прокрутки.
 var HEADER_PIN_AT = 120;
+// Начало исчезновения — когда низ нулевой шапки касается верха экрана.
+var HEADER_FADE_AT = (siteHeader && siteHeader.offsetHeight) || 40;
 var headerFadeTimer = 0;
 function updateHeaderState() {
   if (!siteHeader || !headerSpacer) return;
@@ -716,6 +750,7 @@ function updateHeaderState() {
     }
     return;
   }
+  if (window.scrollY > HEADER_FADE_AT) return;
   if (reducedMotion.matches) {
     siteHeader.classList.remove('is-pinned', 'is-fading-out');
     headerSpacer.classList.remove('is-active');
@@ -725,7 +760,7 @@ function updateHeaderState() {
   siteHeader.classList.add('is-fading-out');
   headerFadeTimer = setTimeout(function() {
     headerFadeTimer = 0;
-    if (window.scrollY > HEADER_PIN_AT) {
+    if (window.scrollY > HEADER_FADE_AT) {
       siteHeader.classList.remove('is-fading-out');
       return;
     }

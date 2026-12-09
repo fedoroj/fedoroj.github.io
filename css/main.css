@@ -2491,8 +2491,10 @@ section {
 .avatar.media-state:not([data-media-state="ready"]) {
   background: transparent;
 }
-.avatar[data-media-state="loading"] .avatar__media {
+.avatar__media {
   background-color: var(--media-placeholder-bg);
+}
+.avatar[data-media-state="loading"] .avatar__media {
   background-image: linear-gradient(
     100deg,
     transparent 30%,
@@ -2502,8 +2504,22 @@ section {
   background-size: 250% 100%;
   animation: skeleton-loading var(--skeleton-duration) ease-in-out infinite;
 }
-.avatar:not([data-media-state="ready"]) .avatar__control {
-  visibility: hidden;
+/* Первое появление аватарки — из блюра, как у остальных элементов.
+   Класс is-revealed ставится один раз: при смене постера на анимацию
+   картинка больше не прячется. */
+.avatar__image {
+  transition: transform var(--duration-long) ease, opacity 380ms ease,
+    filter 380ms ease;
+}
+.avatar:not(.is-revealed) .avatar__image {
+  opacity: 0;
+  filter: blur(var(--page-enter-blur));
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar:not(.is-revealed) .avatar__image {
+    opacity: 1;
+    filter: none;
+  }
 }
 .about-video > .media-slot {
   max-height: calc(100dvh - 112px);
@@ -2885,8 +2901,10 @@ a[data-fancybox] :where(*) {
   gap: var(--space-2);
   width: 100%;
   margin: 0;
-  /* Чуть больше снизу: оптика Geist Mono и иконок совпадает по центру. */
-  padding: 5.5px var(--space-2) 6.5px;
+  /* Чуть больше снизу: иконка и прописные сидят выше центра строки,
+     поэтому строка сдвигается на полпикселя вниз. Только целые px —
+     дробные значения браузер на Windows округляет. */
+  padding: 6px var(--space-2) 7px;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
