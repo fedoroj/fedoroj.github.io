@@ -120,15 +120,15 @@ main {
   position: fixed;
   right: 0;
   top: 0;
-  bottom: 0;
   z-index: 100;
   display: grid;
   grid-template-columns: max-content;
-  grid-template-rows: var(--control-language-top) auto 1fr;
+  /* Только тема и язык: контейнер по высоте содержимого, как меню слева. */
+  grid-template-rows: var(--control-language-top) auto;
   justify-items: center;
   align-items: start;
   padding: var(--space-0) var(--space-4);
-  /* Пустая область между переключателями и стрелкой не перехватывает клики. */
+  /* Пустая область контейнера не перехватывает клики. */
   pointer-events: none;
 }
 
