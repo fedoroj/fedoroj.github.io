@@ -225,8 +225,9 @@ empty — coloured chips, `neutral` — outlined with grey text.
 Order inside a card: icon, title with year, description, links, tags, then
 frames. From the "Работы" heading to the cards and between cards — 108 px
 (`--works-gap`); from text to the first frame — 48 px on desktop and 24 px on
-phones. Frame caption — 12 px, the caption block is always 24 px even when
-there is no caption; the same applies to artifacts.
+phones. Frame caption — 12 px; with a caption the block reserves 24 px, and
+a frame without a caption leaves a 16 px gap (the same 16 px applies to
+uncaptioned media in a case article). Artifacts keep their 24 px block.
 
 Paths in card tables are relative to the site root
 (`cases/<slug>/assets/...`); in the article itself, relative to the article

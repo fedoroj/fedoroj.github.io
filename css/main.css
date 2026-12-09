@@ -155,9 +155,11 @@ section {
 }
 .hero-status__dot {
   position: relative;
+  display: block;
   flex: none;
   width: var(--status-dot-size);
   height: var(--status-dot-size);
+  aspect-ratio: 1;
   border-radius: var(--radius-circle);
   background: var(--color-status-available);
   animation: status-pulse var(--duration-status-pulse) ease-in-out infinite;
@@ -170,7 +172,8 @@ section {
   inset: 0;
   box-sizing: border-box;
   border: 1px solid var(--color-status-available);
-  border-radius: inherit;
+  border-radius: var(--radius-circle);
+  transform-origin: 50% 50%;
   animation: status-radar var(--duration-status-pulse) ease-out infinite;
   pointer-events: none;
 }
@@ -198,12 +201,15 @@ section {
 }
 @keyframes status-pulse {
   0%,
-  12%,
-  100% {
+  65% {
     opacity: 1;
   }
-  50% {
+  78%,
+  94% {
     opacity: 0;
+  }
+  100% {
+    opacity: 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1289,8 +1295,12 @@ section {
   height: auto;
   transition: transform var(--duration-long) ease;
 }
+.work-caption:empty {
+  height: var(--space-4);
+  line-height: var(--space-4);
+}
 .work-caption {
-  /* Блок подписи всегда 24px: с текстом и без него. */
+  /* Блок подписи 24px с текстом; без подписи между кадрами 16px. */
   height: 24px;
   padding: var(--space-0);
   font-size: 12px;
@@ -1831,12 +1841,6 @@ section {
 [data-theme="dark"] .nav-mark {
   filter: invert(1);
 }
-.footer-meta em,
-.footer-note em {
-  /* Стрелка в сильно сжатом футере остаётся нормальной ширины. */
-  font-style: normal;
-  font-stretch: 100%;
-}
 .footer-meta,
 .footer-note {
   width: 100%;
@@ -1887,6 +1891,10 @@ section {
 }
 .case-modal__content > * + * {
   margin-top: var(--article-block-gap);
+}
+/* Медиа без подписи не резервирует 24px: до него 16px во всех брейкпоинтах. */
+.case-modal__content > .article-media:not(:first-child):not(:has(figcaption)) {
+  margin-top: var(--space-4);
 }
 /* Первый блок статьи — обложка из карточки. Заголовок стоит к ней ближе,
    чем обычные блоки друг к другу. */
@@ -2409,7 +2417,8 @@ section {
 }
 
 .icon--check {
-  --icon-url: url("../assets/icons/check-fill-20.svg");
+  /* Иконка вшита в CSS: при первом тосте маска не должна догонять текст. */
+  --icon-url: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEwIDIuNDAwMzlDMTQuMTk3NCAyLjQwMDM5IDE3LjU5OTYgNS44MDI2NCAxNy41OTk2IDEwQzE3LjU5OTYgMTQuMTk3NCAxNC4xOTc0IDE3LjU5OTYgMTAgMTcuNTk5NkM1LjgwMjY0IDE3LjU5OTYgMi40MDAzOSAxNC4xOTc0IDIuNDAwMzkgMTBDMi40MDAzOSA1LjgwMjY0IDUuODAyNjQgMi40MDAzOSAxMCAyLjQwMDM5Wk0xMy45MDgyIDYuMjgzMkMxMy42MzI2IDYuMDk5NTMgMTMuMjYgNi4xNzM3OSAxMy4wNzYyIDYuNDQ5MjJMOS4xOTE0MSAxMi4yNzU0TDYuODQ4NjMgOS45MzM1OUM2LjYxNDMzIDkuNjk5MzcgNi4yMzUyNyA5LjY5OTM1IDYuMDAwOTggOS45MzM1OUM1Ljc2NjcgMTAuMTY3OSA1Ljc2Njc1IDEwLjU0NjkgNi4wMDA5OCAxMC43ODEyTDguODYwMzUgMTMuNjQxNkM4Ljk4NzM4IDEzLjc2ODYgOS4xNjQ5OCAxMy44MzIxIDkuMzQzNzUgMTMuODE0NUM5LjUyMjUxIDEzLjc5NjggOS42ODQ0NSAxMy43MDAyIDkuNzg0MTggMTMuNTUwOEwxNC4wNzQyIDcuMTE1MjNDMTQuMjU3OSA2LjgzOTYxIDE0LjE4MzcgNi40NjcwNiAxMy45MDgyIDYuMjgzMloiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBmaWxsPSJibGFjayIgc3R5bGU9ImZpbGw6YmxhY2s7ZmlsbC1vcGFjaXR5OjE7Ii8+Cjwvc3ZnPgo=");
 }
 /* Toast — один компонент для уведомлений, тексты находятся в site.md. */
 .toast {
