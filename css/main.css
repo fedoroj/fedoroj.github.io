@@ -589,6 +589,25 @@ section {
   mask: url("../assets/images/avatar-feather-mask.svg") center / 100% 100% no-repeat;
 }
 
+/* Третий тестовый вариант: ?avatar=double. Две маски разной силы, пересечённые
+   через intersect: широкая задаёт форму, узкая подрезает хвост у кромки. */
+.avatar.is-double .avatar__media {
+  -webkit-mask-image:
+    url("../assets/images/avatar-feather-wide.svg"),
+    url("../assets/images/avatar-feather-tight.svg");
+  mask-image:
+    url("../assets/images/avatar-feather-wide.svg"),
+    url("../assets/images/avatar-feather-tight.svg");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
 .avatar__control {
   position: absolute;
   z-index: 1;
