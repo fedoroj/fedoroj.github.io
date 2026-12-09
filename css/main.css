@@ -316,11 +316,12 @@ section {
   z-index: 0;
   padding: var(--button-border-width);
   border-radius: inherit;
-  color: var(--btn-border-hover);
+  color: var(--palette-black-100);
   background: radial-gradient(
     circle 110px at var(--btn-glow-x, 50%) var(--btn-glow-y, 50%),
     currentColor 0%,
-    transparent 70%
+    currentColor 20%,
+    transparent 80%
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -334,10 +335,14 @@ section {
   transition: opacity var(--button-transition) ease;
   pointer-events: none;
 }
+[data-theme="dark"] .btn--outline::before,
+[data-theme="dark"] .btn.back-to-top::before {
+  color: var(--palette-white-100);
+}
 @media (hover: hover) and (pointer: fine) {
   .btn--outline:hover::before,
   .btn.back-to-top:hover::before {
-    opacity: 0.9;
+    opacity: 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {
