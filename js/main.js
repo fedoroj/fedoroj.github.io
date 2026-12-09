@@ -546,10 +546,12 @@ function dismissToast(dx, dy) {
   var toast = document.getElementById('siteToast');
   if (!toast) return;
   var drag = null;
+  var axisLock = 8;
+  var dismissAt = 32;
   toast.addEventListener('pointerdown', function(event) {
     if (toast.hidden || event.button !== 0) return;
     event.stopPropagation();
-    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, axis: null };
     clearTimeout(toastTimer); clearTimeout(toastHideTimer);
     toast.classList.remove('is-swipe-out');
     toast.classList.add('is-dragging');
@@ -558,21 +560,37 @@ function dismissToast(dx, dy) {
   toast.addEventListener('pointermove', function(event) {
     if (!drag || event.pointerId !== drag.id) return;
     event.preventDefault();
-    toast.style.setProperty('--toast-dx', (event.clientX - drag.x) + 'px');
-    toast.style.setProperty('--toast-dy', (event.clientY - drag.y) + 'px');
+    var dx = event.clientX - drag.x;
+    var dy = event.clientY - drag.y;
+    if (!drag.axis && Math.max(Math.abs(dx), Math.abs(dy)) > axisLock) {
+      drag.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+    }
+    if (drag.axis === 'x') {
+      toast.style.setProperty('--toast-dx', dx + 'px');
+      toast.style.setProperty('--toast-dy', '0px');
+    } else if (drag.axis === 'y') {
+      toast.style.setProperty('--toast-dx', '0px');
+      toast.style.setProperty('--toast-dy', dy + 'px');
+    }
   });
   toast.addEventListener('pointerup', function(event) {
     if (!drag || event.pointerId !== drag.id) return;
     var dx = event.clientX - drag.x;
     var dy = event.clientY - drag.y;
-    var distance = Math.hypot(dx, dy);
+    var axis = drag.axis;
+    var distance = axis === 'x' ? Math.abs(dx) : axis === 'y' ? Math.abs(dy) : 0;
     drag = null;
     toast.classList.remove('is-dragging');
     try { toast.releasePointerCapture(event.pointerId); } catch (error) {}
     event.stopPropagation();
-    if (distance > 48) dismissToast(dx, dy);
-    else if (distance < 4) hideToast();
-    else { resetToastOffset(toast); scheduleToastHide(); }
+    if (axis && distance > dismissAt) {
+      dismissToast(axis === 'x' ? dx : 0, axis === 'y' ? dy : 0);
+    } else if (distance < 4) {
+      hideToast();
+    } else {
+      resetToastOffset(toast);
+      scheduleToastHide();
+    }
   });
   toast.addEventListener('pointercancel', function() {
     if (!drag) return;

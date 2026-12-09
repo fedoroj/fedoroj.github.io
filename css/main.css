@@ -2531,7 +2531,7 @@ section {
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-  cursor: grab;
+  cursor: var(--cursor-default);
 }
 .toast.is-visible {
   opacity: 1;
@@ -2542,7 +2542,7 @@ section {
 }
 .toast.is-dragging {
   transition: none;
-  cursor: grabbing;
+  cursor: var(--cursor-default);
 }
 .toast.is-swipe-out {
   opacity: 0;
@@ -2883,6 +2883,9 @@ a[data-fancybox] :where(*) {
 }
 .context-menu__item:disabled {
   opacity: 0.4;
+  cursor: var(--cursor-default);
+}
+.context-menu__item:disabled :where(*) {
   cursor: var(--cursor-default);
 }
 .context-menu:focus {

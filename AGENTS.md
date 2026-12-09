@@ -419,9 +419,10 @@ These decisions were made deliberately; do not roll them back:
   separate request that arrives after the text. This is the same rule as the
   theme icons.
 - **Toast** (`#siteToast`) is interactive: a click dismisses it and a pointer
-  drag in any direction over 48 px swipes it away; otherwise it auto-hides.
-  Its pointer events stop propagation so it does not close an open case dialog.
-  Keep `pointer-events: auto`; do not lock it to `none`.
+  drag strictly along X or Y over 32 px swipes it away; diagonal movement locks
+  to the dominant axis. The cursor stays the custom `--cursor-default`, not a
+  grab hand. Its pointer events stop propagation so it does not close an open
+  case dialog. Keep `pointer-events: auto`; do not lock it to `none`.
 - **The tools block expands smoothly** at every breakpoint: `setToolsExpanded`
   in `cases.js` animates the text height between the 3-line clamp and the full
   content over 250 ms, keeping `line-clamp` off while collapsing so the text is
@@ -492,8 +493,9 @@ These decisions were made deliberately; do not roll them back:
   adds Back/Forward/Reload after the same single divider; Back and Forward are
   disabled when the Navigation API or history says they are unavailable.
   Hover is one shared indicator (`context-menu__indicator`) that slides between
-  rows; do not put a background back on individual items. Disabled items use
-  the custom `--cursor-default`. It blocks page scrolling with
+  rows; do not put a background back on individual items. Disabled items and
+  all their children use the custom `--cursor-default`, not the link cursor.
+  It blocks page scrolling with
   wheel/keyboard/touch events but keeps the scrollbar visible; do not lock it
   with `overflow: hidden`. A temporary download anchor must stop propagation,
   otherwise the global link handler adds a second click sound.
