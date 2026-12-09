@@ -105,8 +105,9 @@
     schedule();
   }
 
-  // Текст и текстовые блоки: над ними точки чуть прозрачнее, чтобы не мешать чтению.
-  const TEXT_SELECTOR = 'p, h1, h2, h3, h4, h5, h6, li, dt, dd, figcaption, blockquote, td, th, pre, code, label, textarea, [contenteditable="true"], .about-value, .footer-meta, .footer-note, .work-year, .work-tag, .experience-heading, .experience-date';
+  // Текст и ссылки: над ними точки чуть прозрачнее, чтобы не мешать чтению
+  // и не спорить с интерактивными элементами.
+  const TEXT_SELECTOR = 'p, h1, h2, h3, h4, h5, h6, li, dt, dd, figcaption, blockquote, td, th, pre, code, label, textarea, [contenteditable="true"], a[href], .about-value, .footer-meta, .footer-note, .work-year, .work-tag, .experience-heading, .experience-date';
   function isTextTarget(target) {
     if (!(target instanceof Element)) return false;
     if (target.closest(TEXT_SELECTOR)) return true;
