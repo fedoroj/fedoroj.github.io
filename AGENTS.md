@@ -482,11 +482,13 @@ These decisions were made deliberately; do not roll them back:
   visible above case dialogs and Fancybox. Labels live in
   `site.md` → `## Контекстное меню`; the JS only keeps fallback copy. It always
   shows contact/hire, then image/video/link/text actions, with icons only on
-  the two personal actions (Birman's rule: do not icon every row). It blocks
-  page scrolling with wheel/keyboard/touch events but keeps the scrollbar
-  visible; do not lock it with `overflow: hidden`. A temporary download anchor
-  must stop propagation, otherwise the global link handler adds a second click
-  sound.
+  the two personal actions (Birman's rule: do not icon every row). Empty space
+  adds Back/Forward/Reload after the same single divider; Back and Forward are
+  disabled when the Navigation API or history says they are unavailable. It
+  blocks page scrolling with wheel/keyboard/touch events but keeps the
+  scrollbar visible; do not lock it with `overflow: hidden`. A temporary
+  download anchor must stop propagation, otherwise the global link handler
+  adds a second click sound.
 - **Outline button glow**: a `::before` on `.btn--outline` and
   `.btn.back-to-top` is masked to the 1 px border ring (`mask-composite:
   exclude`). A delegated `pointermove` updates `--btn-glow-x/y`; the glow is

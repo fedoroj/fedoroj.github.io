@@ -659,7 +659,10 @@ document.addEventListener('pointermove', function (event) {
     'Копировать текст': { ru: 'Копировать текст', en: 'Copy text' },
     'Открыть ссылку': { ru: 'Открыть ссылку в новой вкладке', en: 'Open Link in New Tab' },
     'Открыть ссылку в окне': { ru: 'Открыть ссылку в новом окне', en: 'Open Link in New Window' },
-    'Скопировать адрес ссылки': { ru: 'Скопировать адрес ссылки', en: 'Copy Link Address' }
+    'Скопировать адрес ссылки': { ru: 'Скопировать адрес ссылки', en: 'Copy Link Address' },
+    'Назад': { ru: 'Назад', en: 'Back' },
+    'Вперёд': { ru: 'Вперёд', en: 'Forward' },
+    'Перезагрузить': { ru: 'Перезагрузить', en: 'Reload' }
   };
   function configureContextMenu(values) {
     if (!values) return;
@@ -798,7 +801,7 @@ document.addEventListener('pointermove', function (event) {
     line.setAttribute('role', 'separator');
     menu.append(line);
   }
-  function item(label, action, icon) {
+  function item(label, action, icon, disabled) {
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'context-menu__item';
@@ -813,14 +816,18 @@ document.addEventListener('pointermove', function (event) {
     text.className = 'context-menu__label';
     text.textContent = label;
     button.append(text);
-    button.addEventListener('click', function (event) {
-      event.preventDefault();
-      event.stopPropagation();
-      event.uiSoundHandled = true;
-      uiSounds?.playUISound('click');
-      closeMenu();
-      action();
-    });
+    if (disabled) {
+      button.disabled = true;
+    } else {
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        event.uiSoundHandled = true;
+        uiSounds?.playUISound('click');
+        closeMenu();
+        action();
+      });
+    }
     menu.append(button);
   }
 
@@ -839,6 +846,14 @@ document.addEventListener('pointermove', function (event) {
       if (textNode) text = (textNode.textContent || '').trim();
     }
     return { link: link, image: image, imageSrc: imageSrc, video: video, videoSrc: videoSrc, text: text };
+  }
+
+  function navigationState() {
+    var nav = window.navigation;
+    if (nav && typeof nav.canGoBack === 'boolean') {
+      return { back: nav.canGoBack, forward: nav.canGoForward };
+    }
+    return { back: history.length > 1, forward: true };
   }
 
   function build(target) {
@@ -877,11 +892,21 @@ document.addEventListener('pointermove', function (event) {
       var text = context.text;
       groups.push([[t('Копировать текст'), function () { copyText(text); }]]);
     }
+    if (!context.link && !context.image && !context.video && !context.text) {
+      var nav = navigationState();
+      groups.push([
+        [t('Назад'), function () { history.back(); }, null, !nav.back],
+        [t('Вперёд'), function () { history.forward(); }, null, !nav.forward],
+        [t('Перезагрузить'), function () { location.reload(); }]
+      ]);
+    }
 
     if (groups.length) {
       separator();
       groups.forEach(function (group) {
-        group.forEach(function (entry) { item(entry[0], entry[1]); });
+        group.forEach(function (entry) {
+          item(entry[0], entry[1], entry[2], entry[3]);
+        });
       });
     }
   }
@@ -967,7 +992,7 @@ document.addEventListener('pointermove', function (event) {
   });
 
   menu.addEventListener('keydown', function (event) {
-    var items = [].slice.call(menu.querySelectorAll('.context-menu__item'));
+    var items = [].slice.call(menu.querySelectorAll('.context-menu__item:not(:disabled)'));
     var index = items.indexOf(document.activeElement);
     if (event.key === 'Escape') {
       event.preventDefault();

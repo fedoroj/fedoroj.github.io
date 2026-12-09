@@ -451,6 +451,9 @@ Asana, ClickUp, Notion, Bitrix24, Figma, FigJam, Miro, Framer, Tilda, Pen and pa
 | Открыть ссылку | Открыть ссылку в новой вкладке | Open Link in New Tab |
 | Открыть ссылку в окне | Открыть ссылку в новом окне | Open Link in New Window |
 | Скопировать адрес ссылки | Скопировать адрес ссылки | Copy Link Address |
+| Назад | Назад | Back |
+| Вперёд | Вперёд | Forward |
+| Перезагрузить | Перезагрузить | Reload |
 
 ## Уведомления
 
