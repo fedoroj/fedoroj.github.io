@@ -555,7 +555,8 @@ section {
   height: auto;
   aspect-ratio: var(--hero-avatar-ratio);
   padding: var(--space-0);
-  overflow: hidden;
+  /* Медиа выходит за 200-й блок на 10px, маска гасит край в фоне. */
+  overflow: visible;
   border: var(--border-width-none);
   border-radius: var(--avatar-radius);
   background: transparent;
@@ -571,32 +572,12 @@ section {
 
 .avatar__media {
   position: absolute;
-  inset: 0;
+  inset: -10px;
   overflow: hidden;
   border-radius: inherit;
-}
-.avatar__image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-/* Тестовый вариант: ?avatar=feather. Край растворяется размытым скруглённым
-   квадратом (stdDeviation 16 в SVG). Маска лежит на обёртке, поэтому при
-   hover-зуме двигается только видео, а край стоит на месте. */
-.avatar.is-feather .avatar__media {
-  -webkit-mask: url("../assets/images/avatar-feather-mask.svg") center / 100% 100% no-repeat;
-  mask: url("../assets/images/avatar-feather-mask.svg") center / 100% 100% no-repeat;
-}
-
-/* Третий тестовый вариант: ?avatar=double. Аватарка выходит за 200-й блок на 10px
-   с каждой стороны, но раскладку не меняет. Три маски: широкая задаёт форму,
-   узкая подрезает хвост, тонкая гасит самый край видео. */
-.avatar.is-double {
-  overflow: visible;
-}
-.avatar.is-double .avatar__media {
-  inset: -10px;
+  /* Мягкий край: широкая маска задаёт форму, узкая подрезает хвост,
+     тонкая гасит сам край видео. Маска на обёртке, поэтому при hover-зуме
+     двигается только видео. */
   -webkit-mask-image:
     url("../assets/images/avatar-feather-wide.svg"),
     url("../assets/images/avatar-feather-tight.svg"),
@@ -614,16 +595,18 @@ section {
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
-/* Плашка плея поднята, чтобы не заходить на размытый край. */
-.avatar.is-double .avatar__control {
-  bottom: calc(var(--space-4) + 8px);
+.avatar__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-
 .avatar__control {
   position: absolute;
   z-index: 1;
   left: 50%;
-  bottom: var(--space-4);
+  /* Выше обычного отступа: снизу добавлены 10px размытого края. */
+  bottom: calc(var(--space-4) + 8px);
   transform: translateX(-50%);
   display: flex;
   align-items: center;

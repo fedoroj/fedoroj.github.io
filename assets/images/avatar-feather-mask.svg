@@ -1,8 +1,0 @@
-<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <filter id="feather" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="16"/>
-    </filter>
-  </defs>
-  <rect x="30" y="30" width="140" height="140" rx="32" fill="white" filter="url(#feather)"/>
-</svg>
