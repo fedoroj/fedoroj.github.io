@@ -441,6 +441,7 @@ Asana, ClickUp, Notion, Bitrix24, Figma, FigJam, Miro, Framer, Tilda, Pen and pa
 | --- | --- | --- |
 | Скопировано | Скопировано в буфер обмена | Copied to clipboard |
 | Ошибка копирования | Не удалось скопировать адрес | Could not copy the email address |
+| Не удалось | Не удалось выполнить действие | Could not complete the action |
 
 ## Состояния контента
 

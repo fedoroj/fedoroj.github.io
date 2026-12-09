@@ -36,7 +36,8 @@ css/                    reset, variables, base, layout, main
 js/
   content-state.js      loads site.md, skeletons, lazy media
   cases.js              parses content, cards, case dialog, media viewer
-  main.js               menu, anchors, theme and language, about video, Fancybox
+  main.js               menu, anchors, theme and language, about video, Fancybox,
+                        custom context menu
   theme.js              theme by local time (runs before paint)
   page-enter.js         page entrance
   page-dots.js          background dot grid on canvas

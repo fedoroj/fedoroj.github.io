@@ -2701,3 +2701,77 @@ a[data-fancybox] :where(*) {
 @media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
   .site-header, .fixed-nav nav { transition: none; }
 }
+
+/* --------------------------------------------
+   Кастомное контекстное меню. Поверхность как у раскрытого
+   мобильного меню: фон темы, blur и обводка.
+   -------------------------------------------- */
+.context-menu {
+  position: fixed;
+  inset: auto;
+  z-index: 2147483000;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 240px;
+  max-width: min(320px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  margin: 0;
+  padding: var(--space-2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: var(--border-width-thin) solid var(--color-border-mobile-header);
+  border-radius: var(--mobile-header-radius);
+  background: var(--color-mobile-header);
+  -webkit-backdrop-filter: blur(var(--blur-mobile-header));
+  backdrop-filter: blur(var(--blur-mobile-header));
+  color: var(--color-text-primary);
+  font-family: var(--font-main);
+  font-size: var(--fs-base);
+  line-height: var(--lh-heading);
+  animation: context-menu-in 140ms ease;
+  transform-origin: top left;
+}
+.context-menu[hidden] {
+  display: none;
+}
+.context-menu__item {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-2) var(--space-2-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: var(--cursor-link);
+}
+.context-menu__item:hover,
+.context-menu__item:focus-visible {
+  background: var(--color-fill-neutral-soft-hover);
+  outline: none;
+}
+.context-menu__separator {
+  height: var(--border-width-thin);
+  margin: var(--space-1) var(--space-2);
+  background: var(--color-border-subtle);
+}
+@keyframes context-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .context-menu {
+    animation: none;
+  }
+}
