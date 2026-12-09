@@ -340,8 +340,8 @@
   --color-action-primary: var(--palette-blue-50);
   --color-action-primary-hover: var(--palette-blue-hover);
   --color-status-available: var(--palette-green-45);
-  --status-dot-size: 8px;
-  --duration-status-pulse: 2s; /* Мигание статуса от видимого до прозрачного и обратно: полный цикл */
+  --status-dot-size: 6px;
+  --duration-status-pulse: 2.6s; /* Мигание статуса от видимого до прозрачного и обратно: полный цикл */
   --color-accent-hover: var(--palette-red-base);
   --color-focus-ring: var(--color-text-primary);
   --color-selection-background: var(--palette-green-lime);

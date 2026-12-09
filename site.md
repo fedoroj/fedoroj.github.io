@@ -432,7 +432,7 @@ Asana, ClickUp, Notion, Bitrix24, Figma, FigJam, Miro, Framer, Tilda, Pen and pa
 
 | Поле | Русский | English |
 | --- | --- | --- |
-| Метаданные | © Сергей Фёдоров. 2025 → Сегодня. Версия 1.0 MVP. Код доступен на [Github](https://github.com/fedoroj/fedoroj.github.io) | © Serge Fedorov. 2025 → Today. Version 1.0 MVP. Source code on [GitHub](https://github.com/fedoroj/fedoroj.github.io) |
+| Метаданные | © Сергей Фёдоров. 2025 *→* Сегодня. Версия 1.0 MVP. Код доступен на [Github](https://github.com/fedoroj/fedoroj.github.io) | © Serge Fedorov. 2025 *→* Today. Version 1.0 MVP. Source code on [GitHub](https://github.com/fedoroj/fedoroj.github.io) |
 | Примечание | Half-vibecoded with ♡. Если будете копировать / улучшать сайт — скиньте в лс [тг](https://t.me/fedoroj), хоть посмотрю | Half-vibecoded with ♡. If you copy / improve this site, send me a [Telegram message](https://t.me/fedoroj), I’d love to see it |
 
 ## Уведомления

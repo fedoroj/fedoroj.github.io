@@ -577,19 +577,31 @@ function updateHeaderActions() {
 // Три состояния плавающей шапки: нулевое (без стекла), первое (стекло)
 // и второе (стекло + CTA). Пока меню раскрыто, состояние не трогаем.
 var siteHeader = document.querySelector('.site-header');
+var headerSpacer = null;
+if (siteHeader) {
+  headerSpacer = document.createElement('div');
+  headerSpacer.className = 'site-header-spacer';
+  siteHeader.parentNode.insertBefore(headerSpacer, siteHeader);
+}
+// Вторая шапка появляется через 120px прокрутки.
+var HEADER_PIN_AT = 120;
 function updateHeaderState() {
-  if (!siteHeader) return;
+  if (!siteHeader || !headerSpacer) return;
   if (!window.matchMedia('(max-width: 1024px)').matches) {
-    siteHeader.classList.remove('is-pinned', 'is-leaving');
+    siteHeader.classList.remove('is-pinned');
+    headerSpacer.classList.remove('is-active');
     return;
   }
   if (siteHeader.querySelector('.fixed-nav.is-open')) return;
-  var height = parseFloat(
-    getComputedStyle(document.documentElement).getPropertyValue('--mobile-header-height')
-  ) || 40;
-  var pinned = window.scrollY > height;
-  siteHeader.classList.toggle('is-pinned', pinned);
-  siteHeader.classList.toggle('is-leaving', window.scrollY > 0 && !pinned);
+  var pinned = window.scrollY > HEADER_PIN_AT;
+  if (pinned === siteHeader.classList.contains('is-pinned')) return;
+  if (pinned) {
+    headerSpacer.classList.add('is-active');
+    siteHeader.classList.add('is-pinned');
+  } else {
+    siteHeader.classList.remove('is-pinned');
+    headerSpacer.classList.remove('is-active');
+  }
 }
 
 var headerFrame = 0;

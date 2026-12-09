@@ -165,9 +165,10 @@ main {
     padding: var(--space-4);
   }
   .site-header {
-    position: fixed;
-    /* Нулевое состояние: по полям контента, без стекла и обводки. */
-    inset: var(--space-4) var(--space-4) auto;
+    position: static;
+    /* Нулевое состояние: во всю ширину, без внешних полей и стекла. */
+    width: 100vw;
+    margin: calc(-1 * var(--space-4)) 0 0 calc(50% - 50vw);
     height: auto;
     z-index: 100;
     display: grid;
@@ -184,15 +185,27 @@ main {
     border: 0;
     border-radius: 0;
     overflow: hidden;
-    transform: translateY(0);
     transition:
       grid-template-rows var(--mobile-header-transition) ease,
-      border-radius var(--mobile-header-transition) ease,
-      transform 180ms ease;
+      border-radius var(--mobile-header-transition) ease;
   }
-  /* Прокрутили на высоту шапки: появляется первая fixed-шапка. */
+  /* Заглушка держит место шапки, когда та становится fixed, чтобы контент
+     не прыгал вверх на высоту шапки. */
+  .site-header-spacer {
+    display: none;
+    width: 100vw;
+    height: var(--mobile-header-height);
+    margin: calc(-1 * var(--space-4)) 0 0 calc(50% - 50vw);
+  }
+  .site-header-spacer.is-active {
+    display: block;
+  }
+  /* Первое fixed-состояние: после 120px прокрутки выезжает сверху. */
   .site-header.is-pinned {
+    position: fixed;
     inset: var(--mobile-header-offset-top) var(--mobile-header-offset) auto;
+    width: auto;
+    margin: 0;
     grid-template-rows: calc(var(--mobile-header-height) - 2 * var(--border-width-thin)) 0fr;
     padding-inline: calc(var(--space-1) - var(--border-width-thin));
     background: var(--color-mobile-header);
@@ -202,22 +215,9 @@ main {
     border-radius: var(--mobile-header-radius);
     animation: header-drop var(--mobile-header-transition) ease;
   }
-  /* Пока идёт первый отрезок прокрутки, шапка уезжает вверх. */
-  .site-header.is-leaving {
-    transform: translateY(calc(-100% - var(--space-4)));
-  }
-  /* Раскрытое меню наверху: шапка получает стекло, но остаётся на месте. */
-  .site-header:has(.fixed-nav.is-open) {
-    padding-inline: calc(var(--space-1) - var(--border-width-thin));
-    background: var(--color-mobile-header);
-    -webkit-backdrop-filter: blur(var(--blur-mobile-header));
-    backdrop-filter: blur(var(--blur-mobile-header));
-    border: var(--border-width-thin) solid var(--color-border-mobile-header);
-    border-radius: var(--mobile-header-radius);
-  }
   @keyframes header-drop {
     from {
-      transform: translateY(calc(-100% - var(--space-4)));
+      transform: translateY(calc(-100% - var(--mobile-header-offset-top)));
     }
     to {
       transform: translateY(0);
@@ -260,8 +260,8 @@ main {
   main {
     min-width: 0;
     width: 100%;
-    /* Контент начинается ниже шапки: 16px поля body + 40px шапки. */
-    padding-top: var(--mobile-header-height);
+    /* Шапка в потоке сама занимает место в начале страницы. */
+    padding-top: var(--space-0);
   }
   #about,
   #contacts {

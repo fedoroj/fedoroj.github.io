@@ -179,9 +179,9 @@ section {
     transform: scale(1);
     opacity: 0.45;
   }
-  55%,
+  65%,
   100% {
-    transform: scale(2.6);
+    transform: scale(3);
     opacity: 0;
   }
 }
@@ -198,6 +198,7 @@ section {
 }
 @keyframes status-pulse {
   0%,
+  12%,
   100% {
     opacity: 1;
   }
@@ -1830,6 +1831,12 @@ section {
 [data-theme="dark"] .nav-mark {
   filter: invert(1);
 }
+.footer-meta em,
+.footer-note em {
+  /* Стрелка в сильно сжатом футере остаётся нормальной ширины. */
+  font-style: normal;
+  font-stretch: 100%;
+}
 .footer-meta,
 .footer-note {
   width: 100%;
@@ -2666,12 +2673,15 @@ a[data-fancybox] :where(*) {
 @media (max-width: 1024px) {
   .site-header:not(.is-pinned) :is(.theme-switch, .lang-btn).header-outline {
     box-sizing: border-box;
-    width: var(--control-size-header);
-    height: var(--control-size-header);
-    min-height: var(--control-size-header);
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
     border: 0;
     border-radius: 0;
     background: transparent;
+  }
+  .site-header:not(.is-pinned) .fixed-preferences {
+    gap: 0;
   }
 }
 
