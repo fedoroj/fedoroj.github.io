@@ -167,8 +167,8 @@ main {
   .site-header {
     position: static;
     /* Нулевое состояние: во всю ширину, без внешних полей и стекла. */
-    width: 100vw;
-    margin: calc(-1 * var(--space-4)) 0 0 calc(50% - 50vw);
+    width: calc(100% + 2 * var(--space-4));
+    margin: calc(-1 * var(--space-4)) 0 0 calc(-1 * var(--space-4));
     height: auto;
     z-index: 100;
     display: grid;
@@ -193,9 +193,9 @@ main {
      не прыгал вверх на высоту шапки. */
   .site-header-spacer {
     display: none;
-    width: 100vw;
+    width: calc(100% + 2 * var(--space-4));
     height: var(--mobile-header-height);
-    margin: calc(-1 * var(--space-4)) 0 0 calc(50% - 50vw);
+    margin: calc(-1 * var(--space-4)) 0 0 calc(-1 * var(--space-4));
   }
   .site-header-spacer.is-active {
     display: block;
