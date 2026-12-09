@@ -589,15 +589,22 @@ section {
   mask: url("../assets/images/avatar-feather-mask.svg") center / 100% 100% no-repeat;
 }
 
-/* Третий тестовый вариант: ?avatar=double. Две маски разной силы, пересечённые
-   через intersect: широкая задаёт форму, узкая подрезает хвост у кромки. */
+/* Третий тестовый вариант: ?avatar=double. Аватарка выходит за 200-й блок на 14px
+   с каждой стороны, но раскладку не меняет. Три маски: широкая задаёт форму,
+   узкая подрезает хвост, тонкая гасит самый край видео. */
+.avatar.is-double {
+  overflow: visible;
+}
 .avatar.is-double .avatar__media {
+  inset: -14px;
   -webkit-mask-image:
     url("../assets/images/avatar-feather-wide.svg"),
-    url("../assets/images/avatar-feather-tight.svg");
+    url("../assets/images/avatar-feather-tight.svg"),
+    url("../assets/images/avatar-feather-rim.svg");
   mask-image:
     url("../assets/images/avatar-feather-wide.svg"),
-    url("../assets/images/avatar-feather-tight.svg");
+    url("../assets/images/avatar-feather-tight.svg"),
+    url("../assets/images/avatar-feather-rim.svg");
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
@@ -606,6 +613,10 @@ section {
   mask-position: center;
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
+}
+/* Плашка плея поднята, чтобы не заходить на размытый край. */
+.avatar.is-double .avatar__control {
+  bottom: calc(var(--space-4) + 8px);
 }
 
 .avatar__control {
