@@ -569,28 +569,34 @@ section {
   outline-offset: 4px;
 }
 
+.avatar__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
 .avatar__image {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-/* Тестовый вариант: ?avatar=feather. Мягкий край 20px по периметру,
-   центр остаётся резким; кнопка плея маской не затрагивается. */
-.avatar.is-feather .avatar__image {
-  --avatar-feather: 20px;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0, #000 var(--avatar-feather), #000 calc(100% - var(--avatar-feather)), transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 var(--avatar-feather), #000 calc(100% - var(--avatar-feather)), transparent 100%);
-  mask-image:
-    linear-gradient(to right, transparent 0, #000 var(--avatar-feather), #000 calc(100% - var(--avatar-feather)), transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 var(--avatar-feather), #000 calc(100% - var(--avatar-feather)), transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+/* Тестовый вариант: ?avatar=feather. Маска — размытый на 20px скруглённый
+   квадрат 170×170; она лежит на обёртке и не двигается при hover-зуме.
+   В этом режиме клип скруглением снимаем: иначе он обрезает мягкий край. */
+.avatar.is-feather {
+  overflow: visible;
+}
+.avatar.is-feather .avatar__media {
+  overflow: visible;
+  border-radius: 0;
+  -webkit-mask: url("../assets/images/avatar-feather-mask.svg") center / 135% 135% no-repeat;
+  mask: url("../assets/images/avatar-feather-mask.svg") center / 135% 135% no-repeat;
 }
 
 .avatar__control {
   position: absolute;
+  z-index: 1;
   left: 50%;
   bottom: var(--space-4);
   transform: translateX(-50%);
