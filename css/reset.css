@@ -1,3 +1,7 @@
+@layer reset, base, tokens, layout, components, utilities;
+
+@layer reset {
+
 /* RESET.CSS — сброс стилей */
 
 /* 1. Коробочная модель */
@@ -162,4 +166,5 @@ html:not(.keyboard-navigation) :focus {
 /* 15. Скрыть элементы с атрибутом hidden */
 [hidden] {
   display: none !important;
+}
 }

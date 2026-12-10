@@ -96,6 +96,31 @@ plain Markdown with tables. Every table row is a field.
 - **Media paths** are local (`assets/images/...`) or full HTTPS URLs.
 - Absolute paths (`/Users/...`) do not work after publishing.
 
+### 3.2.1. CSS layers and token names
+
+- `css/reset.css` starts with `@layer reset, base, tokens, layout,
+  components, utilities;` and every file wraps its rules in its own layer
+  (`reset`, `tokens`, `base`, `layout`, `components`). The `utilities` layer is
+  declared for future one-off helpers and is currently empty. Order matters:
+  a later layer wins over an earlier one regardless of selector specificity.
+- **The only unlayered rules** are the Fancybox overrides at the end of
+  `css/main.css`: the vendored `assets/vendor/fancybox.css` is unlayered, and
+  unlayered normal declarations beat every layer. Do not move those rules
+  back inside the layer.
+- Token names are **role-based, not element-based**. Do not add names like
+  `--fs-contacts` or `--works-gap`; use `--fs-display`, `--group-gap`,
+  `--content-width-narrow`, `--logo-width-sm`, `--avatar-size` and so on.
+  Recent renames: `--fs-contact(-min)` → `--fs-display(-min)`,
+  `--fs-footer` → `--fs-meta`, `--fs-publication-title` → `--fs-card-title`,
+  `--font-section-heading` → `--font-heading`, `--works-gap` → `--group-gap`,
+  `--hero-avatar-*` → `--avatar-*`, `--archive-width` →
+  `--content-width-narrow`, `--footer-mark-*` → `--logo-*`.
+- **Palette rule**: a colour shade or alpha is only ever written as
+  `--palette-<hue>-<step>` (optionally `-alpha-<percent>`) in `:root`, then
+  used through semantic tokens. Unused palette steps are removed; add the
+  needed step back when a new shade appears instead of hard-coding `hsl()` in
+  a component.
+
 Main sections: `Главный заголовок`, `Аватарка`, `Описание`, `Статус`,
 `Кнопки`, `Работы` (+ `### Кейс: ...` blocks), `Архивное`, `Дизайн-артефакты`,
 `Обо мне`, `Публикации`, `Контакты`, `Футер`, `Настройки вкладки`.
@@ -262,7 +287,7 @@ empty — coloured chips, `neutral` — outlined with grey text.
 
 Order inside a card: icon, title with year, description, links, tags, then
 frames. From the "Работы" heading to the cards and between cards — 108 px
-(`--works-gap`); from text to the first frame — 48 px on desktop and 24 px on
+(`--group-gap`); from text to the first frame — 48 px on desktop and 24 px on
 phones. Frame caption — 12 px; with a caption the block reserves 24 px, and
 a frame without a caption leaves a 16 px gap (the same 16 px applies to
 uncaptioned media in a case article). Artifacts keep their 24 px block.
@@ -409,7 +434,7 @@ These decisions were made deliberately; do not roll them back:
   system font and looks like "the font failed to load". Do not remove versions
   from CSS by hand: they are recalculated on every build.
 - **The display font is named `"Lebowski by Pragmatica"`** in the `@font-face`
-  rules and in `--font-section-heading`. Do not shorten it to `"Lebowski"`:
+  rules and in `--font-heading`. Do not shorten it to `"Lebowski"`:
   Figma capture resolves the installed font by its full name.
 - **`site.md` is cached** in production (`cache: 'default'`) and always fresh
   locally. Do not bring back `cache: 'no-store'` for production.

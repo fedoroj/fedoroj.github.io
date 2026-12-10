@@ -289,7 +289,7 @@
   }
   function imageWidth(value) {
     if (value === 'full') return '100%';
-    if (value === 'min') return 'var(--case-description-width)';
+    if (value === 'min') return 'var(--content-width-description)';
     if (/^\d+(?:\.\d+)?(?:px)?$/.test(value) && parseFloat(value) > 0) return parseFloat(value) + 'px';
     throw new Error('Ширина: full, min или положительное число');
   }
@@ -551,7 +551,7 @@
     const text = document.getElementById('aboutToolsText');
     const toggle = document.querySelector('.about-tools-toggle');
     if (!text || !toggle) return;
-    const lines = Number(getComputedStyle(text).getPropertyValue('--about-tools-lines'));
+    const lines = Number(getComputedStyle(text).getPropertyValue('--text-clamp-lines'));
     toggle.hidden = text.scrollHeight <= parseFloat(getComputedStyle(text).lineHeight) * lines + 1;
   }
   // Плавное раскрытие инструментов: высота едет от трёх строк к полному

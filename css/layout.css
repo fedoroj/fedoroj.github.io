@@ -1,3 +1,4 @@
+@layer layout {
 /* LAYOUT.CSS — Каркас страницы
    1. Контейнер (body) и отступы
    2. Ширина блоков
@@ -74,7 +75,7 @@ main {
    Все блоки центрируются; max-width не даёт выйти за доступную колонку. */
 #about,
 #contacts {
-  width: var(--content-width-about);
+  width: var(--content-width-medium);
   max-width: 100%;
   margin: var(--space-0) auto;
 }
@@ -88,10 +89,10 @@ main {
 }
 #gallery,
 #publications {
-  width: var(--gallery-content-width);
+  width: var(--content-width-grid);
 }
 #footer {
-  width: var(--footer-content-width);
+  width: var(--content-width-min);
 }
 #works,
 #gallery,
@@ -374,4 +375,5 @@ main {
   .header-actions .btn { width: var(--control-size-header); padding-inline: var(--space-0); }
   .header-contact-label { display: none; }
   .header-actions .icon--telegram { display: block; }
+}
 }

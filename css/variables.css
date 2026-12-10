@@ -1,3 +1,4 @@
+@layer tokens {
 /* Полные variable-шрифты из Google Fonts, сжаты woff2_compress без сабсеттинга.
    unicode-range сохраняет диапазоны для латиницы/кириллицы. Они ссылаются
    на один URL для каждого семейства: файл скачивается один раз целиком.
@@ -141,8 +142,6 @@
   --palette-neutral-15: hsl(220deg 12% 15%);
   --palette-neutral-20: hsl(220deg 12% 20%);
   --palette-neutral-25: hsl(220deg 12% 25%);
-  --palette-neutral-30: hsl(220deg 12% 30%);
-  --palette-neutral-35: hsl(220deg 12% 35%);
   --palette-neutral-40: hsl(220deg 12% 40%);
   --palette-neutral-45: hsl(220deg 12% 45%);
   --palette-neutral-50: hsl(220deg 12% 50%);
@@ -150,7 +149,6 @@
   --palette-neutral-60: hsl(220deg 12% 60%);
   --palette-neutral-65: hsl(220deg 12% 65%);
   --palette-neutral-70: hsl(220deg 12% 70%);
-  --palette-neutral-75: hsl(220deg 12% 75%);
   --palette-neutral-80: hsl(220deg 12% 80%);
   --palette-neutral-85: hsl(220deg 12% 85%);
   --palette-neutral-90: hsl(220deg 12% 90%);
@@ -159,28 +157,15 @@
   /* Полупрозрачный нейтральный слой: нейтраль 10% при прозрачности 50%.
      Название было «neutral-alfa-20», что путало: и опечатка, и число не совпадало
      с фактической прозрачностью. */
-  --palette-neutral-10-alpha-50: hsl(220deg 12% 10% / 0.5);
 
   --palette-white-0: hsl(0deg 0% 100% / 0);
-  --palette-white-5: hsl(0deg 0% 100% / 0.05);
   --palette-white-10: hsl(0deg 0% 100% / 0.1);
   --palette-white-15: hsl(0deg 0% 100% / 0.15);
   --palette-white-20: hsl(0deg 0% 100% / 0.2);
   --palette-white-25: hsl(0deg 0% 100% / 0.25);
-  --palette-white-30: hsl(0deg 0% 100% / 0.3);
-  --palette-white-35: hsl(0deg 0% 100% / 0.35);
   --palette-white-40: hsl(0deg 0% 100% / 0.4);
-  --palette-white-45: hsl(0deg 0% 100% / 0.45);
-  --palette-white-50: hsl(0deg 0% 100% / 0.5);
-  --palette-white-55: hsl(0deg 0% 100% / 0.55);
   --palette-white-60: hsl(0deg 0% 100% / 0.6);
-  --palette-white-65: hsl(0deg 0% 100% / 0.65);
-  --palette-white-70: hsl(0deg 0% 100% / 0.7);
-  --palette-white-75: hsl(0deg 0% 100% / 0.75);
   --palette-white-80: hsl(0deg 0% 100% / 0.8);
-  --palette-white-85: hsl(0deg 0% 100% / 0.85);
-  --palette-white-90: hsl(0deg 0% 100% / 0.9);
-  --palette-white-95: hsl(0deg 0% 100% / 0.95);
   --palette-white-100: hsl(0deg 0% 100% / 1);
 
   --palette-black-0: hsl(0deg 0% 0% / 0);
@@ -192,86 +177,24 @@
   --palette-black-30: hsl(0deg 0% 0% / 0.3);
   --palette-black-35: hsl(0deg 0% 0% / 0.35);
   --palette-black-40: hsl(0deg 0% 0% / 0.4);
-  --palette-black-45: hsl(0deg 0% 0% / 0.45);
   --palette-black-50: hsl(0deg 0% 0% / 0.5);
   --palette-black-55: hsl(0deg 0% 0% / 0.55);
   --palette-black-60: hsl(0deg 0% 0% / 0.6);
-  --palette-black-65: hsl(0deg 0% 0% / 0.65);
-  --palette-black-70: hsl(0deg 0% 0% / 0.7);
-  --palette-black-75: hsl(0deg 0% 0% / 0.75);
   --palette-black-80: hsl(0deg 0% 0% / 0.8);
   --palette-black-85: hsl(0deg 0% 0% / 0.85);
-  --palette-black-90: hsl(0deg 0% 0% / 0.9);
-  --palette-black-95: hsl(0deg 0% 0% / 0.95);
   --palette-black-100: hsl(0deg 0% 0% / 1);
 
   /* АКЦЕНТНЫЕ ПАЛИТРЫ */
-  --palette-blue-5: hsl(215deg 100% 5%);
-  --palette-blue-10: hsl(215deg 100% 10%);
-  --palette-blue-15: hsl(215deg 100% 15%);
-  --palette-blue-20: hsl(215deg 100% 20%);
-  --palette-blue-25: hsl(215deg 100% 25%);
-  --palette-blue-30: hsl(215deg 100% 30%);
-  --palette-blue-35: hsl(215deg 100% 35%);
-  --palette-blue-40: hsl(215deg 100% 40%);
-  --palette-blue-45: hsl(215deg 100% 45%);
   --palette-blue-50: hsl(215deg 100% 50%);
-  --palette-blue-55: hsl(215deg 100% 55%);
   --palette-blue-60: hsl(215deg 100% 60%);
-  --palette-blue-65: hsl(215deg 100% 65%);
   --palette-blue-70: hsl(215deg 100% 70%);
-  --palette-blue-75: hsl(215deg 100% 75%);
-  --palette-blue-80: hsl(215deg 100% 80%);
-  --palette-blue-85: hsl(215deg 100% 85%);
-  --palette-blue-90: hsl(215deg 100% 90%);
-  --palette-blue-95: hsl(215deg 100% 95%);
 
   --palette-telegram-55: hsl(200deg 100% 55%);
   --palette-telegram-50: hsl(200deg 100% 50%);
-  --palette-telegram-45: hsl(200deg 100% 45%);
   --palette-telegram-40: hsl(200deg 100% 40%);
-  --palette-telegram-35: hsl(200deg 100% 35%);
-  --palette-telegram-30: hsl(200deg 100% 30%);
 
-  --palette-red-5: hsl(1.36deg 77.19% 5%);
-  --palette-red-10: hsl(1.36deg 77.19% 10%);
-  --palette-red-15: hsl(1.36deg 77.19% 15%);
-  --palette-red-20: hsl(1.36deg 77.19% 20%);
-  --palette-red-25: hsl(1.36deg 77.19% 25%);
-  --palette-red-30: hsl(1.36deg 77.19% 30%);
-  --palette-red-35: hsl(1.36deg 77.19% 35%);
-  --palette-red-40: hsl(1.36deg 77.19% 40%);
-  --palette-red-45: hsl(1.36deg 77.19% 45%);
-  --palette-red-50: hsl(1.36deg 77.19% 50%);
-  --palette-red-55: hsl(1.36deg 77.19% 55%);
-  --palette-red-60: hsl(1.36deg 77.19% 60%);
-  --palette-red-65: hsl(1.36deg 77.19% 65%);
-  --palette-red-70: hsl(1.36deg 77.19% 70%);
-  --palette-red-75: hsl(1.36deg 77.19% 75%);
-  --palette-red-80: hsl(1.36deg 77.19% 80%);
-  --palette-red-85: hsl(1.36deg 77.19% 85%);
-  --palette-red-90: hsl(1.36deg 77.19% 90%);
-  --palette-red-95: hsl(1.36deg 77.19% 95%);
 
-  --palette-green-5: hsl(142deg 71% 5%);
-  --palette-green-10: hsl(142deg 71% 10%);
-  --palette-green-15: hsl(142deg 71% 15%);
-  --palette-green-20: hsl(142deg 71% 20%);
-  --palette-green-25: hsl(142deg 71% 25%);
-  --palette-green-30: hsl(142deg 71% 30%);
-  --palette-green-35: hsl(142deg 71% 35%);
-  --palette-green-40: hsl(142deg 71% 40%);
   --palette-green-45: hsl(142deg 71% 45%);
-  --palette-green-50: hsl(142deg 71% 50%);
-  --palette-green-55: hsl(142deg 71% 55%);
-  --palette-green-60: hsl(142deg 71% 60%);
-  --palette-green-65: hsl(142deg 71% 65%);
-  --palette-green-70: hsl(142deg 71% 70%);
-  --palette-green-75: hsl(142deg 71% 75%);
-  --palette-green-80: hsl(142deg 71% 80%);
-  --palette-green-85: hsl(142deg 71% 85%);
-  --palette-green-90: hsl(142deg 71% 90%);
-  --palette-green-95: hsl(142deg 71% 95%);
 
   /* Точные прежние акценты и прозрачные варианты кнопок. */
   --palette-blue-hover: hsl(220deg 100% 50%);
@@ -358,12 +281,12 @@
   --main-font-letter-spacing: -0.02em;
   --main-font-text-rendering: geometricPrecision;
   --font-roboto: "Roboto Flex", "Arial Narrow", Arial, sans-serif;
-  --font-section-heading: "Lebowski by Pragmatica", var(--font-main); /* Имя, Работы, Архивное, Артефакты, Обо мне, Публикации, Контакты */
+  --font-heading: "Lebowski by Pragmatica", var(--font-main); /* Имя, Работы, Архивное, Артефакты, Обо мне, Публикации, Контакты */
   --font-stretch-condensed: 5%;
-  --font-axes-contact: "GRAD" 0, "XOPQ" 96, "XTRA" 468, "YOPQ" 79, "YTAS" 750, "YTDE" -203, "YTFI" 738, "YTLC" 514, "YTUC" 712, "slnt" 0;
-  --font-axes-publication: "GRAD" 150, "XOPQ" 96, "XTRA" 468, "YOPQ" 79, "YTAS" 750, "YTDE" -203, "YTFI" 738, "YTLC" 514, "YTUC" 712, "slnt" 0;
-  --fs-publication-title: 20px;
-  --font-axes-footer: "GRAD" 0, "XOPQ" 96, "XTRA" 323, "YOPQ" 79, "YTAS" 750, "YTDE" -203, "YTFI" 738, "YTLC" 514, "YTUC" 712, "slnt" 0;
+  --font-axes-display: "GRAD" 0, "XOPQ" 96, "XTRA" 468, "YOPQ" 79, "YTAS" 750, "YTDE" -203, "YTFI" 738, "YTLC" 514, "YTUC" 712, "slnt" 0;
+  --font-axes-card-title: "GRAD" 150, "XOPQ" 96, "XTRA" 468, "YOPQ" 79, "YTAS" 750, "YTDE" -203, "YTFI" 738, "YTLC" 514, "YTUC" 712, "slnt" 0;
+  --fs-card-title: 20px;
+  --font-axes-meta: "GRAD" 0, "XOPQ" 96, "XTRA" 323, "YOPQ" 79, "YTAS" 750, "YTDE" -203, "YTFI" 738, "YTLC" 514, "YTUC" 712, "slnt" 0;
   
   /* НАЧЕРТАНИЯ
      В CSS можно писать font-weight: 450; или менять значения токенов ниже.
@@ -376,7 +299,7 @@
   --fw-light: 300;
   --fw-regular: 400; /* regular */
   --fw-medium: 600;
-  --fw-contact: 850;
+  --fw-display: 850;
   --fw-semibold: 600; /* Полужирное выделение текста и заголовки таблиц в кейсах */
   --fw-bold: 700;
   --fw-extrabold: 800; /* Lebowski: заголовки и пункты раскрывающегося меню */
@@ -483,10 +406,10 @@
   --radius-circle: 50%; /* Крестики закрытия, точка статуса и значок видео */
 
   /* Ширина аватарки в hero; от неё же зависит ширина текстового блока */
-  --hero-avatar-size: 200px; /* Ширина центральной колонки hero на десктопе */
-  --hero-avatar-ratio: 1 / 1; /* Пропорции аватарки и её заглушки на всех экранах */
+  --avatar-size: 200px; /* Ширина центральной колонки hero на десктопе */
+  --avatar-ratio: 1 / 1; /* Пропорции аватарки и её заглушки на всех экранах */
   --avatar-radius: 32px; /* Скругление аватарки; совпадает с rx маски мягкого края */
-  --about-video-width: 380px; /* Ширина открытого видео; вертикальное 9:16 будет высотой около 676px, если хватает места */
+  --video-width-panel: 380px; /* Ширина открытого видео; вертикальное 9:16 будет высотой около 676px, если хватает места */
   /* Плавающая шапка: общий радиус в обоих состояниях и длительность раскрытия. */
   --mobile-header-radius: 20px;
   --mobile-header-transition: var(--duration-long);
@@ -499,27 +422,27 @@
   --mobile-header-offset: var(--space-2); /* 8px по бокам плавающей шапки */
   --mobile-header-offset-top: var(--space-1); /* 4px сверху */
   --mobile-header-height: var(--space-10); /* 40px в закрытом состоянии */
-  --mobile-hero-width: 200px; /* Исключение из общей мобильной колонки */
+  --mobile-column-width: 200px; /* Исключение из общей мобильной колонки */
   --fs-mobile-display: 20px; /* Имя, мобильные заголовки секций и пункты раскрытого меню */
-  --section-description-width: 300px; /* Ширина описаний под заголовками секций */
+  --text-width-narrow: 300px; /* Ширина описаний под заголовками секций */
   /* Нижние блоки: ширина контента и минимальная ширина колонки masonry. */
   /* Ширина текста под всеми кейсами. На мобильном ужимается до доступной ширины. */
-  --archive-width: 440px; /* Архив работ: десктоп и планшет; на телефоне — доступная ширина */
-  --archive-cover-width: 200px; /* Все обложки архива: ширина 200px, высота по формату 16:9; на узких экранах уменьшаются */
-  --works-gap: 108px; /* От шапки «Работы» до карточек и между карточками */
-  --case-description-width: 440px; /* Описания карточек и обложки с шириной min в site.md */
+  --content-width-narrow: 440px; /* Архив работ: десктоп и планшет; на телефоне — доступная ширина */
+  --cover-width-sm: 200px; /* Все обложки архива: ширина 200px, высота по формату 16:9; на узких экранах уменьшаются */
+  --group-gap: 108px; /* От шапки «Работы» до карточек и между карточками */
+  --content-width-description: 440px; /* Описания карточек и обложки с шириной min в site.md */
   /* Ширина пунктов бокового меню без его внутренних отступов.
      На десктопе страница отступает на 8 + это значение + 8, чтобы контент
      не заходил под фиксированную навигацию слева и переключатели справа. */
   --side-controls-width: 75px;
   --content-width-wide: 1100px;
   --case-page-width: 760px; /* Статическая страница кейса: колонка статьи */
-  --content-width-about: 720px;
-  --about-panel-width: 440px; /* Фото, вступление, сводка, опыт и инструменты: десктоп и планшет */
+  --content-width-medium: 720px;
+  --panel-width: 440px; /* Фото, вступление, сводка, опыт и инструменты: десктоп и планшет */
   --disclosure-icon-size: 13px; /* Шеврон раскрытия инструментов */
-  --about-tools-lines: 3; /* Сколько строк инструментов видно до раскрытия */
-  --experience-avatar-size: 48px; /* Одинаковые квадратные логотипы работодателей во всех адаптивах, независимо от текста */
-  --fs-footer: 14px; /* Метаданные и примечание футера; семейство Roboto Flex сохраняется */
+  --text-clamp-lines: 3; /* Сколько строк инструментов видно до раскрытия */
+  --logo-size-md: 48px; /* Одинаковые квадратные логотипы работодателей во всех адаптивах, независимо от текста */
+  --fs-meta: 14px; /* Метаданные и примечание футера; семейство Roboto Flex сохраняется */
   --case-sheet-height: 90dvh; /* Высота панели кейса только на телефонах */
   --case-sheet-handle-width: 32px; /* Полоска-подсказка свайпа вверху панели */
   --case-sheet-handle-height: 4px;
@@ -531,16 +454,16 @@
   --color-case-sheet-backdrop: var(--palette-black-60); /* Затемнение сайта под панелью */
   --case-modal-width: 1000px; /* Максимальная ширина поверхности модального окна кейса */
   --case-modal-gutter: calc(var(--space-16) + var(--space-6)); /* 88px по краям: место для внешнего крестика и правой навигации */
-  --gallery-content-width: 700px; /* Ширина дизайн-артефактов на десктопе */
-  --gallery-column-min: 240px;
+  --content-width-grid: 700px; /* Ширина дизайн-артефактов на десктопе */
+  --grid-column-min: 240px;
   --icon-size-inline: 20px; /* Логотипы компаний и инструментов в «Обо мне» */
-  --fs-contact: 96px; /* Максимальный кегль крупных контактных ссылок */
-  --fs-contact-min: 36px; /* Кегль контактных ссылок на узких экранах */
-  --footer-content-width: 200px; /* Одинаковая ширина футера на телефоне, планшете и десктопе */
-  --nav-mark-width: 32px; /* Компактная версия логотипа в навигации; высота пропорциональна */
-  --footer-mark-width: 56px; /* Ширина логотипа футера во всех адаптивах; высота пропорциональная */
-  --footer-mark-height: calc(
-    var(--footer-mark-width) * 24 / 61
+  --fs-display: 96px; /* Максимальный кегль крупных контактных ссылок */
+  --fs-display-min: 36px; /* Кегль контактных ссылок на узких экранах */
+  --content-width-min: 200px; /* Одинаковая ширина футера на телефоне, планшете и десктопе */
+  --logo-width-sm: 32px; /* Компактная версия логотипа в навигации; высота пропорциональна */
+  --logo-width-lg: 56px; /* Ширина логотипа футера во всех адаптивах; высота пропорциональная */
+  --logo-height-lg: calc(
+    var(--logo-width-lg) * 24 / 61
   ); /* Сохраняем пропорции SVG */
 }
 
@@ -921,9 +844,9 @@
   --link-display-underline-color: currentColor;
   --link-display-underline-width: var(--border-width-thin);
   --link-display-font: var(--font-roboto);
-  --link-display-size: clamp(var(--fs-contact-min), 14cqi, var(--fs-contact));
-  --link-display-weight: var(--fw-contact);
-  --link-display-axes: var(--font-axes-contact);
+  --link-display-size: clamp(var(--fs-display-min), 14cqi, var(--fs-display));
+  --link-display-weight: var(--fw-display);
+  --link-display-axes: var(--font-axes-display);
   --link-display-stretch: var(--font-stretch-condensed);
   --link-display-line-height: var(--lh-single);
   --link-display-letter-spacing: var(--ls-normal);
@@ -1042,4 +965,5 @@ html[lang="en"] {
   --tag-outline-text: var(--palette-neutral-65);
   --tag-outline-border: var(--palette-neutral-25);
   --media-hairline: rgb(255 255 255 / 0.08);
+}
 }

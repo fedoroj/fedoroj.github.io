@@ -1,3 +1,4 @@
+@layer components {
 /* Стили компонентов. Порядок подключения в index.html:
    reset → variables → base → layout → main.
    Адаптив каркаса — в layout.css, адаптив компонентов — здесь. */
@@ -73,7 +74,7 @@ section {
    Общий стиль имени и заголовков всех секций. Размер на телефонах — ниже в брейкпоинте.
    -------------------------------------------- */
 .section-label {
-  font-family: var(--font-section-heading);
+  font-family: var(--font-heading);
   font-size: var(--fs-mobile-display);
   font-weight: var(--fw-bold);
   color: var(--color-text-primary);
@@ -99,7 +100,7 @@ section {
    -------------------------------------------- */
 #hero {
   min-height: calc(100svh - var(--space-8));
-  width: var(--hero-avatar-size);
+  width: var(--avatar-size);
   max-width: 100%;
   margin: var(--space-0) auto;
   display: flex;
@@ -127,7 +128,7 @@ section {
 /* Центральная колонка шириной с аватарку; описание и статус внутри — по левому краю. */
 #heroDescription {
   line-height: var(--main-copy-line-height);
-  width: var(--hero-avatar-size);
+  width: var(--avatar-size);
   max-width: 100%;
   margin-bottom: var(--space-5);
   text-align: left;
@@ -143,7 +144,7 @@ section {
      к левому краю, когда она шире колонки; здесь центрирует флекс. */
   margin-inline: 0;
   color: var(--color-text-primary);
-  font-family: var(--font-section-heading);
+  font-family: var(--font-heading);
   font-size: var(--fs-mobile-display);
   font-weight: var(--fw-bold);
   line-height: var(--lh-single);
@@ -155,7 +156,7 @@ section {
 }
 
 #hero .hero-sub {
-  width: var(--hero-avatar-size);
+  width: var(--avatar-size);
   max-width: 100%;
   color: var(--color-text-secondary);
   font-size: var(--fs-base);
@@ -245,7 +246,7 @@ section {
    Кнопки в hero
    -------------------------------------------- */
 .hero-actions {
-  width: var(--hero-avatar-size);
+  width: var(--avatar-size);
   max-width: 100%;
   margin-top: var(--space-5);
   display: flex;
@@ -696,7 +697,7 @@ section {
 }
 
 .hero-image {
-  width: var(--hero-avatar-size);
+  width: var(--avatar-size);
   max-width: 100%;
   margin-bottom: var(--space-2-5);
 }
@@ -706,7 +707,7 @@ section {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: var(--hero-avatar-ratio);
+  aspect-ratio: var(--avatar-ratio);
   padding: var(--space-0);
   /* Медиа выходит за 200-й блок на 10px, маска гасит край в фоне. */
   overflow: visible;
@@ -839,7 +840,7 @@ section {
   position: fixed;
   z-index: 1000;
   inset: 0;
-  width: min(var(--about-video-width), calc(100vw - 96px));
+  width: min(var(--video-width-panel), calc(100vw - 96px));
   max-width: none;
   max-height: calc(100dvh - 112px);
   margin: auto;
@@ -949,7 +950,7 @@ section {
 }
 
 .nav-mark {
-  width: var(--nav-mark-width);
+  width: var(--logo-width-sm);
   height: auto;
 }
 
@@ -1101,11 +1102,11 @@ section {
   display: none;
 }
 
-/* Обо мне: фото, вступление и остальные блоки одной ширины — --about-panel-width.
+/* Обо мне: фото, вступление и остальные блоки одной ширины — --panel-width.
    На телефонах все блоки занимают ширину страницы с общими полями 16px. */
 /* Фото сохраняет пропорции файла; отступы совпадают с сеткой раздела. */
 .about-photo {
-  width: var(--about-panel-width);
+  width: var(--panel-width);
   max-width: 100%;
   margin: var(--space-6) auto var(--space-0);
 }
@@ -1122,7 +1123,7 @@ section {
   border-radius: var(--radius-sm);
 }
 .about-intro {
-  width: var(--about-panel-width);
+  width: var(--panel-width);
   max-width: 100%;
   margin-top: var(--space-4);
   margin-bottom: var(--space-8);
@@ -1137,7 +1138,7 @@ section {
   margin-top: var(--space-4);
 }
 #aboutContent {
-  width: var(--about-panel-width);
+  width: var(--panel-width);
   max-width: 100%;
   margin-inline: auto;
 }
@@ -1182,9 +1183,9 @@ section {
 }
 .experience-avatar {
   display: block;
-  flex: 0 0 var(--experience-avatar-size);
-  width: var(--experience-avatar-size);
-  height: var(--experience-avatar-size);
+  flex: 0 0 var(--logo-size-md);
+  width: var(--logo-size-md);
+  height: var(--logo-size-md);
   border-radius: var(--radius-sm);
   overflow: hidden;
 }
@@ -1198,8 +1199,8 @@ section {
 .about-tools-text {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: var(--about-tools-lines);
-  line-clamp: var(--about-tools-lines);
+  -webkit-line-clamp: var(--text-clamp-lines);
+  line-clamp: var(--text-clamp-lines);
   overflow: hidden;
   color: var(--color-text-secondary);
   transition: height var(--duration-short) ease;
@@ -1276,8 +1277,8 @@ section {
 .works-list {
   display: flex;
   flex-direction: column;
-  gap: var(--works-gap);
-  margin-top: var(--works-gap);
+  gap: var(--group-gap);
+  margin-top: var(--group-gap);
 }
 /* Подзаголовок «Работ» не добавляет своего отступа: расстояние задаёт список. */
 #works .section-hint {
@@ -1285,7 +1286,7 @@ section {
 }
 /* Архив — продолжение «Работ». Разделители есть только между карточками. */
 .archive {
-  width: var(--archive-width);
+  width: var(--content-width-narrow);
   max-width: 100%;
   margin: var(--space-16) auto var(--space-0);
   font-size: var(--fs-small);
@@ -1318,7 +1319,7 @@ section {
 .archive-cover {
   display: block;
   /* Единый размер обложек независимо от текста; на телефоне — в пределах колонки. */
-  width: min(100%, var(--archive-cover-width));
+  width: min(100%, var(--cover-width-sm));
   justify-self: end;
   aspect-ratio: 16 / 9;
   overflow: hidden;
@@ -1441,7 +1442,7 @@ section {
   border-radius: 0;
 }
 .work-info {
-  width: var(--case-description-width);
+  width: var(--content-width-description);
   max-width: 100%;
   margin: var(--space-0) auto;
   font-size: var(--fs-small);
@@ -1737,7 +1738,7 @@ section {
 /* Дизайн-артефакты: естественные пропорции медиа, без обрезки.
    Две колонки; при недостаточной ширине на мобильном автоматически остаётся одна. */
 .gallery-grid {
-  columns: var(--gallery-column-min) 2;
+  columns: var(--grid-column-min) 2;
   column-gap: var(--space-4);
 }
 .gallery-item {
@@ -1829,66 +1830,6 @@ section {
   }
 }
 }
-/* Сначала Fancybox измеряет доступную область, затем вписывает видео
-   по его пропорциям. Убираем библиотечный потолок 960 × 540px. */
-.fancybox__container .has-html5video .fancybox__content {
-  width: 100%;
-  height: 100%;
-}
-
-/* Видео артефактов без controls: жест получает обёртка слайда.
-   Fancybox исключает сам VIDEO из свайпов; плееры с controls не затрагиваем. */
-.fancybox__container .artifact-viewer-video:not([controls]) {
-  pointer-events: none;
-}
-
-/* Телефон: свайп по кадру-видео должен листать просмотрщик.
-   Прозрачный слой над роликом отдаёт жесты карусели, а полоса управления
-   внизу остаётся нативной. Тап по слою играет и ставит на паузу (main.js). */
-@media (max-width: 767px) {
-  .fancybox__container .has-html5video .fancybox__content {
-    position: relative;
-  }
-  .fancybox__container .has-html5video .fancybox__content::after {
-    content: '';
-    position: absolute;
-    inset: 0 0 var(--viewer-video-controls-height) 0;
-    z-index: 1;
-  }
-}
-
-/* Отступы панели просмотрщика: сверху/справа 8px, между кнопками 4px. */
-.fancybox__container .fancybox__toolbar {
-  padding: var(--space-2) var(--space-2) var(--space-0) var(--space-0);
-}
-.fancybox__container .fancybox__toolbar__column.is-right {
-  gap: var(--space-1);
-}
-
-/* Скругление кнопок лупы и закрытия во всех адаптивах просмотрщика. */
-.fancybox__container .fancybox__toolbar .f-button {
-  border-radius: var(--radius-2xl);
-  /* Тот же blur, что у крестика видео «Обо мне». */
-  backdrop-filter: blur(var(--blur-md));
-  -webkit-backdrop-filter: blur(var(--blur-md));
-}
-
-/* Кнопки навигации — по 8px от соответствующего края просмотрщика. */
-.fancybox__container .fancybox__nav .f-button[data-carousel-prev] {
-  left: var(--space-2) !important; /* Перекрывает позиционирование Fancybox. */
-  right: auto;
-}
-.fancybox__container .fancybox__nav .f-button[data-carousel-next] {
-  right: var(--space-2) !important; /* Перекрывает позиционирование Fancybox. */
-  left: auto;
-}
-
-/* Уменьшаем только SVG шевронов; область нажатия Fancybox остаётся прежней. */
-.fancybox__container :is([data-carousel-prev], [data-carousel-next]) svg {
-  width: var(--icon-size-viewer);
-  height: var(--icon-size-viewer);
-}
-
 /* Контакты: крупные узкие ссылки как раньше, вся композиция по центру. */
 #contacts {
   text-align: center;
@@ -1905,7 +1846,7 @@ section {
   line-height: var(--lh-heading);
   letter-spacing: var(--ls-normal);
   text-align: center;
-  width: var(--section-description-width);
+  width: var(--text-width-narrow);
   max-width: 100%;
   color: var(--color-text-secondary);
   margin: var(--space-0) auto var(--space-10);
@@ -1928,8 +1869,8 @@ section {
   margin-bottom: var(--space-4);
 }
 .footer-mark {
-  width: var(--footer-mark-width);
-  height: var(--footer-mark-height);
+  width: var(--logo-width-lg);
+  height: var(--logo-height-lg);
   object-fit: contain;
 }
 /* От логотипа до текста и между текстовыми блоками — space-4. */
@@ -1948,10 +1889,10 @@ section {
   text-align: center;
   font-family: var(--font-roboto);
   font-weight: var(--fw-regular);
-  font-variation-settings: var(--font-axes-footer);
+  font-variation-settings: var(--font-axes-meta);
   font-optical-sizing: auto;
   font-stretch: var(--font-stretch-condensed);
-  font-size: var(--fs-footer);
+  font-size: var(--fs-meta);
   line-height: var(--lh-single);
   letter-spacing: var(--ls-neg-3pct);
   text-transform: uppercase;
@@ -2183,17 +2124,17 @@ section {
    Остальные блоки по-прежнему занимают ширину страницы с полями 16px. */
 @media (max-width: 1024px) {
   :root {
-    --hero-avatar-size: var(--mobile-hero-width);
+    --avatar-size: var(--mobile-column-width);
   }
   #hero {
-    width: var(--mobile-hero-width);
+    width: var(--mobile-column-width);
     max-width: 100%;
     justify-content: center;
     min-height: calc(100svh - var(--mobile-header-height) - var(--mobile-header-offset));
     /* Верхний и нижний padding берём из общего section, без обнуления сверху. */
   }
   .fixed-nav nav a {
-    font-family: var(--font-section-heading);
+    font-family: var(--font-heading);
     font-variation-settings: normal;
     font-stretch: normal;
     font-size: var(--fs-mobile-display);
@@ -2505,7 +2446,7 @@ section {
   display: none;
 }
 .avatar.media-state {
-  aspect-ratio: var(--hero-avatar-ratio);
+  aspect-ratio: var(--avatar-ratio);
 }
 /* Скелетон аватарки живёт в маскированной обёртке, а не квадратом 200px. */
 .avatar.media-state:not([data-media-state="ready"]) {
@@ -2991,4 +2932,66 @@ a[data-fancybox] :where(*) {
   .context-menu {
     animation: none;
   }
+}
+}
+
+/* Вне слоёв: правила должны перекрывать вендорный fancybox.css. */
+/* Сначала Fancybox измеряет доступную область, затем вписывает видео
+   по его пропорциям. Убираем библиотечный потолок 960 × 540px. */
+.fancybox__container .has-html5video .fancybox__content {
+  width: 100%;
+  height: 100%;
+}
+
+/* Видео артефактов без controls: жест получает обёртка слайда.
+   Fancybox исключает сам VIDEO из свайпов; плееры с controls не затрагиваем. */
+.fancybox__container .artifact-viewer-video:not([controls]) {
+  pointer-events: none;
+}
+
+/* Телефон: свайп по кадру-видео должен листать просмотрщик.
+   Прозрачный слой над роликом отдаёт жесты карусели, а полоса управления
+   внизу остаётся нативной. Тап по слою играет и ставит на паузу (main.js). */
+@media (max-width: 767px) {
+  .fancybox__container .has-html5video .fancybox__content {
+    position: relative;
+  }
+  .fancybox__container .has-html5video .fancybox__content::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 var(--viewer-video-controls-height) 0;
+    z-index: 1;
+  }
+}
+
+/* Отступы панели просмотрщика: сверху/справа 8px, между кнопками 4px. */
+.fancybox__container .fancybox__toolbar {
+  padding: var(--space-2) var(--space-2) var(--space-0) var(--space-0);
+}
+.fancybox__container .fancybox__toolbar__column.is-right {
+  gap: var(--space-1);
+}
+
+/* Скругление кнопок лупы и закрытия во всех адаптивах просмотрщика. */
+.fancybox__container .fancybox__toolbar .f-button {
+  border-radius: var(--radius-2xl);
+  /* Тот же blur, что у крестика видео «Обо мне». */
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+}
+
+/* Кнопки навигации — по 8px от соответствующего края просмотрщика. */
+.fancybox__container .fancybox__nav .f-button[data-carousel-prev] {
+  left: var(--space-2) !important; /* Перекрывает позиционирование Fancybox. */
+  right: auto;
+}
+.fancybox__container .fancybox__nav .f-button[data-carousel-next] {
+  right: var(--space-2) !important; /* Перекрывает позиционирование Fancybox. */
+  left: auto;
+}
+
+/* Уменьшаем только SVG шевронов; область нажатия Fancybox остаётся прежней. */
+.fancybox__container :is([data-carousel-prev], [data-carousel-next]) svg {
+  width: var(--icon-size-viewer);
+  height: var(--icon-size-viewer);
 }
