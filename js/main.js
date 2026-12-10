@@ -660,14 +660,8 @@ document.addEventListener('click', function(event) {
 // CTA появляются, когда hero полностью прошёл под верхней границей окна.
 var headerActions = document.getElementById('headerActions');
 var headerHero = document.getElementById('hero');
-// ?hero=subtitle — прототип: подзаголовок в стиле заголовка hero.
-var heroQuery = new URLSearchParams(location.search);
-if (heroQuery.get('hero') === 'subtitle') {
-  var heroSection = document.getElementById('hero');
-  if (heroSection) heroSection.classList.add('is-subtitle-display');
-}
 // ?header=motion — прототип: две новые кнопки выезжают и уезжают.
-var headerMotion = heroQuery.get('header') === 'motion';
+var headerMotion = new URLSearchParams(location.search).get('header') === 'motion';
 var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 var headerActionsVisible = false;
 var headerActionsTimer = 0;

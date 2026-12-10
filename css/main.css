@@ -133,12 +133,10 @@ section {
   text-align: left;
 }
 
-#heroSubtitle { text-transform: uppercase; }
-
-/* ?hero=subtitle — прототип: подзаголовок набран как заголовок hero.
+/* Подзаголовок набран как заголовок hero: та же гарнитура, 20px, uppercase.
    Ширина идёт по тексту, поэтому строка выходит за колонку 200px
    симметрично влево и вправо и не переносится. */
-#hero.is-subtitle-display #heroSubtitle {
+#heroSubtitle {
   width: max-content;
   max-width: none;
   /* auto-поля .section-hint перебивают align-items и прижимают строку

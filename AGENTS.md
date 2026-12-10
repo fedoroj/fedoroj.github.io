@@ -660,12 +660,14 @@ the top of the viewport (`HEADER_FADE_AT` = the header's own height), not
 the fade.
 
 **Prototype flags** (query string only, no default behaviour): `?header=motion`
-adds the CTA slide in/out, `?hero=subtitle` sets the hero subtitle in the
-display style of the name — the same Lebowski font, 20 px, uppercase, one line
-that deliberately overflows the 200 px hero column symmetrically. The rule
-sets `margin-inline: 0`, because the `auto` margins of `.section-hint` win over
-`align-items: center` and pin an over-wide line to the left edge. Both flags
-are applied in `js/main.js`; remove the flag when a variant is rejected.
+adds the CTA slide in/out. It is applied in `js/main.js`; remove the flag when
+the variant is rejected.
+
+**Hero subtitle** uses the display face of the name (Lebowski, 20 px, bold,
+uppercase) as the default. It is one line sized by its text, so it overflows
+the 200 px hero column symmetrically; `margin-inline: 0` is required because
+the `auto` margins of `.section-hint` win over `align-items: center` and pin an
+over-wide line to the left edge.
 
 **Main navigation** (≥768 px): all items use the primary colour, so there is no
 black/grey active highlight. The active item gets a trailing `←` via
