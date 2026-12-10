@@ -141,6 +141,9 @@ section {
 #hero.is-subtitle-display #heroSubtitle {
   width: max-content;
   max-width: none;
+  /* auto-поля .section-hint перебивают align-items и прижимают строку
+     к левому краю, когда она шире колонки; здесь центрирует флекс. */
+  margin-inline: 0;
   color: var(--color-text-primary);
   font-family: var(--font-section-heading);
   font-size: var(--fs-mobile-display);
