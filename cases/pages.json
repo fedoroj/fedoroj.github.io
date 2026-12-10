@@ -1,0 +1,156 @@
+{
+  "pages": [
+    {
+      "loc": "https://fedoroj.github.io/cases/zinda-business/",
+      "source": "cases/zinda-business/zinda-business-case.md",
+      "cover": "cases/zinda-business/assets/02-home.jpg",
+      "og": "cases/zinda-business/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/factory-director/",
+      "source": "cases/factory-director/factory-director-case.md",
+      "cover": "assets/images/cases/case_21_9.jpg",
+      "og": "cases/factory-director/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/natali/",
+      "source": "cases/natali/natali-case.md",
+      "cover": "assets/images/cases/case_3_2.jpg",
+      "og": "cases/natali/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/byterm/",
+      "source": "cases/byterm/byterm-case.md",
+      "cover": "assets/images/artifacts/dribbble-mockup-test3.jpg",
+      "og": "cases/byterm/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/chums/",
+      "source": "cases/chums/chums-case.md",
+      "cover": "assets/images/cases/case_3_4.jpg",
+      "og": "cases/chums/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/archive-web/",
+      "source": "cases/archive-web/archive-web.md",
+      "cover": "assets/images/cases/case_3_2.jpg",
+      "og": "cases/archive-web/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/archive-web/en/",
+      "source": "cases/archive-web/archive-web.md",
+      "cover": "assets/images/cases/case_3_2.jpg",
+      "og": "cases/archive-web/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/archive-brand/",
+      "source": "cases/archive-brand/archive-brand.md",
+      "cover": "assets/images/cases/case_1_1.jpg",
+      "og": "cases/archive-brand/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/archive-brand/en/",
+      "source": "cases/archive-brand/archive-brand.md",
+      "cover": "assets/images/cases/case_1_1.jpg",
+      "og": "cases/archive-brand/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/archive-mobile/",
+      "source": "cases/archive-mobile/archive-mobile.md",
+      "cover": "assets/images/cases/case_3_4.jpg",
+      "og": "cases/archive-mobile/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/archive-mobile/en/",
+      "source": "cases/archive-mobile/archive-mobile.md",
+      "cover": "assets/images/cases/case_3_4.jpg",
+      "og": "cases/archive-mobile/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/archive-saas/",
+      "source": "cases/archive-saas/archive-saas.md",
+      "cover": "assets/images/cases/case_21_9.jpg",
+      "og": "cases/archive-saas/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/archive-saas/en/",
+      "source": "cases/archive-saas/archive-saas.md",
+      "cover": "assets/images/cases/case_21_9.jpg",
+      "og": "cases/archive-saas/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/archive-app/",
+      "source": "cases/archive-app/archive-app.md",
+      "cover": "assets/images/cases/case_1_1.jpg",
+      "og": "cases/archive-app/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/archive-app/en/",
+      "source": "cases/archive-app/archive-app.md",
+      "cover": "assets/images/cases/case_1_1.jpg",
+      "og": "cases/archive-app/og.jpg"
+    }
+  ],
+  "og": [
+    {
+      "loc": "https://fedoroj.github.io/cases/zinda-business/",
+      "source": "cases/zinda-business/zinda-business-case.md",
+      "cover": "cases/zinda-business/assets/02-home.jpg",
+      "og": "cases/zinda-business/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/factory-director/",
+      "source": "cases/factory-director/factory-director-case.md",
+      "cover": "assets/images/cases/case_21_9.jpg",
+      "og": "cases/factory-director/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/natali/",
+      "source": "cases/natali/natali-case.md",
+      "cover": "assets/images/cases/case_3_2.jpg",
+      "og": "cases/natali/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/byterm/",
+      "source": "cases/byterm/byterm-case.md",
+      "cover": "assets/images/artifacts/dribbble-mockup-test3.jpg",
+      "og": "cases/byterm/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/chums/",
+      "source": "cases/chums/chums-case.md",
+      "cover": "assets/images/cases/case_3_4.jpg",
+      "og": "cases/chums/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/archive-web/en/",
+      "source": "cases/archive-web/archive-web.md",
+      "cover": "assets/images/cases/case_3_2.jpg",
+      "og": "cases/archive-web/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/archive-brand/en/",
+      "source": "cases/archive-brand/archive-brand.md",
+      "cover": "assets/images/cases/case_1_1.jpg",
+      "og": "cases/archive-brand/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/archive-mobile/en/",
+      "source": "cases/archive-mobile/archive-mobile.md",
+      "cover": "assets/images/cases/case_3_4.jpg",
+      "og": "cases/archive-mobile/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/archive-saas/en/",
+      "source": "cases/archive-saas/archive-saas.md",
+      "cover": "assets/images/cases/case_21_9.jpg",
+      "og": "cases/archive-saas/og.jpg"
+    },
+    {
+      "loc": "https://fedoroj.github.io/cases/archive-app/en/",
+      "source": "cases/archive-app/archive-app.md",
+      "cover": "assets/images/cases/case_1_1.jpg",
+      "og": "cases/archive-app/og.jpg"
+    }
+  ]
+}

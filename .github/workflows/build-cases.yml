@@ -1,0 +1,77 @@
+name: Страницы кейсов
+
+# Контент живёт в site.md и cases/*.md, а страницы /cases/<slug>/ — статические.
+# Этот workflow пересобирает их на каждый пуш, чтобы правка текста или медиа
+# сама попадала в поиск и в превью ссылок. Результат коммитится с [skip ci].
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site.md'
+      - 'cases/**'
+      - 'assets/**'
+      - 'css/**'
+      - 'js/**'
+      - 'index.html'
+      - '404.html'
+      - 'build_index.py'
+      - 'scripts/**'
+      - '.github/workflows/build-cases.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: case-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # История нужна для lastmod в sitemap.xml.
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Зависимости сборки
+        run: |
+          python3 -m pip install --quiet pillow
+          # ffprobe нужен build_index.py для манифеста видео.
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+
+      - name: Страницы кейсов и OG-картинки
+        run: |
+          node scripts/build_cases.mjs
+          python3 scripts/build_og.py
+          python3 build_index.py
+
+      - name: Проверки
+        run: python3 scripts/check_site.py
+
+      - name: Коммит результата
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Изменений нет"
+            exit 0
+          fi
+          git commit -m "Сборка страниц кейсов [skip ci]"
+          for attempt in 1 2 3; do
+            git push && break
+            git pull --rebase --autostash
+          done

@@ -1,0 +1,119 @@
+/* CASE.CSS — статическая страница отдельного кейса
+   Нужна поиску и превью ссылок: та же статья, что в модальном окне, но
+   отдельным адресом. Каркас сайта здесь не подключается, поэтому страница
+   задаёт собственные поля и колонку. */
+
+.case-page-body {
+  /* Поля как у страницы сайта на телефоне; на широких экранах колонка
+     остаётся читаемой за счёт max-width. */
+  padding: var(--space-4);
+  padding-bottom: var(--space-16);
+}
+
+.case-page__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: var(--case-page-width);
+  margin: 0 auto var(--space-10);
+  font-family: var(--font-main);
+  font-size: var(--fs-small);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-normal);
+}
+
+.case-page__logo {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-primary);
+  cursor: var(--cursor-link);
+}
+
+.case-page__mark {
+  display: block;
+  width: 61px;
+  height: 24px;
+}
+
+.case-page__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.case-page__main {
+  width: 100%;
+  max-width: var(--case-page-width);
+  margin: 0 auto;
+}
+
+.case-page__article {
+  width: 100%;
+}
+
+.case-page__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: var(--case-page-width);
+  margin: var(--space-16) auto 0;
+  padding-top: var(--space-6);
+  border-top: var(--border-width-thin) solid var(--color-border-tertiary);
+  font-family: var(--font-main);
+  font-size: var(--fs-small);
+  line-height: var(--lh-heading);
+  color: var(--color-text-secondary);
+}
+
+.case-page__footer p {
+  margin: 0;
+}
+
+.case-page__footer-note {
+  margin-top: var(--space-1) !important;
+}
+
+.case-page__footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-secondary);
+  text-underline-offset: var(--space-0-5);
+}
+
+.case-page__contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  font-family: var(--font-main);
+  font-size: var(--fs-small);
+}
+
+@media (min-width: 768px) {
+  .case-page-body {
+    padding: var(--space-8) var(--space-10) var(--space-16);
+  }
+  .case-page__bar {
+    margin-bottom: var(--space-12);
+  }
+}
+
+@media (min-width: 1025px) {
+  .case-page-body {
+    padding: var(--space-10) var(--space-16) var(--space-16);
+  }
+}
+
+@media (max-width: 480px) {
+  .case-page__footer {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+}
+
+/* Тонкая обводка медиа в статье уже задана .case-modal__content;
+   на странице кейса край виден на фоне так же, как в карточках. */

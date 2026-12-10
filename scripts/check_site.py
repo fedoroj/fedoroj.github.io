@@ -13,6 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HTML_FILES = ['index.html', '404.html']
+# Страницы кейсов генерируются скриптом build_cases.mjs; если их нет,
+# проверка не падает, но CI их требует отдельно (check_case_pages).
+CASE_PAGES = 'cases/*/index.html'
 EXTERNAL = ('http://', 'https://', 'mailto:', 'tel:', '#', 'data:', '//')
 MEDIA = re.compile(r'\.(?:jpe?g|png|gif|svg|webp|mp4|webm|pdf|ico|woff2?)$', re.I)
 
@@ -28,9 +31,13 @@ def local_path(raw):
     return urllib.parse.unquote(raw.split('?')[0].split('#')[0])
 
 
+def case_pages():
+    return sorted(ROOT.glob(CASE_PAGES)) + sorted(ROOT.glob('cases/*/en/index.html'))
+
+
 def check_html():
-    for name in HTML_FILES:
-        path = ROOT / name
+    for path in [ROOT / name for name in HTML_FILES] + case_pages():
+        name = path.relative_to(ROOT).as_posix()
         if not path.exists():
             fail(f'{name}: файл не найден')
             continue
@@ -40,7 +47,9 @@ def check_html():
             ref = match.group(1).strip()
             if not ref or ref.startswith(EXTERNAL):
                 continue
-            target = (ROOT / local_path(ref))
+            raw = local_path(ref)
+            # Абсолютный путь считается от корня сайта, относительный — от файла.
+            target = ROOT / raw.lstrip('/') if raw.startswith('/') else path.parent / raw
             if not target.exists():
                 fail(f'{name}: битая ссылка {ref}')
 
@@ -49,6 +58,8 @@ def check_html():
         h1 = len(re.findall(r'<h1\b', visible, re.I))
         if h1 > 1:
             fail(f'{name}: заголовков h1 больше одного ({h1})')
+        if path.parent != ROOT and h1 != 1:
+            fail(f'{name}: на странице кейса должен быть ровно один h1 ({h1})')
 
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
             try:
@@ -58,6 +69,10 @@ def check_html():
 
         if 'rel="icon"' in html and re.search(r'rel="icon"\s*/>', html):
             fail(f'{name}: у rel="icon" нет href — иконку не увидят краулеры')
+        if path.parent != ROOT:
+            for required in ('rel="canonical"', 'property="og:image"', 'name="description"'):
+                if required not in html:
+                    fail(f'{name}: нет {required}')
 
 
 def check_styles():
@@ -112,6 +127,29 @@ def check_content():
         # Каждая статья должна быть привязана к карточке в site.md.
         if article.name not in text:
             fail(f'{article.relative_to(ROOT)}: статья не упомянута в site.md')
+
+
+def check_case_pages():
+    """Каждый кейс из site.md должен иметь готовую страницу и OG-картинку.
+
+    Их собирает сборка (scripts/build_cases.mjs) — локально или в Actions.
+    """
+    site = ROOT / 'site.md'
+    if not site.exists():
+        return
+    text = site.read_text(encoding='utf-8')
+    slugs = re.findall(r'(?m)^### (?:Кейс|Архив): (\S+)\s*$', text)
+    manifest = ROOT / 'cases' / 'pages.json'
+    if slugs and not manifest.exists():
+        fail('cases/pages.json: нет манифеста — запустите node scripts/build_cases.mjs')
+        return
+    for slug in slugs:
+        page = ROOT / 'cases' / slug / 'index.html'
+        if not page.exists():
+            fail(f'cases/{slug}/index.html: нет страницы кейса — запустите node scripts/build_cases.mjs')
+            continue
+        if not (ROOT / 'cases' / slug / 'og.jpg').exists():
+            fail(f'cases/{slug}/og.jpg: нет OG-картинки — запустите python3 scripts/build_og.py')
 
 
 def check_sections():
@@ -186,6 +224,7 @@ def main():
     check_html()
     check_styles()
     check_content()
+    check_case_pages()
     check_sections()
     check_glyphs()
     check_audio_manifest()

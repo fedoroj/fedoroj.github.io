@@ -31,8 +31,11 @@ index.html              page shell, loads css and js
 site.md                 home content: texts, media paths, list of cases
 cases/<slug>/
   <slug>-case.md        case article
+  index.html            generated static page (search + link previews)
+  og.jpg                generated 1200x630 preview image
+  en/index.html         generated English page when the article has English
   assets/               case assets (relative paths in md)
-css/                    reset, variables, base, layout, main
+css/                    reset, variables, base, layout, main, case
 js/
   content-state.js      loads site.md, skeletons, lazy media
   cases.js              parses content, cards, case dialog, media viewer
@@ -51,6 +54,8 @@ assets/                 fonts, images, video, logos, preview, cursors, icons, ve
   images/avatar-feather-*.svg  three masks for the soft avatar edge
 build_index.py          css/js/font versions + Open Graph from site.md
 subset_fonts.py         rebuilds font subsets
+scripts/build_cases.mjs static case pages from site.md + cases/*.md
+scripts/build_og.py     OG images from case covers (needs Pillow)
 scripts/check_site.py   pre-publish checks (run in CI)
 .github/workflows/      CI on every push
 ```
@@ -277,9 +282,10 @@ folder (`assets/...`).
 
 - media sizes follow the limits in section 6;
 - open the site locally (double-click `Запустить сайт.command`);
-- make sure the card and the article open and images are in place.
+- make sure the card and the article open and images are in place;
+- rebuild the static case pages (see 10.3) so search sees the new text.
 
-No code changes are needed. No build is needed.
+No code changes are needed.
 
 ### 4.1. Case dialog and closing
 
@@ -576,8 +582,18 @@ git push
 
 GitHub Pages rebuilds the site in 30–60 seconds.
 
-**When no build is needed:** adding a case, replacing images/video, editing
-texts in `site.md` and `cases/*.md`.
+**When no code build is needed:** replacing images/video or editing texts in
+`site.md` and `cases/*.md`. The static case pages are rebuilt automatically by
+`.github/workflows/build-cases.yml` on every push that touches content: the
+action runs the generator, the OG images, `build_index.py` and the checks, then
+commits the result with `[skip ci]`. Locally the same chain is:
+
+```bash
+node scripts/build_cases.mjs
+python3 scripts/build_og.py      # pip install pillow
+python3 build_index.py
+python3 scripts/check_site.py
+```
 
 ### 10.1. Pre-push check
 
@@ -690,9 +706,18 @@ the old inactive/active colour distinction stays and the arrow is off.
 - `robots.txt` + `sitemap.xml` in the root. `site.md` and `cases/*.md` **must
   not** be disallowed in robots: search engines must read them to render the
   content.
-- `lastmod` in `sitemap.xml` is **not edited by hand**: `build_index.py` takes
-  the date of the last commit that changed `site.md` or `cases/`. That is why
-  content edits require a build — otherwise CI reports a mismatch.
+- `lastmod` in `sitemap.xml` is **not edited by hand**: `build_index.py`
+  rewrites the file from `cases/pages.json` (written by
+  `scripts/build_cases.mjs`), using the last commit date of each Markdown file.
+  The home page uses the date of `site.md`/`cases/`.
+- **Case pages**: every case and archive block in `site.md` gets a static page
+  `/cases/<slug>/` with the full article, `canonical`, Open Graph, an
+  `Article` JSON-LD and a 1200×630 `og.jpg` cropped from the cover. When the
+  article has an `## English` section or a non-empty `URL EN`, an English page
+  is written to `/cases/<slug>/en/` with `hreflang` alternates. The home page
+  keeps the dialog; the static pages exist for search and link previews.
+  Their asset links are depth-relative (`../../` or `../../../`), so a new
+  page depth needs its own prefix — the generator computes it from the folder.
 - **One `h1` per page**: the name in the hero (`#heroName`). The description
   is a `<p>`, not a heading. The `h1` inside `<noscript>` is visible only
   without JS.

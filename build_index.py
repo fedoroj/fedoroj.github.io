@@ -121,6 +121,8 @@ def update_audio_manifest():
         item for item in list((ROOT / 'assets').rglob('*')) + list((ROOT / 'cases').rglob('*'))
         if item.suffix.lower() in MEDIA_EXTENSIONS and item.is_file()
         and not item.stem.endswith('-poster')
+        # OG-картинки не показываются на сайте: им не нужны пропорции заглушки.
+        and item.name != 'og.jpg'
     )
     if not media:
         return
@@ -149,17 +151,59 @@ def update_audio_manifest():
     target.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')
 
 
+def git_lastmod(relative):
+    """Дата последнего коммита, изменившего файл (для lastmod страницы кейса)."""
+    try:
+        result = subprocess.run(
+            ['git', 'log', '-1', '--format=%cs', '--', relative],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        )
+        value = result.stdout.strip()
+        if re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
+            return value
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    return None
+
+
 def update_sitemap():
-    """Обновляет lastmod в sitemap.xml, остальное содержимое не трогает."""
+    """Пересобирает sitemap.xml: главная плюс страницы кейсов.
+
+    Список страниц пишет scripts/build_cases.mjs в cases/pages.json.
+    lastmod каждой страницы — дата коммита её Markdown-файла, а не общая
+    дата контента: иначе все кейсы выглядели бы обновлёнными сразу.
+    """
     path = ROOT / 'sitemap.xml'
     if not path.exists():
         return
-    lastmod = content_lastmod()
-    if not lastmod:
+    entries = []
+    home = content_lastmod()
+    if home:
+        entries.append(('https://fedoroj.github.io/', home, '1.0'))
+    manifest = ROOT / 'cases' / 'pages.json'
+    if manifest.exists():
+        try:
+            data = json.loads(manifest.read_text(encoding='utf-8'))
+        except json.JSONDecodeError:
+            data = {}
+        for item in data.get('pages', []):
+            loc, source = item.get('loc'), item.get('source')
+            if not loc:
+                continue
+            entries.append((loc, git_lastmod(source), '0.8'))
+    if not entries:
         return
-    source = path.read_text(encoding='utf-8')
-    updated = re.sub(r'<lastmod>[^<]*</lastmod>', f'<lastmod>{lastmod}</lastmod>', source)
-    if updated != source:
+    blocks = []
+    for loc, lastmod, priority in entries:
+        block = f'  <url>\n    <loc>{loc}</loc>\n'
+        if lastmod:
+            block += f'    <lastmod>{lastmod}</lastmod>\n'
+        block += f'    <changefreq>monthly</changefreq>\n    <priority>{priority}</priority>\n  </url>'
+        blocks.append(block)
+    updated = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+               + '\n'.join(blocks) + '\n</urlset>\n')
+    if updated != path.read_text(encoding='utf-8'):
         path.write_text(updated, encoding='utf-8')
 
 
