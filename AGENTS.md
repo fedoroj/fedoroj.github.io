@@ -302,7 +302,8 @@ folder (`assets/...`).
 ### Step 4. Check
 
 - media sizes follow the limits in section 6;
-- open the site locally (double-click `Запустить сайт.command`);
+- open the site locally (VS Code Live Server on `http://127.0.0.1:5500/`;
+  `Запустить сайт.command` is the fallback);
 - make sure the card and the article open and images are in place;
 - rebuild the static case pages (see section 10) so search sees the new text.
 
@@ -596,7 +597,8 @@ These decisions were made deliberately; do not roll them back:
 python3 build_index.py
 
 # check locally:
-# double-click "Запустить сайт.command"
+# preview: VS Code Live Server on http://127.0.0.1:5500/
+# fallback: double-click "Запустить сайт.command"
 
 git add -A
 git commit -m "what changed"
@@ -919,7 +921,7 @@ touching JS if you keep the `site.md` structure and folder layout.
 | Height jumps on phones | `100vh` ignoring browser bars | `100dvh` and `safe-area` |
 | Hover effect sticks on touch | `:hover` without a media query | `@media (hover: hover)` |
 | Markdown styles do not work | the sanitizer strips `class` and `style` | plain Markdown only |
-| Local page is empty after double-clicking `index.html` | `fetch` does not work over `file://` | run via `Запустить сайт.command` |
+| Local page is empty after double-clicking `index.html` | `fetch` does not work over `file://` | serve it (Live Server on port 5500 or `Запустить сайт.command`) |
 | An edit landed in a look-alike folder | two directories with different Unicode dashes | check `pwd` and `git status` |
 | CI fails after a CSS/JS edit | `build_index.py` was not run | run the build and commit |
 | `git push` rejected | the owner pushed meanwhile | `git pull --rebase origin main`, then push |
