@@ -96,17 +96,13 @@ plain Markdown with tables. Every table row is a field.
 - **Media paths** are local (`assets/images/...`) or full HTTPS URLs.
 - Absolute paths (`/Users/...`) do not work after publishing.
 
-### 3.2.1. CSS layers and token names
+### 3.2.1. Token names and palette
 
-- `css/reset.css` starts with `@layer reset, base, tokens, layout,
-  components, utilities;` and every file wraps its rules in its own layer
-  (`reset`, `tokens`, `base`, `layout`, `components`). The `utilities` layer is
-  declared for future one-off helpers and is currently empty. Order matters:
-  a later layer wins over an earlier one regardless of selector specificity.
-- **The only unlayered rules** are the Fancybox overrides at the end of
-  `css/main.css`: the vendored `assets/vendor/fancybox.css` is unlayered, and
-  unlayered normal declarations beat every layer. Do not move those rules
-  back inside the layer.
+- **Do not wrap the stylesheets in `@layer`.** It was tried and reverted: a
+  later layer beats selector specificity, so `section { padding }` from
+  `main.css` started to win over `#works { padding-top }` from `layout.css`,
+  and the "Работы" heading peeked into the hero. The files stay unlayered and
+  rely on the load order reset → variables → base → layout → main → case.
 - Token names are **role-based, not element-based**. Do not add names like
   `--fs-contacts` or `--works-gap`; use `--fs-display`, `--group-gap`,
   `--content-width-narrow`, `--logo-width-sm`, `--avatar-size` and so on.

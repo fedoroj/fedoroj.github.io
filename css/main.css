@@ -1,4 +1,3 @@
-@layer components {
 /* Стили компонентов. Порядок подключения в index.html:
    reset → variables → base → layout → main.
    Адаптив каркаса — в layout.css, адаптив компонентов — здесь. */
@@ -2933,10 +2932,7 @@ a[data-fancybox] :where(*) {
     animation: none;
   }
 }
-}
 
-/* Вне слоёв: правила должны перекрывать вендорный fancybox.css. */
-/* Сначала Fancybox измеряет доступную область, затем вписывает видео
    по его пропорциям. Убираем библиотечный потолок 960 × 540px. */
 .fancybox__container .has-html5video .fancybox__content {
   width: 100%;

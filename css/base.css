@@ -1,4 +1,3 @@
-@layer base {
 /* BASE.CSS — Базовые стили элементов
    (сброс браузерных стилей живёт в reset.css) */
 
@@ -44,5 +43,4 @@ button {
 img {
   max-width: 100%;
   display: block;
-}
 }

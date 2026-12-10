@@ -1,4 +1,3 @@
-@layer layout {
 /* LAYOUT.CSS — Каркас страницы
    1. Контейнер (body) и отступы
    2. Ширина блоков
@@ -375,5 +374,4 @@ main {
   .header-actions .btn { width: var(--control-size-header); padding-inline: var(--space-0); }
   .header-contact-label { display: none; }
   .header-actions .icon--telegram { display: block; }
-}
 }

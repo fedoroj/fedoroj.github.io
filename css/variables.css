@@ -1,4 +1,3 @@
-@layer tokens {
 /* Полные variable-шрифты из Google Fonts, сжаты woff2_compress без сабсеттинга.
    unicode-range сохраняет диапазоны для латиницы/кириллицы. Они ссылаются
    на один URL для каждого семейства: файл скачивается один раз целиком.
@@ -965,5 +964,4 @@ html[lang="en"] {
   --tag-outline-text: var(--palette-neutral-65);
   --tag-outline-border: var(--palette-neutral-25);
   --media-hairline: rgb(255 255 255 / 0.08);
-}
 }
