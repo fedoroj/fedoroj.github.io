@@ -43,7 +43,9 @@
       // При обновлении в середине страницы появляется именно текущий раздел.
       const selector = [
         'main > section > .section-label', 'main > section > .section-hint',
-        '#hero > .hero-image', '#heroDescription', '#hero > .hero-status',
+        /* Аватарка не входит: у неё своё появление (is-revealed), иначе
+           блюр страницы размывает скелетон загрузки в маленькое пятно. */
+        '#heroDescription', '#hero > .hero-status',
         '#hero .hero-actions > *', '.work-item', '.archive-header', '.archive-card',
         '.gallery-item', '#aboutPhoto', '#aboutDescription', '.about-panel',
         '.publication-card', '.contact-links > a', '#footer > *'
