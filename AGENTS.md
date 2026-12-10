@@ -68,15 +68,23 @@ plain Markdown with tables. Every table row is a field.
   short prepositions, a non-breaking hyphen in `QR‑код`, and en dashes in
   ranges. These are not random characters: keep them when editing, or line
   breaks will break.
-- **On desktop (≥1025px) the page has wider side padding**:
-  `16 + --side-controls-width (75px) + 16 = 107px`. This is the space for the
+- **On desktop (≥1025px) the outer page padding is 8px**: on the sides it
+  becomes `8 + --side-controls-width (75px) + 8 = 91px`, the space for the
   fixed side menu on the left and the language/theme switches on the right.
   If you change the menu width, change `--side-controls-width` in
   `variables.css`. Below 1025px the header floats and the padding is 16px.
-- **From 1280px** the page uses `--page-padding-wide` (116px) and the content
-  width is capped by `--content-max-1280` (1024px), `--content-max-1440`
-  (1200px) and `--content-max-1920` (1440px). The cap sits on `main`, so a
-  `full` card equals that column, not the window width.
+  The fixed controls follow the same 8px: `.fixed-nav` and
+  `.fixed-preferences` use 8px padding, the logo sits 8px from the top, and
+  the theme icon is centred on the logo. The logo keeps a 24px gap to the
+  menu (20px margin + 4px flex gap); the theme and language are 12px apart
+  (`--control-language-top: 42px` = 10 + 20 + 12).
+- **From 1280px** the page uses `--page-padding-wide` (100px, i.e. the same
+  8 + 75 + 8 plus the former 9px) and the content width is capped by
+  `--content-max-1280` (1024px), `--content-max-1440` (1200px) and
+  `--content-max-1920` (1440px). The cap sits on `main`, so a `full` card
+  equals that column, not the window width. Because the cap centres `main`,
+  changing the gutter does not move the capped column; it only moves the
+  fixed controls and the column below the cap.
 - **Media paths** are local (`assets/images/...`) or full HTTPS URLs.
 - Absolute paths (`/Users/...`) do not work after publishing.
 

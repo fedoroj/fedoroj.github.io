@@ -920,7 +920,8 @@ section {
   font-size: var(--fs-base);
   font-weight: var(--fw-regular);
   letter-spacing: var(--ls-tight);
-  margin-bottom: var(--space-3);
+  /* Отбивка от меню: 20 + 4 (gap) = 24px между логотипом и «Главной». */
+  margin-bottom: var(--space-5);
   cursor: var(--cursor-link);
   border: none;
   background: none;
