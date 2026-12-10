@@ -469,10 +469,8 @@ These decisions were made deliberately; do not roll them back:
   scroll position to settle before revealing the visible elements, so a reload
   in the middle of the page blurs/fades the current section rather than the
   hero that is about to scroll away. Do not remove the scroll-settle step.
-  `.hero-image` is deliberately **not** in its selector: the avatar has its own
-  reveal (`is-revealed`), and a parent `filter: blur()` over the masked
-  skeleton squashes the loader into an unreadable blob (and breaks the mask in
-  Safari). Keep the avatar out of the page-enter list.
+  `.hero-image` is part of the list: the avatar appears together with the
+  first screen, as it did before the static-case-pages work.
 - **The tools block expands smoothly** at every breakpoint: `setToolsExpanded`
   in `cases.js` animates the text height between the 3-line clamp and the full
   content over 250 ms, keeping `line-clamp` off while collapsing so the text is
