@@ -283,7 +283,7 @@ folder (`assets/...`).
 - media sizes follow the limits in section 6;
 - open the site locally (double-click `Запустить сайт.command`);
 - make sure the card and the article open and images are in place;
-- rebuild the static case pages (see 10.3) so search sees the new text.
+- rebuild the static case pages (see section 10) so search sees the new text.
 
 No code changes are needed.
 
@@ -718,9 +718,9 @@ the old inactive/active colour distinction stays and the arrow is off.
   keeps the dialog; the static pages exist for search and link previews.
   Their asset links are depth-relative (`../../` or `../../../`), so a new
   page depth needs its own prefix — the generator computes it from the folder.
-- **One `h1` per page**: the name in the hero (`#heroName`). The description
-  is a `<p>`, not a heading. The `h1` inside `<noscript>` is visible only
-  without JS.
+- **One `h1` per page**: the name in the hero (`#heroName`); on a generated
+  case page the article title. The description is a `<p>`, not a heading. The
+  `h1` inside `<noscript>` is visible only without JS.
 - The comment at the top of `index.html` is an instruction for ATS and AI
   agents. Keep it consistent with the facts: if the role, city, stack or job
   status change, update both the comment and the JSON-LD.
