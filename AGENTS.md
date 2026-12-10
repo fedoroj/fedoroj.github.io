@@ -656,6 +656,12 @@ the top of the viewport (`HEADER_FADE_AT` = the header's own height), not
 100–150 px earlier. Reduced motion disables the drop-in, the CTA motion and
 the fade.
 
+**Prototype flags** (query string only, no default behaviour): `?header=motion`
+adds the CTA slide in/out, `?hero=subtitle` sets the hero subtitle in the
+display style of the name — the same Lebowski font, 20 px, uppercase, one line
+that deliberately overflows the 200 px hero column symmetrically. Both are
+applied in `js/main.js`; remove the flag when a variant is rejected.
+
 **Main navigation** (≥768 px): all items use the primary colour, so there is no
 black/grey active highlight. The active item gets a trailing `←` via
 `::after` on `.link--nav.active` (no extra node), e.g. `Работы ←`. Below 768 px

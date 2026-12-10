@@ -135,6 +135,24 @@ section {
 
 #heroSubtitle { text-transform: uppercase; }
 
+/* ?hero=subtitle — прототип: подзаголовок набран как заголовок hero.
+   Ширина идёт по тексту, поэтому строка выходит за колонку 200px
+   симметрично влево и вправо и не переносится. */
+#hero.is-subtitle-display #heroSubtitle {
+  width: max-content;
+  max-width: none;
+  color: var(--color-text-primary);
+  font-family: var(--font-section-heading);
+  font-size: var(--fs-mobile-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-single);
+  letter-spacing: var(--ls-normal);
+  font-variation-settings: normal;
+  font-stretch: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 #hero .hero-sub {
   width: var(--hero-avatar-size);
   max-width: 100%;
