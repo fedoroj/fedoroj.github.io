@@ -75,9 +75,12 @@ plain Markdown with tables. Every table row is a field.
   `variables.css`. Below 1025px the header floats and the padding is 16px.
   The fixed controls follow the same 8px: `.fixed-nav` and
   `.fixed-preferences` use 8px padding, the logo sits 8px from the top, and
-  the theme icon is centred on the logo. The logo keeps a 24px gap to the
-  menu (20px margin + 4px flex gap); the theme and language are 12px apart
-  (`--control-language-top: 42px` = 10 + 20 + 12).
+  the theme icon is centred on the logo. The only gap between the logo and
+  the menu is the logo's own 12px `margin-bottom` (`.fixed-nav` has `gap: 0`);
+  the theme icon and the language are 6px apart. On desktop the
+  `.fixed-theme` / `.fixed-lang` wrappers are `display: contents`, so the
+  buttons are direct column items and the container `gap` does all the
+  spacing; mobile keeps the wrappers for the header grid order.
 - **From 1280px** the page uses `--page-padding-wide` (100px, i.e. the same
   8 + 75 + 8 plus the former 9px) and the content width is capped by
   `--content-max-1280` (1024px), `--content-max-1440` (1200px) and

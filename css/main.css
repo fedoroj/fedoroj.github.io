@@ -941,8 +941,8 @@ section {
   font-size: var(--fs-base);
   font-weight: var(--fw-regular);
   letter-spacing: var(--ls-tight);
-  /* Отбивка от меню: 20 + 4 (gap) = 24px между логотипом и «Главной». */
-  margin-bottom: var(--space-5);
+  /* Единственный зазор до меню: 12px от логотипа до «Главной». */
+  margin-bottom: var(--space-3);
   cursor: var(--cursor-link);
   border: none;
   background: none;

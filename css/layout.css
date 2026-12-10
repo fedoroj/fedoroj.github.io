@@ -113,9 +113,10 @@ main {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  /* Поле совпадает с внешним полем страницы (8px). */
+  /* Поле совпадает с внешним полем страницы (8px). Зазор до меню задаёт
+     только margin-bottom логотипа, без дополнительного gap. */
   padding: var(--space-2);
-  gap: var(--space-1);
+  gap: var(--space-0);
 }
 
 /* Ширина правой группы равна самому широкому элементу (EN/RU или иконке).
@@ -125,13 +126,12 @@ main {
   right: 0;
   top: 0;
   z-index: 100;
-  display: grid;
-  grid-template-columns: max-content;
-  /* Только тема и язык: контейнер по высоте содержимого, как меню слева. */
-  grid-template-rows: var(--control-language-top) auto;
-  justify-items: center;
-  align-items: start;
-  padding: var(--space-0) var(--space-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 10px сверху: иконка темы встаёт по центру логотипа. */
+  gap: var(--space-1-5);
+  padding: var(--space-2-5) var(--space-2) var(--space-0);
   /* Пустая область контейнера не перехватывает клики. */
   pointer-events: none;
 }
@@ -141,10 +141,9 @@ main {
   pointer-events: auto;
 }
 
-/* Переключатель темы — по общей центральной оси с EN/RU.
-   Иконка 20px встаёт по центру логотипа: 8 + 10 = 18..38. */
+/* Переключатель темы — по общей центральной оси с EN/RU. */
 .fixed-theme {
-  padding-top: var(--space-2-5);
+  display: flex;
 }
 
 /* Переключатель языка — справа, вертикально */
@@ -153,6 +152,15 @@ main {
   flex-direction: column;
   align-items: center;
   gap: var(--space-0);
+}
+
+/* На десктопе обёртки темы и языка не нужны: кнопки — прямые элементы
+   колонки, отступ между ними задаёт gap контейнера. */
+@media (min-width: 1025px) {
+  .fixed-theme,
+  .fixed-lang {
+    display: contents;
+  }
 }
 
 
@@ -259,6 +267,7 @@ main {
   .fixed-preferences {
     position: static;
     display: flex;
+    flex-direction: row;
     align-items: center;
     gap: var(--space-3);
     width: auto;

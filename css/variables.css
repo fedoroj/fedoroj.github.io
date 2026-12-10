@@ -453,7 +453,6 @@
   --control-size-back-to-top: 36px; /* Высота кнопки в футере */
   --control-size-header: 40px; /* Ширина компактных кнопок плавающей шапки */
   --control-height-header: 32px; /* Высота всех элементов плавающей шапки */
-  --control-language-top: 42px; /* Ряд темы: 10px отступ + 20px иконка + 12px до языка */
   --icon-size-telegram: 16px;
   --icon-size-viewer: 20px; /* Только шевроны влево/вправо в просмотрщике */
   --icon-size-play: 16px;
