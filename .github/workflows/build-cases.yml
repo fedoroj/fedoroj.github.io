@@ -71,7 +71,13 @@ jobs:
             exit 0
           fi
           git commit -m "Сборка страниц кейсов [skip ci]"
+          echo "Ветка: $(git branch --show-current); HEAD: $(git rev-parse --short HEAD)"
+          pushed=0
           for attempt in 1 2 3; do
-            git push && break
-            git pull --rebase --autostash
+            if git push origin HEAD:main; then pushed=1; break; fi
+            git pull --rebase --autostash origin main || true
           done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::Не удалось запушить собранные страницы"
+            exit 1
+          fi
