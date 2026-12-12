@@ -179,11 +179,10 @@ html:not(.keyboard-navigation) :focus {
       var(--palette-neutral-85) 100%
     );
   background-clip: padding-box;
+  /* Только внутренние свет и тень: внешняя тень не нужна. */
   box-shadow:
     inset 0 1px 0 var(--palette-white-60),
-    inset 0 -1px 0 var(--palette-black-35),
-    0 1px 3px var(--palette-black-50),
-    0 0 0 1px var(--palette-black-20);
+    inset 0 -1px 0 var(--palette-black-35);
 }
 .scrollbar-skeuo::-webkit-scrollbar-thumb:hover {
   border-color: var(--palette-neutral-45);
