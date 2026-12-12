@@ -468,6 +468,17 @@
   ); /* Сохраняем пропорции SVG */
 }
 
+/* ?hover=hue — прототип: красный ховер плавно меняет оттенок.
+   Оттенок и насыщенность повторяют --palette-red-base. Скроллбар и ошибка
+   тоста остаются прежними: они не часть ховера. */
+html.hover-hue {
+  --color-accent-hover: hsl(var(--hover-hue, 1.36deg) 77.19% 55.29%);
+  --article-link-hover-color: hsl(var(--hover-hue, 1.36deg) 77.19% 55.29%);
+  --article-link-underline-hover-color: hsl(var(--hover-hue, 1.36deg) 77.19% 55.29%);
+  --color-scrollbar-hover: var(--palette-red-bright);
+  --toast-error: var(--palette-red-base);
+}
+
 /* --------------------------------------------
    3. Тёмная тема
    -------------------------------------------- */

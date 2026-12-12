@@ -43,6 +43,7 @@ js/
                         custom context menu, outline-button glow
   theme.js              theme by local time (runs before paint)
   page-enter.js         page entrance
+  hover-hue.js          ?hover=hue prototype: red hover hue animation
   page-dots.js          background dot grid on canvas
   telegram-particles.js dust on the Telegram button
   action-sounds.js      three sounds for the hero buttons
@@ -708,6 +709,13 @@ the fade.
 **Prototype flags** (query string only, no default behaviour): `?header=motion`
 adds the CTA slide in/out. It is applied in `js/main.js`; remove the flag when
 the variant is rejected.
+
+`?hover=hue` animates the hue of the red hover colour while the pointer stays
+on a link or button (`js/hover-hue.js`). It starts at the current red
+(1.36deg, 77.19%, 55.29% — the values of `--palette-red-base`), advances
+0.12deg per frame and resets on leave. The overriding block in
+`variables.css` under `html.hover-hue` keeps the scrollbar and the toast error
+red. The speed constant is at the top of the script.
 
 **Hero subtitle** uses the display face of the name (Lebowski, 20 px, bold,
 uppercase) as the default. It is one line sized by its text, so it overflows
