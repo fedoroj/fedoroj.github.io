@@ -43,7 +43,6 @@ js/
                         custom context menu, outline-button glow
   theme.js              theme by local time (runs before paint)
   page-enter.js         page entrance
-  selection-blur.js     blurs the content inside the text selection
   page-dots.js          background dot grid on canvas
   telegram-particles.js dust on the Telegram button
   action-sounds.js      three sounds for the hero buttons
@@ -469,16 +468,6 @@ These decisions were made deliberately; do not roll them back:
   hero that is about to scroll away. Do not remove the scroll-settle step.
   `.hero-image` is part of the list: the avatar appears together with the
   first screen, as it did before the static-case-pages work.
-- **Selection blur** (`js/selection-blur.js`): `::selection` cannot apply
-  `filter`, so the script draws transparent plaques over
-  `Range.getClientRects()` with `backdrop-filter: blur(12px)`. The native
-  lime highlight stays (it is under the plaques), text/images/videos inside
-  the selection blur. The layer is a manual `popover`, so it also works above
-  the case dialog (top layer). Consequences: the lime edges soften by the
-  blur radius (a backdrop filter blurs everything underneath, including the
-  highlight), inputs/textarea/contenteditable are skipped, and the plaques are
-  rebuilt only when the rectangles change. Do not add a background to the
-  plaques: it would cover the native highlight.
 - **The tools block expands smoothly** at every breakpoint: `setToolsExpanded`
   in `cases.js` animates the text height between the 3-line clamp and the full
   content over 250 ms, keeping `line-clamp` off while collapsing so the text is
