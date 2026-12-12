@@ -735,6 +735,15 @@ the fade.
 adds the CTA slide in/out. It is applied in `js/main.js`; remove the flag when
 the variant is rejected.
 
+`?scrollbar=skeuo` swaps the page scrollbar thumb for a metal/glass pill in the
+web 2.0 spirit: a neutral grey body (so it looks the same in both themes),
+cylindrical side shading, a glass highlight on top, a dark border and inset
+shadows; hover brightens the metal (neutral 70–80) instead of turning red.
+The CSS sits in `css/reset.css` inside the ≥1025px block; Firefox gets a flat
+neutral `scrollbar-color`. The flag is read at the top of
+`js/content-state.js` (in `<head>`) so the scrollbar does not flash the old
+style first.
+
 **Hero subtitle** uses the display face of the name (Lebowski, 20 px, bold,
 uppercase) as the default. It is one line sized by its text, so it overflows
 the 200 px hero column symmetrically; `margin-inline: 0` is required because
