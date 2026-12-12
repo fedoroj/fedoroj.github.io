@@ -962,6 +962,8 @@ section {
 @media (hover: hover) and (pointer: fine) {
   .fixed-nav .logo:hover {
     color: var(--link-color-hover);
+    /* Как у ссылок: на входе красный мгновенно, на уходе плавно. */
+    transition-duration: var(--link-transition-hover);
   }
 }
 
