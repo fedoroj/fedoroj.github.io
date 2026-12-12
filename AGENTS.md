@@ -492,7 +492,13 @@ These decisions were made deliberately; do not roll them back:
   article link hover from that hue, while the scrollbar and the toast error
   stay red. Buttons do not start the loop: they have their own hover. Under
   `prefers-reduced-motion` the class is not added at all, so the hover stays
-  red. The speed constant is at the top of the script.
+  red. The same script animates the `::selection` background: while text is
+  selected it starts at the lime of `--palette-green-lime`, derives H/S/L from
+  that token and advances 0.12deg per frame, setting
+  `--color-selection-background` inline on `<html>`; on clear it removes the
+  override and the native lime returns. Selections inside inputs/textarea/
+  contenteditable are skipped. The speed constants are at the top of the
+  script.
 - **The tools block expands smoothly** at every breakpoint: `setToolsExpanded`
   in `cases.js` animates the text height between the 3-line clamp and the full
   content over 250 ms, keeping `line-clamp` off while collapsing so the text is
