@@ -94,6 +94,38 @@ section {
   content: none;
 }
 
+/* Размытие выделения: прозрачные плашки над текстом. Цвет подсветки
+   остаётся нативным (::selection), плашки только размывают содержимое. */
+.selection-blur {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  pointer-events: none;
+  /* Поверх обычного контента; в модалке работает за счёт top layer. */
+  z-index: 2147483001;
+}
+.selection-blur__spot {
+  position: fixed;
+  display: block;
+  background: transparent;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(var(--selection-blur));
+  backdrop-filter: blur(var(--selection-blur));
+}
+@media print {
+  .selection-blur {
+    display: none;
+  }
+}
+
 /* --------------------------------------------
    Hero
    -------------------------------------------- */

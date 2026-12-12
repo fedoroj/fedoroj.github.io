@@ -263,6 +263,7 @@ ${article}
       </div>
       <div class="case-page__contacts">${contacts}</div>
     </footer>
+    <script src="${root}js/selection-blur.js?v=${hash('js/selection-blur.js')}"></script>
   </body>
 </html>
 `;

@@ -266,6 +266,7 @@
   --duration-status-pulse: 2.6s; /* Мигание статуса от видимого до прозрачного и обратно: полный цикл */
   --color-accent-hover: var(--palette-red-base);
   --color-focus-ring: var(--color-text-primary);
+  --selection-blur: 12px; /* Размытие содержимого внутри выделения */
   --color-selection-background: var(--palette-green-lime);
   --color-selection-text: var(--palette-black-100);
   --color-scrollbar: var(--palette-blue-50);
