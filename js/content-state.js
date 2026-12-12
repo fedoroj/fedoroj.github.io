@@ -2,10 +2,6 @@
    Резервные переводы нужны даже тогда, когда сам site.md недоступен. */
 (() => {
   'use strict';
-  // UI-флаг читается здесь, в <head>: скроллбар не успевает мигнуть старым.
-  if (new URLSearchParams(location.search).get('scrollbar') === 'skeuo') {
-    document.documentElement.classList.add('scrollbar-skeuo');
-  }
   const defaults = {
     'Загрузка': { ru: 'Загружаем контент…', en: 'Loading content…' },
     'Ошибка': { ru: 'Не удалось загрузить контент. Попробуйте обновить страницу.', en: 'Could not load content. Please reload the page.' },

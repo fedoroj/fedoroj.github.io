@@ -477,6 +477,13 @@ These decisions were made deliberately; do not roll them back:
   hero that is about to scroll away. Do not remove the scroll-settle step.
   `.hero-image` is part of the list: the avatar appears together with the
   first screen, as it did before the static-case-pages work.
+- **Scrollbar** (≥1025 px, `css/reset.css`): the page thumb is a metal/glass
+  pill in the web 2.0 spirit — neutral grey body (same in both themes),
+  cylindrical side shading, a glass highlight on top, a 1 px dark border and
+  inner light/shade only (no outer shadow). Hover brightens the metal
+  (neutral 70–80) instead of turning red; the track stays transparent.
+  Firefox gets a flat neutral `scrollbar-color`. The case-dialog scrollbar
+  keeps its own thin blue style.
 - **Link hover hue** (`js/hover-hue.js`): while the pointer stays on a link
   (`a:not([data-fancybox])`), `--hover-hue` advances 0.12deg per frame and the
   red hover colour moves around the HSL wheel; on leave the counter resets to
@@ -734,15 +741,6 @@ the fade.
 **Prototype flags** (query string only, no default behaviour): `?header=motion`
 adds the CTA slide in/out. It is applied in `js/main.js`; remove the flag when
 the variant is rejected.
-
-`?scrollbar=skeuo` swaps the page scrollbar thumb for a metal/glass pill in the
-web 2.0 spirit: a neutral grey body (so it looks the same in both themes),
-cylindrical side shading, a glass highlight on top, a dark border and inset
-shadows; hover brightens the metal (neutral 70–80) instead of turning red.
-The CSS sits in `css/reset.css` inside the ≥1025px block; Firefox gets a flat
-neutral `scrollbar-color`. The flag is read at the top of
-`js/content-state.js` (in `<head>`) so the scrollbar does not flash the old
-style first.
 
 **Hero subtitle** uses the display face of the name (Lebowski, 20 px, bold,
 uppercase) as the default. It is one line sized by its text, so it overflows
