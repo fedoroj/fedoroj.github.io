@@ -12,7 +12,7 @@
   const SPEED = 0.12; // градусов за кадр, ~7°/с
   // Кадры-ссылки в просмотрщике и кнопки-ссылки (.btn) красного ховера
   // не имеют — их пропускаем, у кнопок свой кастомный ховер.
-  const INTERACTIVE = 'a:not([data-fancybox]):not(.btn)';
+  const INTERACTIVE = 'a:not([data-fancybox]):not(.btn), .logo, #themeBtn, .lang-btn';
 
   root.classList.add('hover-hue');
 

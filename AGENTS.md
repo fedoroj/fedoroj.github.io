@@ -439,6 +439,11 @@ These decisions were made deliberately; do not roll them back:
   replacement may keep serving the old (or broken) copy — text falls back to a
   system font and looks like "the font failed to load". Do not remove versions
   from CSS by hand: they are recalculated on every build.
+- **The nav logo** is a `<span class="nav-mark">` masked by
+  `assets/logos/sf-logo.svg` and filled with `currentColor`, so it follows the
+  theme colour and the red hover; there is no `invert()` for the dark theme.
+  Do not turn it back into an `<img>`: a bitmap/SVG image cannot be tinted by
+  the hue animation. Hovering it starts the link hue, like a link.
 - **The display font is named `"Lebowski by Pragmatica"`** in the `@font-face`
   rules and in `--font-heading`. Do not shorten it to `"Lebowski"`:
   Figma capture resolves the installed font by its full name.
@@ -492,7 +497,9 @@ These decisions were made deliberately; do not roll them back:
   article link hover from that hue, while the scrollbar and the toast error
   stay red. Buttons do not start the loop: they have their own hover. Under
   `prefers-reduced-motion` the class is not added at all, so the hover stays
-  red. The same script animates the `::selection` background: while text is
+  red. Besides links, the nav logo, the theme switch and the language buttons
+  start the loop (they share the red text hover); `.btn` links do not. The same
+  script animates the `::selection` background: while text is
   selected it starts at the lime of `--palette-green-lime`, derives H/S/L from
   that token and advances 0.12deg per frame, setting
   `--color-selection-background` inline on `<html>`; on clear it removes the

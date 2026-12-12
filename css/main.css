@@ -946,11 +946,23 @@ section {
   background: none;
   color: var(--color-text-primary);
   padding: var(--space-0);
+  transition: color var(--link-transition) ease;
 }
 
 .nav-mark {
+  display: block;
   width: var(--logo-width-sm);
-  height: auto;
+  /* Пропорции исходного SVG 61 × 24. */
+  aspect-ratio: 61 / 24;
+  background-color: currentColor;
+  -webkit-mask: url("../assets/logos/sf-logo.svg") center / contain no-repeat;
+  mask: url("../assets/logos/sf-logo.svg") center / contain no-repeat;
+}
+/* Логотип, как ссылки: красный ховер, который участвует в hue-анимации. */
+@media (hover: hover) and (pointer: fine) {
+  .fixed-nav .logo:hover {
+    color: var(--link-color-hover);
+  }
 }
 
 /* Планшет и десктоп: крестик снаружи, на одной верхней границе с видео. */
@@ -1072,6 +1084,8 @@ section {
   --btn-text-hover: var(--back-to-top-text-hover);
   --btn-border: var(--back-to-top-stroke);
   --btn-border-hover: var(--back-to-top-stroke-hover);
+  /* Явно: кнопка в футере должна брать кастомный курсор, как ссылки. */
+  cursor: var(--cursor-link);
   --btn-height: 28px;
   height: var(--btn-height);
   padding-block: var(--space-0);
@@ -1892,9 +1906,6 @@ section {
 }
 #footer .footer-note {
   margin-top: var(--space-3);
-}
-[data-theme="dark"] .nav-mark {
-  filter: invert(1);
 }
 .footer-meta,
 .footer-note {
