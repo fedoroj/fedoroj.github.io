@@ -2806,11 +2806,10 @@ a[data-fancybox] :where(*) {
   width: max-content;
   min-width: 220px;
   max-width: min(300px, calc(100vw - 16px));
-  max-height: calc(100dvh - 16px);
   margin: 0;
-  padding: var(--space-1-5);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  /* Рамка и свечение живут на оболочке: overflow обрезал бы кольцо.
+     UA-стиль поповера ставит overflow: auto — возвращаем visible. */
+  overflow: visible;
   border: var(--border-width-thin) solid var(--palette-black-10);
   border-radius: var(--radius-md);
   background: var(--color-mobile-header);
@@ -2825,6 +2824,55 @@ a[data-fancybox] :where(*) {
     0 2px 6px var(--palette-black-5);
   animation: context-menu-in 140ms ease;
   transform-origin: top left;
+  isolation: isolate;
+}
+/* Прокрутка отдельным слоем внутри оболочки. */
+.context-menu__scroll {
+  max-height: calc(100dvh - 16px);
+  padding: var(--space-1-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+}
+/* Свечение на границе: то же кольцо, что у outline-кнопок, но слабее. */
+.context-menu::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--border-width-thin));
+  z-index: 0;
+  padding: var(--border-width-thin);
+  border-radius: inherit;
+  color: var(--palette-black-100);
+  background: radial-gradient(
+    circle var(--menu-glow-size, 150px) at var(--menu-glow-x, 50%) var(--menu-glow-y, 50%),
+    currentColor 0%,
+    currentColor 18%,
+    transparent 78%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--button-transition) ease;
+  pointer-events: none;
+}
+[data-theme="dark"] .context-menu::before {
+  color: var(--palette-white-100);
+}
+@media (hover: hover) and (pointer: fine) {
+  .context-menu.is-hovered::before {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .context-menu::before {
+    display: none;
+  }
 }
 [data-theme="dark"] .context-menu {
   border-color: var(--palette-white-10);

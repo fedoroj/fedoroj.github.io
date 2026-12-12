@@ -542,6 +542,11 @@ These decisions were made deliberately; do not roll them back:
   LinkedIn has its own icon. Empty space
   adds Back/Forward/Reload after the same single divider; Back and Forward are
   disabled when the Navigation API or history says they are unavailable.
+  The menu border repeats the outline-button glow, but weaker
+  (`opacity 0.55`, `--menu-glow-size` 150px, cursor vars `--menu-glow-x/y`).
+  The border and the glow live on the popover shell, while scrolling happens in
+  `.context-menu__scroll`: `overflow` clips a border ring, and the UA popover
+  style forces `overflow: auto`, so the shell sets `overflow: visible`.
   Hover is one shared indicator (`context-menu__indicator`) that slides between
   rows; do not put a background back on individual items. Row padding is
   `6px top / 7px bottom` in whole pixels: the icon and caps of Geist Mono sit
@@ -915,6 +920,7 @@ touching JS if you keep the `site.md` structure and folder layout.
 | Context menu item stays highlighted after leaving | the item keeps focus | move focus back to the menu container on `pointerleave` |
 | Page scrollbar disappears when a menu opens | locking with `overflow: hidden` | block wheel/keyboard/touch instead; keep the scrollbar |
 | Outline glow spills outside the button | unmasked pseudo-element | keep the 1 px `mask-composite: exclude` ring |
+| Menu border glow is missing | scroll `overflow` clips the ring (the popover UA style adds it) | shell `overflow: visible`, scroll in `.context-menu__scroll` |
 | Selected works heading has no text cursor and dots do not dim | it is a `.section-label` div, not an `h2` | keep `.section-label` in the text-target lists |
 | Dialog closes without animation | direct `dialog.close()` | only `closeCaseDialog()` |
 | `backdrop-filter` does not work in Safari | missing prefix | duplicate `-webkit-backdrop-filter` |

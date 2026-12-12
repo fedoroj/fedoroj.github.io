@@ -787,7 +787,15 @@ updateHeaderState();
 
 // Световая точка на обводке outline-кнопок следует за курсором.
 document.addEventListener('pointermove', function (event) {
-  var button = event.target.closest && event.target.closest('.btn--outline, .btn.back-to-top');
+  if (!event.target.closest) return;
+  var menu = event.target.closest('.context-menu');
+  if (menu) {
+    var menuRect = menu.getBoundingClientRect();
+    menu.style.setProperty('--menu-glow-x', (event.clientX - menuRect.left) + 'px');
+    menu.style.setProperty('--menu-glow-y', (event.clientY - menuRect.top) + 'px');
+    return;
+  }
+  var button = event.target.closest('.btn--outline, .btn.back-to-top');
   if (!button) return;
   var rect = button.getBoundingClientRect();
   button.style.setProperty('--btn-glow-x', (event.clientX - rect.left) + 'px');
@@ -805,6 +813,12 @@ document.addEventListener('pointermove', function (event) {
   var supportsPopover = typeof menu.showPopover === 'function';
   if (supportsPopover) menu.setAttribute('popover', 'manual');
   else menu.hidden = true;
+  // Оболочка с рамкой и свечением не скроллится: свечение на границе
+  // обрезалось бы overflow. Прокрутка живёт во внутреннем слое.
+  var menuScroll = document.createElement('div');
+  menuScroll.className = 'context-menu__scroll';
+  menuScroll.setAttribute('role', 'presentation');
+  menu.append(menuScroll);
   document.body.append(menu);
 
   var menuOpen = false;
@@ -969,7 +983,7 @@ document.addEventListener('pointermove', function (event) {
     var line = document.createElement('div');
     line.className = 'context-menu__separator';
     line.setAttribute('role', 'separator');
-    menu.append(line);
+    menuScroll.append(line);
   }
   function item(label, action, icon, disabled) {
     var button = document.createElement('button');
@@ -998,7 +1012,7 @@ document.addEventListener('pointermove', function (event) {
         action();
       });
     }
-    menu.append(button);
+    menuScroll.append(button);
   }
 
   function detect(target) {
@@ -1032,9 +1046,9 @@ document.addEventListener('pointermove', function (event) {
       indicator.classList.remove('is-active');
       return;
     }
-    var menuRect = menu.getBoundingClientRect();
+    var menuRect = menuScroll.getBoundingClientRect();
     var rect = target.getBoundingClientRect();
-    indicator.style.top = (rect.top - menuRect.top + menu.scrollTop) + 'px';
+    indicator.style.top = (rect.top - menuRect.top + menuScroll.scrollTop) + 'px';
     indicator.style.left = (rect.left - menuRect.left) + 'px';
     indicator.style.width = rect.width + 'px';
     indicator.style.height = rect.height + 'px';
@@ -1042,11 +1056,11 @@ document.addEventListener('pointermove', function (event) {
   }
 
   function build(target) {
-    menu.replaceChildren();
+    menuScroll.replaceChildren();
     indicator = document.createElement('div');
     indicator.className = 'context-menu__indicator';
     indicator.setAttribute('aria-hidden', 'true');
-    menu.append(indicator);
+    menuScroll.append(indicator);
     var context = detect(target);
     item(t('Связаться'), function () { window.open(telegramHref(), '_blank', 'noopener'); }, 'context-menu__icon--telegram');
     item(t('Нанять'), function () { location.href = emailHref(); }, 'context-menu__icon--mail');
@@ -1133,7 +1147,7 @@ document.addEventListener('pointermove', function (event) {
     } else {
       menu.hidden = true;
     }
-    menu.replaceChildren();
+    menuScroll.replaceChildren();
     indicator = null;
     if (restoreFocus !== false && lastFocus && lastFocus.isConnected) {
       lastFocus.focus({ preventScroll: true });
@@ -1171,6 +1185,7 @@ document.addEventListener('pointermove', function (event) {
   window.addEventListener('blur', function () { closeMenu(); });
   document.addEventListener('languagechange', function () { closeMenu(); });
 
+  menu.addEventListener('pointerenter', function () { menu.classList.add('is-hovered'); });
   menu.addEventListener('pointerover', function (event) {
     var target = event.target.closest('.context-menu__item');
     if (target && !target.disabled) {
@@ -1182,6 +1197,7 @@ document.addEventListener('pointermove', function (event) {
   });
   // Ушли курсором из меню — снимаем подсветку и возвращаем фокус контейнеру.
   menu.addEventListener('pointerleave', function () {
+    menu.classList.remove('is-hovered');
     moveIndicator(null);
     if (document.activeElement && document.activeElement.closest('.context-menu__item')) {
       menu.focus({ preventScroll: true });
