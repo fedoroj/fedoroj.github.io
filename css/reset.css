@@ -122,16 +122,9 @@ html:not(.keyboard-navigation) :focus {
 
 /* До 1024px — системные скроллбары; кастомные только на десктопе. */
 @media (min-width: 1025px) {
-/* 13. Скроллбар — оформление из старого портфолио */
+/* 13. Скроллбар: прозрачный трек и металлический ползунок ниже. */
 ::-webkit-scrollbar-track {
   background: transparent;
-}
-
-/* Firefox: нативная форма ползунка с тем же основным цветом. */
-@supports not selector(::-webkit-scrollbar) {
-  html {
-    scrollbar-color: var(--color-scrollbar) transparent;
-  }
 }
 
 /* Объёмный ползунок: металл со стеклянным бликом, как в web 2.0.
