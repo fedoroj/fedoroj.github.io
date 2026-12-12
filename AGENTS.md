@@ -172,7 +172,10 @@ Required `site.md` keys:
 - `## Главный заголовок` (hero; fields `Имя`, `Подзаголовок`), `## Аватарка`,
   `## Описание`, `## Статус`, `## Кнопки` (rows `Telegram` and `CV` are
   required), `## Окно кейса`
-- `## Работы` and `### Кейс: <slug>` blocks
+- `## Работы` and `### Кейс: <slug>` blocks. The `Описание` row is optional:
+  remove it and the hint under the heading disappears together with its
+  spacing (`#worksDescription` gets `hidden`). Commenting a table row is not
+  valid Markdown — delete the row or leave its cells empty.
 - `## Архивное` (not `## Архив`) and `### Архив: <slug>` blocks
 - `## Дизайн-артефакты`
 - `## Обо мне` plus `### Вступление RU` / `### Вступление EN`,
@@ -284,7 +287,10 @@ the address it links to (empty address — icon without a link). `Стиль т�
 empty — coloured chips, `neutral` — outlined with grey text.
 
 Order inside a card: icon, title with year, description, links, tags, then
-frames. From the "Работы" heading to the cards and between cards — 108 px
+frames. On tablet/desktop (≥769 px) the 48×48 icon is **outside** the 440 px
+text column: it is absolutely positioned to the left, 32 px from the column
+(`right: calc(100% + var(--space-8))`), top-aligned with the title, so the
+column still centres. At ≤768 px the icon stays above the title in the flow. From the "Работы" heading to the cards and between cards — 108 px
 (`--group-gap`); from text to the first frame — 48 px on desktop and 24 px on
 phones. Frame caption — 12 px; with a caption the block reserves 24 px, and
 a frame without a caption leaves a 16 px gap (the same 16 px applies to

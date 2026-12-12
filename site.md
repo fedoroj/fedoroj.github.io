@@ -88,7 +88,6 @@
 | Поле | Русский | English |
 | --- | --- | --- |
 | Заголовок | Работы | Selected works |
-| Описание | Отобрал те,<br>что мне нравятся | Selected the ones I like |
 
 ### Кейс: zinda-business
 

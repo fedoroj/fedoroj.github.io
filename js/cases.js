@@ -326,7 +326,8 @@
     const caseCloseLabel = fields(s, 'Окно кейса', ['Кнопка закрытия'])['Кнопка закрытия'];
     const buttons = Object.fromEntries(rows(s, 'Кнопки').map(([key, ru, en, href, hrefEn]) => [key, { label: pair(ru, en), href: localizedUrl(href, hrefEn) }]));
     if (!buttons.Telegram || !buttons.CV) throw new Error('Нужны строки Telegram и CV');
-    const works = fields(s, 'Работы', ['Заголовок', 'Описание']);
+    // «Описание» необязательно: строку можно удалить, и подпись исчезнет.
+    const works = fields(s, 'Работы', ['Заголовок']);
     const cards = Object.keys(s).filter(name => name.startsWith('Кейс:')).map(name => {
       const copy = fields(s, name, ['Название', 'Год', 'Описание', 'Теги']);
       // Таблицы карточки ищем по шапке: порядок таблиц в site.md может меняться.
@@ -402,7 +403,7 @@
     const contacts = fields(s, 'Контакты', ['Заголовок', 'Описание']);
     const contactLinks = links(rows(s, 'Контакты', 1));
     const footer = fields(s, 'Футер', ['Метаданные', 'Примечание']);
-    [...aboutRichValues, description, works['Описание'], gallery['Описание'], publications['Описание'], contacts['Описание'], ...Object.values(footer)].forEach(value => {
+    [...aboutRichValues, description, works['Описание'] || pair(), gallery['Описание'], publications['Описание'], contacts['Описание'], ...Object.values(footer)].forEach(value => {
       markdownFragment(value.ru, base, true); markdownFragment(value.en, base, true);
     });
     const tabSettings = s['Настройки вкладки'] ? fields(s, 'Настройки вкладки', []) : {};
@@ -843,7 +844,9 @@
     text('#headerContactCTA .header-contact-label', data.buttons.Telegram.label);
     text('#works .section-label', data.works['Заголовок']);
     const worksDescription = document.getElementById('worksDescription');
-    rich(worksDescription, data.works['Описание']); worksDescription.hidden = !data.works['Описание'][language()];
+    const worksCopy = data.works['Описание'] || pair();
+    rich(worksDescription, worksCopy);
+    worksDescription.hidden = !worksCopy[language()];
     changed('cards', data.cards, () => document.querySelector('.works-list').replaceChildren(...data.cards.map(card)));
     changed('archive', [data.archive, data.archiveCards], () => {
       const archive = document.getElementById('worksArchive');

@@ -1449,6 +1449,20 @@ section {
   line-height: var(--main-copy-line-height, var(--lh-heading));
   overflow-wrap: anywhere;
 }
+/* Планшет и десктоп: иконка стоит слева от колонки 440px, не входит в неё.
+   Колонка остаётся по центру, иконка выровнена по верху названия.
+   С 769px, потому что ровно на 768px карточка ещё во всю ширину. */
+@media (min-width: 769px) {
+  .work-info {
+    position: relative;
+  }
+  .work-info .work-logo {
+    position: absolute;
+    top: var(--space-0);
+    right: calc(100% + var(--space-8));
+    margin-bottom: var(--space-0);
+  }
+}
 .work-heading {
   display: flex;
   align-items: baseline;
