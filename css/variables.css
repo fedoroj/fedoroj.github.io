@@ -368,6 +368,8 @@
   --space-14: 56px;
   --space-15: 60px;
   --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
 
   /* РАЗМЕРЫ ИКОНОК — ширина и высота в px, одинаковые для обеих тем*/
   --icon-size-navigation: 20px;

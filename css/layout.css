@@ -96,10 +96,13 @@ main {
 #works,
 #gallery,
 #about,
-#publications,
-#contacts {
+#publications {
   padding-top: var(--space-16);
   padding-bottom: var(--space-16);
+}
+#contacts {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-24);
 }
 
 /* 3. Фиксированные элементы управления */

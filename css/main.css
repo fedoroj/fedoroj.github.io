@@ -129,7 +129,7 @@ section {
   line-height: var(--main-copy-line-height);
   width: var(--avatar-size);
   max-width: 100%;
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-4);
   text-align: left;
 }
 
@@ -170,7 +170,7 @@ section {
   color: var(--color-text-primary);
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
 }
 .hero-status__dot {
   position: relative;
@@ -608,10 +608,10 @@ section {
   font-stretch: var(--link-display-stretch);
   font-size: var(--link-display-size);
   font-weight: var(--link-display-weight);
-  line-height: var(--link-display-line-height);
+  line-height: var(--lh-single);
   letter-spacing: var(--link-display-letter-spacing);
   text-transform: var(--link-display-transform);
-  --_link-offset: var(--link-display-underline-offset);
+  --_link-offset: var(--space-1-5);
   --_link-underline-color: var(--link-display-underline-color);
   --_link-underline-width: var(--link-display-underline-width);
 }
@@ -759,7 +759,7 @@ section {
   z-index: 1;
   left: 50%;
   /* Выше обычного отступа: снизу добавлены 10px размытого края. */
-  bottom: calc(var(--space-4) + 8px);
+  bottom: calc(var(--space-3) + 8px);
   transform: translateX(-50%);
   display: flex;
   align-items: center;
@@ -787,7 +787,7 @@ section {
 .avatar__time {
   display: grid;
   grid-template-columns: 1fr;
-  margin-left: var(--space-1-5);
+  margin-left: var(--space-1);
   opacity: 1;
   transition:
     grid-template-columns var(--duration-normal) ease,
@@ -940,7 +940,7 @@ section {
   font-weight: var(--fw-regular);
   letter-spacing: var(--ls-tight);
   /* Единственный зазор до меню: 12px от логотипа до «Главной». */
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
   cursor: var(--cursor-link);
   border: none;
   background: none;
@@ -1468,14 +1468,14 @@ section {
   color: var(--color-text-tertiary);
 }
 .work-links {
-  margin-top: var(--space-4);
+  margin-top: var(--space-2-5);
 }
 .work-description {
-  margin-top: var(--space-2);
+  margin-top: var(--space-1);
   color: var(--color-text-secondary);
 }
 .work-tags {
-  margin-top: var(--space-2);
+  margin-top: var(--space-2-5);
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
@@ -1854,7 +1854,7 @@ section {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-0);
 }
 
 /* Футер из старого портфолио: знак СФ, метаданные и записка. */
@@ -2933,7 +2933,6 @@ a[data-fancybox] :where(*) {
   }
 }
 
-   по его пропорциям. Убираем библиотечный потолок 960 × 540px. */
 .fancybox__container .has-html5video .fancybox__content {
   width: 100%;
   height: 100%;
