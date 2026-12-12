@@ -495,10 +495,10 @@ These decisions were made deliberately; do not roll them back:
   the red of `--palette-red-base` (1.36deg 77.19% 55.29%). The block
   `html.hover-hue` in `variables.css` derives `--color-accent-hover` and the
   article link hover from that hue, while the scrollbar and the toast error
-  stay red. Buttons do not start the loop: they have their own hover. Under
-  `prefers-reduced-motion` the class is not added at all, so the hover stays
-  red. Besides links, the nav logo, the theme switch and the language buttons
-  start the loop (they share the red text hover); `.btn` links do not. The same
+  stay red. Besides links, the nav logo, the theme switch and the language
+  buttons start the loop (they share the red text hover); `.btn` links do not:
+  they have their own hover. Under `prefers-reduced-motion` the class is not
+  added at all, so the hover stays red. The same
   script animates the `::selection` background: while text is
   selected it starts at the lime of `--palette-green-lime`, derives H/S/L from
   that token and advances 0.12deg per frame, setting
