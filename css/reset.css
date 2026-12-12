@@ -123,22 +123,8 @@ html:not(.keyboard-navigation) :focus {
 /* До 1024px — системные скроллбары; кастомные только на десктопе. */
 @media (min-width: 1025px) {
 /* 13. Скроллбар — оформление из старого портфолио */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
 ::-webkit-scrollbar-track {
   background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-scrollbar);
-  border-radius: var(--radius-2xl);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-scrollbar-hover);
 }
 
 /* Firefox: нативная форма ползунка с тем же основным цветом. */
