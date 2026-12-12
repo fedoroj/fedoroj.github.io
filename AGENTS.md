@@ -290,7 +290,8 @@ Order inside a card: icon, title with year, description, links, tags, then
 frames. On tablet/desktop (≥769 px) the 48×48 icon is **outside** the 440 px
 text column: it is absolutely positioned to the left, 32 px from the column
 (`right: calc(100% + var(--space-8))`), top-aligned with the title, so the
-column still centres. At ≤768 px the icon stays above the title in the flow. From the "Работы" heading to the cards and between cards — 108 px
+column still centres. At ≤768 px the icon stays above the title in the flow.
+From the "Работы" heading to the cards and between cards — 108 px
 (`--group-gap`); from text to the first frame — 48 px on desktop and 24 px on
 phones. Frame caption — 12 px; with a caption the block reserves 24 px, and
 a frame without a caption leaves a 16 px gap (the same 16 px applies to
