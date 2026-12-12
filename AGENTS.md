@@ -35,6 +35,7 @@ cases/<slug>/
   og.jpg                generated 1200x630 preview image
   en/index.html         generated English page when the article has English
   assets/               case assets (relative paths in md)
+cases/pages.json        manifest of generated pages (sitemap + OG input)
 css/                    reset, variables, base, layout, main, case
 js/
   content-state.js      loads site.md, skeletons, lazy media
@@ -43,7 +44,7 @@ js/
                         custom context menu, outline-button glow
   theme.js              theme by local time (runs before paint)
   page-enter.js         page entrance
-  hover-hue.js          ?hover=hue prototype: red hover hue animation
+  hover-hue.js          red link hover hue animation (on by default)
   page-dots.js          background dot grid on canvas
   telegram-particles.js dust on the Telegram button
   action-sounds.js      three sounds for the hero buttons
@@ -58,7 +59,7 @@ subset_fonts.py         rebuilds font subsets
 scripts/build_cases.mjs static case pages from site.md + cases/*.md
 scripts/build_og.py     OG images from case covers (needs Pillow)
 scripts/check_site.py   pre-publish checks (run in CI)
-.github/workflows/      CI on every push
+.github/workflows/      check.yml (checks) + build-cases.yml (rebuilds pages)
 ```
 
 ## 3. site.md — a simple CMS
@@ -626,7 +627,10 @@ GitHub Pages rebuilds the site in 30–60 seconds.
 `site.md` and `cases/*.md`. The static case pages are rebuilt automatically by
 `.github/workflows/build-cases.yml` on every push that touches content: the
 action runs the generator, the OG images, `build_index.py` and the checks, then
-commits the result with `[skip ci]`. Locally the same chain is:
+commits the result with `[skip ci]`. That bot commit can land after your push —
+run `git pull --rebase` before the next edit. If the push only touched CSS/JS,
+`check.yml` still wants `build_index.py` to have been run locally, so run the
+chain below first. Locally the same chain is:
 
 ```bash
 node scripts/build_cases.mjs
@@ -639,7 +643,10 @@ python3 scripts/check_site.py
 
 `python3 scripts/check_site.py` — broken links, media paths, one `h1`, valid
 JSON-LD, absence of `text-rendering: optimizeLegibility` in CSS (it broke fonts
-in Safari) and of WebP references. The same script plus a resource-version
+in Safari) and of WebP references. It also walks the generated `cases/*/index.html`
+and `cases/*/en/index.html` (links relative to the page, exactly one `h1`,
+`canonical`, `og:image`, description) and requires a page plus `og.jpg` for
+every `### Кейс` / `### Архив` block. The same script plus a resource-version
 check runs in CI on every push: `.github/workflows/check.yml`. If the check
 fails, do not publish.
 
@@ -662,6 +669,8 @@ does not enter search, but links from it are followed.
 - Do not embed content in JS/HTML: texts live in `site.md` and `cases/`.
 - Do not delete `.nojekyll` — otherwise Pages enables Jekyll.
 - Do not commit `.DS_Store`, archives or video sources.
+- Do not wrap the stylesheets in `@layer` and do not add a framework/build
+  step: the site must stay plain CSS/JS (see 3.2.1 for the layer regression).
 
 ## 12. Division of work
 
@@ -845,7 +854,8 @@ Order matters: if you reorder the scripts, some content will not appear.
    click, Fancybox bindings, shared sounds, the custom context menu and the
    outline-button glow. `js/theme.js` sits at the start of `<body>` to avoid a
    flash. `js/page-dots.js` — the background grid,
-   `js/action-sounds.js` — three hero button sounds.
+   `js/action-sounds.js` — three hero button sounds,
+   `js/hover-hue.js` — the link hover hue.
 8. `build_index.py` — CSS/JS/font versions, Open Graph, `lastmod` in the
    sitemap, video manifest and posters. `scripts/check_site.py` — the checks CI
    repeats.
@@ -878,8 +888,10 @@ touching JS if you keep the `site.md` structure and folder layout.
 8. Publish: GitHub → Settings → Pages → Deploy from a branch, branch `main`,
    folder `/ (root)`. The `.nojekyll` file is mandatory, otherwise Pages
    enables Jekyll and may drop files.
-9. Enable CI from `.github/workflows/check.yml`: it catches broken links,
-   uncommitted build results and forbidden things like WebP.
+9. Enable both workflows: `.github/workflows/check.yml` catches broken links,
+   uncommitted build results and forbidden things like WebP, and
+   `.github/workflows/build-cases.yml` rebuilds `cases/<slug>/` pages, OG
+   images and the sitemap on content pushes.
 
 ### 17.2. Where to change what
 
@@ -897,6 +909,10 @@ touching JS if you keep the `site.md` structure and folder layout.
 | Soft avatar edge | `assets/images/avatar-feather-*.svg`, `css/main.css` |
 | Background dot grid | `js/page-dots.js` |
 | Resource versions, OG, sitemap, manifest | `build_index.py` |
+| Static case pages and sitemap | `scripts/build_cases.mjs`, `build_index.py` |
+| Case OG images | `scripts/build_og.py` (crop of the card cover) |
+| Link hover hue | `js/hover-hue.js`, `html.hover-hue` in `css/variables.css` |
+| Auto-build on push | `.github/workflows/build-cases.yml` |
 | Pre-publish checks | `scripts/check_site.py` |
 
 ### 17.3. Pre-publish checklist
@@ -910,6 +926,9 @@ touching JS if you keep the `site.md` structure and folder layout.
 - Without JS: `<noscript>` shows the name, cases and contacts.
 - `python3 scripts/check_site.py` and `python3 build_index.py` — no diff
   (except `sitemap.xml`, which CI forgives).
+- A case page opens at `/cases/<slug>/`, shows the OG image in a preview and
+  has exactly one `h1`; a link hover moves through hues and fades back to red;
+  the scrollbar hover stays red.
 
 ## 18. Traps we have already hit
 
@@ -931,6 +950,8 @@ touching JS if you keep the `site.md` structure and folder layout.
 | Page scrollbar disappears when a menu opens | locking with `overflow: hidden` | block wheel/keyboard/touch instead; keep the scrollbar |
 | Outline glow spills outside the button | unmasked pseudo-element | keep the 1 px `mask-composite: exclude` ring |
 | Menu border glow is missing | scroll `overflow` clips the ring (the popover UA style adds it) | shell `overflow: visible`, scroll in `.context-menu__scroll` |
+| Works heading peeks into the hero | `@layer` made `section { padding }` beat `#works { padding-top }` | stylesheets stay unlayered; see 3.2.1 |
+| Link hover hue does not move | the old `?hover=hue` flag or a `.btn` link | links only; the flag is gone |
 | Selected works heading has no text cursor and dots do not dim | it is a `.section-label` div, not an `h2` | keep `.section-label` in the text-target lists |
 | Dialog closes without animation | direct `dialog.close()` | only `closeCaseDialog()` |
 | `backdrop-filter` does not work in Safari | missing prefix | duplicate `-webkit-backdrop-filter` |
