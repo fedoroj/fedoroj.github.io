@@ -469,6 +469,15 @@ These decisions were made deliberately; do not roll them back:
   hero that is about to scroll away. Do not remove the scroll-settle step.
   `.hero-image` is part of the list: the avatar appears together with the
   first screen, as it did before the static-case-pages work.
+- **Link hover hue** (`js/hover-hue.js`): while the pointer stays on a link
+  (`a:not([data-fancybox])`), `--hover-hue` advances 0.12deg per frame and the
+  red hover colour moves around the HSL wheel; on leave the counter resets to
+  the red of `--palette-red-base` (1.36deg 77.19% 55.29%). The block
+  `html.hover-hue` in `variables.css` derives `--color-accent-hover` and the
+  article link hover from that hue, while the scrollbar and the toast error
+  stay red. Buttons do not start the loop: they have their own hover. Under
+  `prefers-reduced-motion` the class is not added at all, so the hover stays
+  red. The speed constant is at the top of the script.
 - **The tools block expands smoothly** at every breakpoint: `setToolsExpanded`
   in `cases.js` animates the text height between the 3-line clamp and the full
   content over 250 ms, keeping `line-clamp` off while collapsing so the text is
@@ -709,13 +718,6 @@ the fade.
 **Prototype flags** (query string only, no default behaviour): `?header=motion`
 adds the CTA slide in/out. It is applied in `js/main.js`; remove the flag when
 the variant is rejected.
-
-`?hover=hue` animates the hue of the red hover colour while the pointer stays
-on a link or button (`js/hover-hue.js`). It starts at the current red
-(1.36deg, 77.19%, 55.29% — the values of `--palette-red-base`), advances
-0.12deg per frame and resets on leave. The overriding block in
-`variables.css` under `html.hover-hue` keeps the scrollbar and the toast error
-red. The speed constant is at the top of the script.
 
 **Hero subtitle** uses the display face of the name (Lebowski, 20 px, bold,
 uppercase) as the default. It is one line sized by its text, so it overflows

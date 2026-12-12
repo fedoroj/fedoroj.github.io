@@ -263,6 +263,7 @@ ${article}
       </div>
       <div class="case-page__contacts">${contacts}</div>
     </footer>
+    <script src="${root}js/hover-hue.js?v=${hash('js/hover-hue.js')}"></script>
   </body>
 </html>
 `;

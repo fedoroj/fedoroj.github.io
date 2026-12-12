@@ -1,17 +1,18 @@
-/* ?hover=hue — прототип: пока курсор стоит на ссылке или кнопке, красный
-   ховер плавно смещает оттенок по кругу HSL. Ушли — счётчик возвращается
-   к нынешнему красному. Цвет скроллбара не участвует.
-   Включается только флагом, по умолчанию скрипт ничего не делает. */
+/* Пока курсор стоит на ссылке, красный ховер плавно смещает оттенок по
+   кругу HSL. Ушли — счётчик возвращается к нынешнему красному. Кнопки не
+   участвуют: у них свой кастомный ховер. Скроллбар и ошибка тоста тоже
+   остаются красными. Стартовый оттенок — --palette-red-base. */
 (() => {
   'use strict';
-  if (new URLSearchParams(location.search).get('hover') !== 'hue') return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const root = document.documentElement;
   // Оттенок --palette-red-base: hsl(1.36deg 77.19% 55.29%).
   const START = 1.36;
   const SPEED = 0.12; // градусов за кадр, ~7°/с
-  const INTERACTIVE = 'a, button, [role="button"]';
+  // Кадры-ссылки в просмотрщике и кнопки-ссылки (.btn) красного ховера
+  // не имеют — их пропускаем, у кнопок свой кастомный ховер.
+  const INTERACTIVE = 'a:not([data-fancybox]):not(.btn)';
 
   root.classList.add('hover-hue');
 
