@@ -2844,10 +2844,10 @@ a[data-fancybox] :where(*) {
   border-radius: inherit;
   color: var(--palette-black-100);
   background: radial-gradient(
-    circle var(--menu-glow-size, 150px) at var(--menu-glow-x, 50%) var(--menu-glow-y, 50%),
+    circle var(--menu-glow-size, 90px) at var(--menu-glow-x, 50%) var(--menu-glow-y, 50%),
     currentColor 0%,
-    currentColor 18%,
-    transparent 78%
+    currentColor 20%,
+    transparent 80%
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -2866,7 +2866,7 @@ a[data-fancybox] :where(*) {
 }
 @media (hover: hover) and (pointer: fine) {
   .context-menu.is-hovered::before {
-    opacity: 0.55;
+    opacity: 0.3;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -543,7 +543,7 @@ These decisions were made deliberately; do not roll them back:
   adds Back/Forward/Reload after the same single divider; Back and Forward are
   disabled when the Navigation API or history says they are unavailable.
   The menu border repeats the outline-button glow, but weaker
-  (`opacity 0.55`, `--menu-glow-size` 150px, cursor vars `--menu-glow-x/y`).
+  (`opacity 0.3`, `--menu-glow-size` 90px, cursor vars `--menu-glow-x/y`).
   The border and the glow live on the popover shell, while scrolling happens in
   `.context-menu__scroll`: `overflow` clips a border ring, and the UA popover
   style forces `overflow: auto`, so the shell sets `overflow: visible`.
