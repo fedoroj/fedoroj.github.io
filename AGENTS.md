@@ -506,7 +506,11 @@ These decisions were made deliberately; do not roll them back:
   `.lang-btn__label` spans and the `.fixed-preferences` container carry
   `cursor: var(--cursor-link)`; `.theme-switch .icon` has `pointer-events: auto`
   plus the same cursor, and the container needs `pointer-events: auto` on
-  desktop where the wrappers are `display: contents`. This keeps the blue hand
+  desktop where the wrappers are `display: contents`. At ≤1024px the container
+  goes back to `pointer-events: none` (wrappers already catch their own hit
+  areas) and coarse-pointer tap highlight is transparent on it and all
+  descendants: otherwise a press/hold highlights the whole two-button group
+  instead of one control. This keeps the blue hand
   over the icon, symbols and the gap/padding between theme and language, aligned
   with the hand's tip hotspot; `stateOf` picks the nearest of those two labels
   when the gap itself is hit. Geometry from the Figma file: bubble left = frame
@@ -1073,6 +1077,7 @@ touching JS if you keep the `site.md` structure and folder layout.
 | Cursor bubble sits under the case dialog | fixed layer outside the top layer | keep the bubble a manual `popover` with `pointer-events: none` |
 | Cursor bubble offset from the icon | SVG export render bounds shift the 24×24 frame; arrow/hand hotspot must be the visible tip | hotspots (`cursorSettings`): default 5 3, link/logo 6 4, email/avatar 2 1, close 1 0, text 12 13, zoom 12 11; bubble subtracts `CURSOR_SHIFT` so it stays frame+20/+24 |
 | Blue pointer slips to system on theme/language | 6px gap/padding hit body; tiny controls meant aiming at the visible hand while hotspot was frame origin | `.fixed-preferences` pointer-events/cursor, icon pointer-events, `.lang-btn__label`, and tip hotspots (6 4) |
+| Mobile press highlight spans both theme and language | `.fixed-preferences { pointer-events: auto }` made the 2-button-wide wrapper a tap target and inherited default tap highlight | at ≤1024px container `pointer-events: none`; transparent `-webkit-tap-highlight-color` on the preferences subtree |
 | Cursor blurry/without shadow on Retina | SVG cursor filter/1x asset | ship `name@2x.png` with baked shadow and `image-set(SVG 1x, PNG 2x)` + `@supports` fallback |
 | Pointer cursor slips between theme and language | desktop wrappers are `display: contents`; 6px gap/padding hit the container/body | `.fixed-preferences { pointer-events: auto; cursor: var(--cursor-link) }` and pick nearest bubble label |
 | Unknown `@2x.png` entries in audio-manifest | build_index scanned `assets/cursors/*.png` as content media | excluded cursor PNGs from the manifest scan |

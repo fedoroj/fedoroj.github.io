@@ -2740,6 +2740,15 @@ html { cursor: var(--cursor-default); }
   pointer-events: auto;
   cursor: var(--cursor-link);
 }
+/* На телефоне/планшете обёртки уже ловят курсор по своим границам, а
+   родительская зона на всю группу (язык + тема) не должна становиться
+   тач-целью: иначе зажатие/подсветка растягивается на две кнопки. */
+@media (max-width: 1024px) {
+  .fixed-preferences {
+    pointer-events: none;
+    cursor: auto;
+  }
+}
 
 /* Курсор закрытия на свободном фоне окна; содержимое остаётся интерактивным.
    Нативный скроллбар не изменяем. Прозрачный промежуток самого dialog тоже закрывается. */
@@ -2893,6 +2902,10 @@ a[data-fancybox] :where(*) {
 
 /* На сенсорных экранах feedback только при удержании пальца, без задержки отпускания. */
 @media (hover: none), (pointer: coarse) {
+  .fixed-preferences,
+  .fixed-preferences :is(.fixed-theme, .fixed-lang, .theme-switch, .lang-btn, .icon, .lang-btn__label) {
+    -webkit-tap-highlight-color: transparent;
+  }
   .btn, .link, .theme-switch, .lang-btn, .modal-close, .back-to-top,
   .publication-card :is(.publication-title, .publication-description, .publication-caption),
   .avatar__time, .avatar__image, .work-item__frame :is(img, video),
