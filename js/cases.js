@@ -301,9 +301,9 @@
   // кадра иконки, поэтому иконка стоит ровно под курсором, а пузырь — +20/24
   // от неё, как в Figma. У текста — центр кадра, у зума — центр линзы.
   const cursorSettings = {
-    default: [0, 0, 'default'], link: [0, 0, 'pointer'],
+    default: [5, 3, 'default'], link: [6, 4, 'pointer'],
     email: [2, 1, 'pointer'], avatar: [2, 1, 'pointer'],
-    logo: [0, 0, 'pointer'], zoom: [12, 11, 'zoom-in'],
+    logo: [6, 4, 'pointer'], zoom: [12, 11, 'zoom-in'],
     close: [1, 0, 'pointer'], text: [12, 13, 'text']
   };
   // Как на design30club: SVG для 1x, PNG 2x (с запечённой тенью) через image-set;

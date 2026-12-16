@@ -2408,24 +2408,145 @@ section {
   text-align: center;
   pointer-events: none;
 }
-/* По принципу Doka: световая полоса проходит по neutral-фону.
-   Анимация только во время загрузки; ошибка и готовое медиа её не наследуют. */
-:is(.content-state[data-content-state="loading"], .media-state[data-media-state="loading"], .case-skeleton__shape) {
-  border-radius: var(--radius-sm);
-  background-color: var(--media-placeholder-bg);
-  background-image: linear-gradient(100deg, transparent 30%, var(--skeleton-highlight) 50%, transparent 70%);
-  background-size: 250% 100%;
-  animation: skeleton-loading var(--skeleton-duration) ease-in-out infinite;
+/* Skeleton как у design30club: светлый/тёмный блок surface+6% текста,
+   по нему справа налево за 1.5s linear проезжает полоса text-primary 6.5%.
+   Полоса — отдельный слой, чтобы форма и скругления оставались ровными. */
+.skeleton-shape,
+.case-skeleton__shape {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-color: var(--skeleton-base);
 }
-@keyframes skeleton-loading {
-  from { background-position: 150% 0; }
-  to { background-position: -50% 0; }
+.skeleton-shape::after,
+.case-skeleton__shape::after,
+.media-state[data-media-state="loading"]:not(.avatar)::before,
+.avatar[data-media-state="loading"] .avatar__media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent 0%, var(--skeleton-shimmer) 50%, transparent 100%);
+  transform: translateX(100%);
+  animation: skeleton-sweep var(--skeleton-duration) linear infinite;
+  pointer-events: none;
+}
+@keyframes skeleton-sweep {
+  from { transform: translateX(100%); }
+  to { transform: translateX(-100%); }
+}
+.media-state[data-media-state="loading"]:not(.avatar) {
+  overflow: hidden;
+  background-color: var(--skeleton-base);
+}
+.avatar[data-media-state="loading"] .avatar__media {
+  background-color: var(--skeleton-base);
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.content-state[data-content-state="loading"], .media-state[data-media-state="loading"], .case-skeleton__shape),
-  .avatar[data-media-state="loading"] .avatar__media {
+  .skeleton-shape::after,
+  .case-skeleton__shape::after,
+  .media-state[data-media-state="loading"]:not(.avatar)::before,
+  .avatar[data-media-state="loading"] .avatar__media::before {
+    display: none;
     animation: none;
   }
+}
+/* Загрузка контента: блоки-заглушки вместо текста, статус остаётся для скринридеров. */
+.content-state.content-skeleton {
+  gap: var(--space-3);
+  padding: 0;
+  color: inherit;
+  text-align: initial;
+}
+/* Пока грузится список работ, текстовый статус не дублирует скелетон. */
+#works:has(.content-skeleton) .works-status {
+  display: none;
+}
+.content-state__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.content-skeleton--hero {
+  width: var(--avatar-size);
+  max-width: 100%;
+  gap: var(--space-2);
+}
+.skeleton-hero__name { width: 64%; height: 20px; }
+.skeleton-hero__subtitle { width: 84%; height: 16px; margin-bottom: var(--space-2); }
+.skeleton-hero__avatar { width: 100%; aspect-ratio: 1; margin-bottom: var(--space-4); border-radius: var(--radius-xl); }
+.skeleton-hero__line { width: 100%; height: 13px; }
+.skeleton-hero__line--short { width: 72%; align-self: flex-start; }
+.skeleton-hero__status { width: 68%; height: 14px; align-self: flex-start; margin-top: var(--space-1); }
+.skeleton-hero__button { width: 100%; height: 40px; margin-top: var(--space-2); border-radius: var(--radius-full); }
+.skeleton-hero__link { width: 58%; height: 14px; margin-top: var(--space-1); }
+.content-skeleton--works {
+  width: 100%;
+  gap: var(--space-16);
+}
+.skeleton-work {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+.skeleton-work__title { width: min(100%, 240px); height: 24px; }
+.skeleton-work__meta { width: 96px; height: 14px; }
+.skeleton-work__line { width: min(100%, 440px); height: 13px; margin-top: var(--space-1); }
+.skeleton-work__line--short { width: min(72%, 320px); align-self: center; }
+.skeleton-tags { display: flex; justify-content: center; gap: var(--space-1); margin-top: var(--space-1); }
+.skeleton-tags .skeleton-shape { width: 64px; height: 22px; border-radius: var(--radius-full); }
+.skeleton-tags .skeleton-shape:nth-child(2) { width: 48px; }
+.skeleton-tags .skeleton-shape:nth-child(3) { width: 56px; }
+.skeleton-work__media {
+  width: min(100%, var(--content-width-medium));
+  aspect-ratio: 16 / 9;
+  margin-top: var(--space-4);
+  border-radius: var(--radius-l);
+}
+.content-skeleton--gallery,
+.content-skeleton--publications {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  width: 100%;
+  max-width: var(--content-width-grid);
+}
+.skeleton-tile { display: flex; flex-direction: column; gap: var(--space-2); }
+.skeleton-tile__media { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius-l); }
+.skeleton-tile__line { width: 72%; height: 12px; }
+.skeleton-tile__line--short { width: 44%; }
+.content-skeleton--about {
+  width: var(--panel-width);
+  max-width: 100%;
+  align-items: stretch;
+  gap: var(--space-12);
+}
+.skeleton-about__block { display: flex; flex-direction: column; gap: var(--space-2); }
+.skeleton-about__heading { width: 42%; height: 20px; margin-bottom: var(--space-1); }
+.skeleton-about__line { width: 100%; height: 13px; }
+.skeleton-about__line--short { width: 68%; }
+.content-skeleton--contacts {
+  width: 100%;
+  gap: clamp(var(--space-2), 2vw, var(--space-4));
+  padding-block: var(--space-2);
+}
+.skeleton-contact { height: clamp(36px, 6.4vw, 72px); border-radius: var(--radius-l); }
+.skeleton-contact--wide { width: min(58%, 540px); }
+.skeleton-contact--mid { width: min(44%, 400px); }
+.skeleton-contact--short { width: min(50%, 460px); }
+.content-skeleton--generic { width: 100%; }
+.skeleton-generic__line { width: min(100%, 440px); height: 14px; }
+.skeleton-generic__line:nth-child(2) { width: min(72%, 320px); }
+.skeleton-generic__line:nth-child(3) { width: min(54%, 240px); }
+@media (max-width: 767px) {
+  .content-skeleton--gallery,
+  .content-skeleton--publications { grid-template-columns: 1fr; }
+  .content-skeleton--about { gap: var(--space-8); }
+  .skeleton-tile__media { aspect-ratio: 16 / 10; }
 }
 /* Загрузка статьи: широкая обложка и узкая текстовая колонка, как у готового кейса. */
 .case-skeleton {
@@ -2479,17 +2600,7 @@ section {
   background: transparent;
 }
 .avatar__media {
-  background-color: var(--media-placeholder-bg);
-}
-.avatar[data-media-state="loading"] .avatar__media {
-  background-image: linear-gradient(
-    100deg,
-    transparent 30%,
-    var(--skeleton-highlight) 50%,
-    transparent 70%
-  );
-  background-size: 250% 100%;
-  animation: skeleton-loading var(--skeleton-duration) ease-in-out infinite;
+  background-color: var(--skeleton-base);
 }
 /* Первое появление аватарки — из блюра, как у остальных элементов.
    Класс is-revealed ставится один раз: при смене постера на анимацию
@@ -2610,7 +2721,16 @@ html { cursor: var(--cursor-default); }
 /* Обёртки переключателей темы и языка: курсор не должен слетать на паддингах
    и скруглённых углах вокруг кнопок. */
 .fixed-theme,
-.fixed-lang {
+.fixed-lang,
+.fixed-theme *,
+.fixed-lang *,
+.lang-btn__label {
+  cursor: var(--cursor-link);
+}
+/* Иконка темы сама становится целью наведения, но сохраняет тот же курсор:
+   на всякий случай не полагаемся на pointer-events:none у вложенного спана. */
+.theme-switch .icon {
+  pointer-events: auto;
   cursor: var(--cursor-link);
 }
 /* Пустые паддинги и зазор между темой и языком тоже входят в зону
@@ -3193,4 +3313,22 @@ a[data-fancybox] :where(*) {
 .fancybox__container :is([data-carousel-prev], [data-carousel-next]) svg {
   width: var(--icon-size-viewer);
   height: var(--icon-size-viewer);
+}
+
+/* В просмотрщике галереи — только системные курсоры: подменяем переменные
+   --cursor-* на системные ключевые слова внутри Fancybox, чтобы заработали
+   и его собственные системные pointer/zoom-in/grab. */
+html:has(.fancybox__container) {
+  cursor: auto;
+}
+.fancybox__container {
+  --cursor-default: auto;
+  --cursor-link: pointer;
+  --cursor-text: text;
+  --cursor-email: pointer;
+  --cursor-avatar: pointer;
+  --cursor-logo: pointer;
+  --cursor-close: pointer;
+  --cursor-zoom: zoom-in;
+  cursor: auto;
 }

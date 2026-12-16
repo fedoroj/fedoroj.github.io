@@ -892,13 +892,14 @@ html.hover-hue {
   --media-placeholder-bg: var(--palette-neutral-95);
   --media-placeholder-text: var(--palette-neutral-45);
   --media-placeholder-ratio: 16 / 9;
-  /* Блик skeleton: neutral в обеих темах; длительность одного прохода. */
-  --skeleton-highlight: var(--palette-neutral-85);
-  --skeleton-duration: 1.8s;
+  /* Skeleton как у design30club: серый блок = surface + 6% текста, по нему
+     проходит полоса цвета текста 6.5% за 1.5s linear (см. main.css). */
+  --skeleton-base: color-mix(in srgb, var(--color-surface-page), var(--color-text-primary) 6%);
+  --skeleton-shimmer: color-mix(in srgb, var(--color-text-primary) 6.5%, transparent);
+  --skeleton-duration: 1.5s;
 }
 [data-theme="dark"] {
   --media-placeholder-bg: var(--palette-neutral-15);
-  --skeleton-highlight: var(--palette-neutral-25);
   --media-placeholder-text: var(--palette-neutral-70);
 }
 
@@ -927,16 +928,16 @@ html.hover-hue {
    (экспорт сдвигает кадр тенью), поэтому иконка стоит точно под курсором,
    а пузырь — +20px слева и вплотную снизу от кадра 24×24. */
 :root {
-  --cursor-default-ru: url("../assets/cursors/cursor-default-violet.svg?v=949fb9f09499") 0 0, default;
-  --cursor-default-en: url("../assets/cursors/cursor-default-violet.svg?v=949fb9f09499") 0 0, default;
-  --cursor-link-ru: url("../assets/cursors/cursor-pointer-blue.svg?v=dc9475a3e57b") 0 0, pointer;
-  --cursor-link-en: url("../assets/cursors/cursor-pointer-blue.svg?v=dc9475a3e57b") 0 0, pointer;
+  --cursor-default-ru: url("../assets/cursors/cursor-default-violet.svg?v=949fb9f09499") 5 3, default;
+  --cursor-default-en: url("../assets/cursors/cursor-default-violet.svg?v=949fb9f09499") 5 3, default;
+  --cursor-link-ru: url("../assets/cursors/cursor-pointer-blue.svg?v=dc9475a3e57b") 6 4, pointer;
+  --cursor-link-en: url("../assets/cursors/cursor-pointer-blue.svg?v=dc9475a3e57b") 6 4, pointer;
   --cursor-email-ru: url("../assets/cursors/cursor-mail.svg?v=f1d88cdabca0") 2 1, pointer;
   --cursor-email-en: url("../assets/cursors/cursor-mail.svg?v=f1d88cdabca0") 2 1, pointer;
   --cursor-avatar-ru: url("../assets/cursors/cursor-avatar-doge.svg?v=a11af56ca017") 2 1, pointer;
   --cursor-avatar-en: url("../assets/cursors/cursor-avatar-doge.svg?v=a11af56ca017") 2 1, pointer;
-  --cursor-logo-ru: url("../assets/cursors/cursor-pointer-blue-1.svg?v=7fd3b159f921") 0 0, pointer;
-  --cursor-logo-en: url("../assets/cursors/cursor-pointer-blue-1.svg?v=7fd3b159f921") 0 0, pointer;
+  --cursor-logo-ru: url("../assets/cursors/cursor-pointer-blue-1.svg?v=7fd3b159f921") 6 4, pointer;
+  --cursor-logo-en: url("../assets/cursors/cursor-pointer-blue-1.svg?v=7fd3b159f921") 6 4, pointer;
   --cursor-zoom: url("../assets/cursors/cursor-zoom-in.svg?v=9a46163ecf32") 12 11, zoom-in;
   --cursor-close: url("../assets/cursors/cursor-close-modal.svg?v=28bbf2d57229") 1 0, pointer;
   --cursor-text: url("../assets/cursors/cursor-text.svg?v=0f3068aa3ba2") 12 13, text;
@@ -953,24 +954,24 @@ html[lang="en"] {
   --cursor-avatar: var(--cursor-avatar-en);
   --cursor-logo: var(--cursor-logo-en);
 }
-@supports (cursor: image-set(url("../assets/cursors/cursor-default-violet@2x.png") 2x) 0 0, default) {
+@supports (cursor: image-set(url("../assets/cursors/cursor-default-violet@2x.png") 2x) 5 3, default) {
   :root {
     --cursor-default-ru: image-set(
       url("../assets/cursors/cursor-default-violet.svg?v=949fb9f09499") 1x,
       url("../assets/cursors/cursor-default-violet@2x.png?v=949fb9f09499") 2x
-    ) 0 0, default;
+    ) 5 3, default;
     --cursor-default-en: image-set(
       url("../assets/cursors/cursor-default-violet.svg?v=949fb9f09499") 1x,
       url("../assets/cursors/cursor-default-violet@2x.png?v=949fb9f09499") 2x
-    ) 0 0, default;
+    ) 5 3, default;
     --cursor-link-ru: image-set(
       url("../assets/cursors/cursor-pointer-blue.svg?v=dc9475a3e57b") 1x,
       url("../assets/cursors/cursor-pointer-blue@2x.png?v=dc9475a3e57b") 2x
-    ) 0 0, pointer;
+    ) 6 4, pointer;
     --cursor-link-en: image-set(
       url("../assets/cursors/cursor-pointer-blue.svg?v=dc9475a3e57b") 1x,
       url("../assets/cursors/cursor-pointer-blue@2x.png?v=dc9475a3e57b") 2x
-    ) 0 0, pointer;
+    ) 6 4, pointer;
     --cursor-email-ru: image-set(
       url("../assets/cursors/cursor-mail.svg?v=f1d88cdabca0") 1x,
       url("../assets/cursors/cursor-mail@2x.png?v=f1d88cdabca0") 2x
@@ -990,11 +991,11 @@ html[lang="en"] {
     --cursor-logo-ru: image-set(
       url("../assets/cursors/cursor-pointer-blue-1.svg?v=7fd3b159f921") 1x,
       url("../assets/cursors/cursor-pointer-blue-1@2x.png?v=7fd3b159f921") 2x
-    ) 0 0, pointer;
+    ) 6 4, pointer;
     --cursor-logo-en: image-set(
       url("../assets/cursors/cursor-pointer-blue-1.svg?v=7fd3b159f921") 1x,
       url("../assets/cursors/cursor-pointer-blue-1@2x.png?v=7fd3b159f921") 2x
-    ) 0 0, pointer;
+    ) 6 4, pointer;
     --cursor-zoom: image-set(
       url("../assets/cursors/cursor-zoom-in.svg?v=9a46163ecf32") 1x,
       url("../assets/cursors/cursor-zoom-in@2x.png?v=9a46163ecf32") 2x

@@ -33,15 +33,71 @@
   function updateLabels() {
     document.querySelectorAll('[data-content-label]').forEach(node => label(node, node.dataset.contentLabel));
   }
+  function skeletonKind(container) {
+    if (!container) return 'generic';
+    if (container.id === 'heroLoading') return 'hero';
+    if (container.classList.contains('works-list')) return 'works';
+    if (container.classList.contains('publications-grid')) return 'publications';
+    if (container.classList.contains('gallery-grid')) return 'gallery';
+    if (container.id === 'aboutContent') return 'about';
+    if (container.classList.contains('contact-links')) return 'contacts';
+    return 'generic';
+  }
+  // Формы повторяют блоки страницы: аватарка и кнопки hero, карточка работы,
+  // сетка артефактов/публикаций, тексты «Обо мне» и крупные контакты.
+  function skeletonMarkup(kind) {
+    const repeat = (count, html) => Array.from({ length: count }, () => html).join('');
+    if (kind === 'hero') return `
+      <div class="skeleton-shape skeleton-hero__name"></div>
+      <div class="skeleton-shape skeleton-hero__subtitle"></div>
+      <div class="skeleton-shape skeleton-hero__avatar"></div>
+      <div class="skeleton-shape skeleton-hero__line"></div>
+      <div class="skeleton-shape skeleton-hero__line skeleton-hero__line--short"></div>
+      <div class="skeleton-shape skeleton-hero__status"></div>
+      <div class="skeleton-shape skeleton-hero__button"></div>
+      <div class="skeleton-shape skeleton-hero__button"></div>
+      <div class="skeleton-shape skeleton-hero__link"></div>`;
+    if (kind === 'works') return repeat(2, `<div class="skeleton-work">
+        <div class="skeleton-shape skeleton-work__title"></div>
+        <div class="skeleton-shape skeleton-work__meta"></div>
+        <div class="skeleton-shape skeleton-work__line"></div>
+        <div class="skeleton-shape skeleton-work__line skeleton-work__line--short"></div>
+        <div class="skeleton-tags"><i class="skeleton-shape"></i><i class="skeleton-shape"></i><i class="skeleton-shape"></i></div>
+        <div class="skeleton-shape skeleton-work__media"></div>
+      </div>`);
+    if (kind === 'gallery' || kind === 'publications') return repeat(kind === 'gallery' ? 4 : 3, `<div class="skeleton-tile">
+        <div class="skeleton-shape skeleton-tile__media"></div>
+        <div class="skeleton-shape skeleton-tile__line"></div>
+        <div class="skeleton-shape skeleton-tile__line skeleton-tile__line--short"></div>
+      </div>`);
+    if (kind === 'about') return repeat(3, `<div class="skeleton-about__block">
+        <div class="skeleton-shape skeleton-about__heading"></div>
+        <div class="skeleton-shape skeleton-about__line"></div>
+        <div class="skeleton-shape skeleton-about__line"></div>
+        <div class="skeleton-shape skeleton-about__line skeleton-about__line--short"></div>
+      </div>`);
+    if (kind === 'contacts') return `
+      <div class="skeleton-shape skeleton-contact skeleton-contact--wide"></div>
+      <div class="skeleton-shape skeleton-contact skeleton-contact--mid"></div>
+      <div class="skeleton-shape skeleton-contact skeleton-contact--short"></div>`;
+    return repeat(3, `<div class="skeleton-shape skeleton-generic__line"></div>`);
+  }
   function panel(container, failed = false) {
-    const box = document.createElement('div'); box.className = 'content-state'; box.dataset.contentState = failed ? 'error' : 'loading'; box.setAttribute('role', 'status');
-    const message = document.createElement('p'); label(message, failed ? 'Ошибка' : 'Загрузка'); box.append(message);
-    if (failed) {
-      const button = document.createElement('button'); button.type = 'button';
-      button.className = 'btn btn--secondary btn--neutral btn--outline btn--l';
-      label(button, 'Обновить'); button.addEventListener('click', () => location.reload()); box.append(button);
+    const box = document.createElement('div'); box.className = 'content-state';
+    box.dataset.contentState = failed ? 'error' : 'loading'; box.setAttribute('role', 'status');
+    if (!failed) {
+      const kind = skeletonKind(container);
+      box.classList.add('content-skeleton', 'content-skeleton--' + kind);
+      box.innerHTML = skeletonMarkup(kind);
+      const status = document.createElement('span'); status.className = 'content-state__status'; label(status, 'Загрузка'); box.append(status);
+      container.replaceChildren(box); container.setAttribute('aria-busy', 'true');
+      return;
     }
-    container.replaceChildren(box); container.setAttribute('aria-busy', String(!failed));
+    const message = document.createElement('p'); label(message, 'Ошибка'); box.append(message);
+    const button = document.createElement('button'); button.type = 'button';
+    button.className = 'btn btn--secondary btn--neutral btn--outline btn--l';
+    label(button, 'Обновить'); button.addEventListener('click', () => location.reload()); box.append(button);
+    container.replaceChildren(box); container.setAttribute('aria-busy', 'false');
   }
   const blocks = ['#heroLoading', '.works-list', '#gallery > .gallery-grid', '#aboutContent', '.publications-grid', '.contact-links'];
   function caseSkeleton(container) {

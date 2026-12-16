@@ -476,16 +476,20 @@ These decisions were made deliberately; do not roll them back:
   `image-set(SVG 1x, PNG 2x)` with a plain `url(SVG)` fallback and
   `@supports (cursor: image-set(...))` (the design30club approach). SVG exports
   include drop-shadow render bounds, which shift the 24×24 frame inside the
-  file; every hotspot is set to that frame origin so the icon sits under the
-  pointer (`cursorSettings` in `cases.js` and `variables.css`, export
-  16.12.2026): default `0 0`, link/logo `0 0`, email/avatar `2 1`, close
-  `1 0`, text `12 13` (centre of the I-beam), zoom `12 11` (lens centre). If
-  the two tables drift, the icon no longer sits under the pointer and the
-  bubble offset breaks; bump the shared `?v=` hash for the SVG+PNG pair in
-  `site.md` and `variables.css` when replacing them. The desktop logo uses
-  the logo pointer; every
-  `a[data-fancybox]` uses `cursor-zoom-in`, while Fancybox keeps its native
-  cursor. Do not hardcode cursor URLs in CSS or JS.
+  file; hotspots are in image coordinates (`cursorSettings` in `cases.js` and
+  `variables.css`, export 16.12.2026): arrow/hand sit on the visible tip —
+  default `5 3`, link/logo `6 4`; icon cursors keep the 24×24 frame origin:
+  email/avatar `2 1`, close `1 0`, text `12 13` (centre of the I-beam), zoom
+  `12 11` (lens centre). If the two tables drift, the icon no longer sits under
+  the pointer and the bubble offset breaks; bump the shared `?v=` hash for the
+  SVG+PNG pair in `site.md` and `variables.css` when replacing them. The
+  desktop logo uses the logo pointer; every `a[data-fancybox]` uses
+  `cursor-zoom-in`, while Fancybox keeps its native cursor. In the Fancybox
+  viewer all custom cursors are disabled: `.fancybox__container` overrides
+  `--cursor-*` with system keywords (`pointer`, `text`, `zoom-in`, `auto`) and
+  `cursor-bubble.js` returns `null`/resets inside `.fancybox__container`
+  (`MutationObserver` on body children), so the viewer uses Fancybox's own
+  grab/zoom-in/pointer cursors. Do not hardcode cursor URLs in CSS or JS.
 - **Cursor bubble** (`js/cursor-bubble.js`, `site.md` → `## Подписи курсоров`):
   a mouse-follower label with no inertia. The state is read from the hovered
   element's computed `cursor` URL (filename → CSS variable `--cursor-*`), so it
@@ -498,14 +502,19 @@ These decisions were made deliberately; do not roll them back:
   «Переключить / на Русский» on two lines (in `site.md` the cells follow the
   same RU/EN columns), `top` for `#backToTop` «Наверх/To the top» (also reuses
   the link colour). States without a label (close, text, zoom) hide it. The
-  `.fixed-theme` / `.fixed-lang` wrappers and the `.fixed-preferences` container
-  also carry `cursor: var(--cursor-link)` (the container needs
-  `pointer-events: auto` on desktop, where the wrappers are `display: contents`)
-  so the blue hand does not slip in the gap/padding between theme and language;
-  `stateOf` picks the nearest of those two labels when the gap itself is hit.
-  Geometry
-  from the Figma file: bubble left = pointer + 20 px, top = pointer + 24 px
-  (no gap under the 24×24 cursor frame); near the right/bottom viewport edge it
+  `.fixed-theme` / `.fixed-lang` wrappers, their descendants, the
+  `.lang-btn__label` spans and the `.fixed-preferences` container carry
+  `cursor: var(--cursor-link)`; `.theme-switch .icon` has `pointer-events: auto`
+  plus the same cursor, and the container needs `pointer-events: auto` on
+  desktop where the wrappers are `display: contents`. This keeps the blue hand
+  over the icon, symbols and the gap/padding between theme and language, aligned
+  with the hand's tip hotspot; `stateOf` picks the nearest of those two labels
+  when the gap itself is hit. Geometry from the Figma file: bubble left = frame
+  left + 20 px, top = frame bottom + 24 px (no gap under the 24×24 cursor
+  frame); `place()` subtracts the cursor's tip-to-frame shift (`CURSOR_SHIFT`
+  in `cursor-bubble.js`: 5,3 for default; 5.885,4 for link/logo/theme/lang/top)
+  so the bubble stays tied to the frame, not to the hotspot. Near the
+  right/bottom viewport edge it
   flips left/up with an 8 px margin and mirrors the corner radii
   (X: 16/2/12/16, Y: 12/16/16/2, both: 16/12/2/16) so the sharp 2 px corner
   always faces the cursor. Styles in `main.css`: Golos Text 13/16
@@ -536,6 +545,22 @@ These decisions were made deliberately; do not roll them back:
   to the dominant axis. The cursor stays the custom `--cursor-default`, not a
   grab hand. Its pointer events stop propagation so it does not close an open
   case dialog. Keep `pointer-events: auto`; do not lock it to `none`.
+- **Loading skeletons follow design30club** (`js/content-state.js`,
+  `css/main.css`): `--skeleton-base` is
+  `color-mix(in srgb, var(--color-surface-page), var(--color-text-primary) 6%)`
+  and `--skeleton-shimmer` is text-primary at 6.5% alpha; a full-width
+  gradient layer (`::after` on `.skeleton-shape` / `.case-skeleton__shape`,
+  `::before` on loading media and `.avatar__media`) sweeps from
+  `translateX(100%)` to `translateX(-100%)` in `--skeleton-duration: 1.5s`
+  linear infinite. `ContentState.panel()` renders layout-shaped placeholders
+  for hero (name/subtitle/avatar lines/buttons), works cards, gallery and
+  publication tiles, about blocks, contacts bars or a generic fallback, with
+  the loading text visually hidden in `.content-state__status`; errors still
+  render text + reload button. Shimmer is hidden under
+  `prefers-reduced-motion`. Keep the shimmer layer separate from the base
+  color and the 1.5s linear timing (that is what makes it read as design30club
+  rather than the old ease-in-out background-position sweep); the works status
+  text is hidden while `.content-skeleton` is present.
 - **Page entrance** (`js/page-enter.js`) waits for the content and for the
   scroll position to settle before revealing the visible elements, so a reload
   in the middle of the page blurs/fades the current section rather than the
@@ -1046,7 +1071,8 @@ touching JS if you keep the `site.md` structure and folder layout.
 | Link hover hue does not move | the old `?hover=hue` flag or a `.btn` link | links only; the flag is gone; start hue 100 |
 | Cursor bubble hides under the context menu / dialog | both are in top layer; later shown wins, `z-index` is ignored | `raiseBubble` re-opens the bubble after `toggle` / dialog `open` |
 | Cursor bubble sits under the case dialog | fixed layer outside the top layer | keep the bubble a manual `popover` with `pointer-events: none` |
-| Cursor bubble offset from the icon | SVG export render bounds shift the 24×24 frame; old hotspots were wrong | hotspot = frame origin (`cursorSettings`): default/link/logo 0 0, email/avatar 2 1, close 1 0, text 12 13, zoom 12 11 |
+| Cursor bubble offset from the icon | SVG export render bounds shift the 24×24 frame; arrow/hand hotspot must be the visible tip | hotspots (`cursorSettings`): default 5 3, link/logo 6 4, email/avatar 2 1, close 1 0, text 12 13, zoom 12 11; bubble subtracts `CURSOR_SHIFT` so it stays frame+20/+24 |
+| Blue pointer slips to system on theme/language | 6px gap/padding hit body; tiny controls meant aiming at the visible hand while hotspot was frame origin | `.fixed-preferences` pointer-events/cursor, icon pointer-events, `.lang-btn__label`, and tip hotspots (6 4) |
 | Cursor blurry/without shadow on Retina | SVG cursor filter/1x asset | ship `name@2x.png` with baked shadow and `image-set(SVG 1x, PNG 2x)` + `@supports` fallback |
 | Pointer cursor slips between theme and language | desktop wrappers are `display: contents`; 6px gap/padding hit the container/body | `.fixed-preferences { pointer-events: auto; cursor: var(--cursor-link) }` and pick nearest bubble label |
 | Unknown `@2x.png` entries in audio-manifest | build_index scanned `assets/cursors/*.png` as content media | excluded cursor PNGs from the manifest scan |

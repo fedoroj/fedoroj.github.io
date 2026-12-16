@@ -25,6 +25,13 @@
   const LEFT_OFFSET = 20;
   const FRAME = 24;
   const EDGE = 8;
+  // Сдвиг кадра 24×24 относительно точки клика: хотспот стрелки/ладони стоит
+  // на видимом кончике, а кадр начинается левее и выше него. Пузырь обязан
+  // оставаться на +20/+24 от кадра, поэтому вычитаем этот сдвиг.
+  const CURSOR_SHIFT = {
+    default: [5, 3], link: [5.885, 4], logo: [5.885, 4],
+    theme: [5.885, 4], lang: [5.885, 4], top: [5.885, 4]
+  };
   const TYPE_STEP = 30; // мс на символ
   const LINE_GAP = 60; // мс между строками
 
@@ -117,6 +124,7 @@
   }
   function stateOf(target) {
     if (!target) return null;
+    if (target.closest('.fancybox__container')) return null;
     if (target.closest('#themeBtn, .fixed-theme')) return 'theme';
     if (target.closest('.lang-btn, .fixed-lang')) return 'lang';
     if (target.matches('.fixed-preferences')) return nearestPreference(target);
@@ -194,19 +202,22 @@
   function place() {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    let x = pointerX + LEFT_OFFSET;
-    let y = pointerY + FRAME;
+    const shift = CURSOR_SHIFT[currentState] || [0, 0];
+    const frameX = pointerX - shift[0];
+    const frameY = pointerY - shift[1];
+    let x = frameX + LEFT_OFFSET;
+    let y = frameY + FRAME;
     let flipX = false;
     let flipY = false;
     // У правого края разворачиваем влево, у нижнего — вверх; подпись всегда читается.
     if (x + boxWidth > vw - EDGE) {
-      x = pointerX + FRAME - LEFT_OFFSET - boxWidth;
+      x = frameX + FRAME - LEFT_OFFSET - boxWidth;
       flipX = true;
     }
     if (x < EDGE) x = EDGE;
     if (x + boxWidth > vw - EDGE) x = Math.max(EDGE, vw - EDGE - boxWidth);
     if (y + boxHeight > vh - EDGE) {
-      y = pointerY - boxHeight;
+      y = frameY - boxHeight;
       flipY = true;
     }
     if (y < EDGE) y = EDGE;
@@ -287,6 +298,10 @@
   document.addEventListener('pointerdown', event => {
     if (event.pointerType === 'touch') { hasPointer = false; pointerType = 'touch'; reset(); }
   }, { passive: true });
+  // В просмотрщике галереи кастомный пузырь тоже не нужен.
+  new MutationObserver(() => {
+    if (visible && document.querySelector('.fancybox__container')) reset();
+  }).observe(document.body, { childList: true });
   document.documentElement.addEventListener('pointerleave', reset);
   window.addEventListener('blur', reset);
   document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); });
