@@ -471,11 +471,13 @@ These decisions were made deliberately; do not roll them back:
   `cursor-pointer-blue.svg`, logo = `cursor-pointer-blue-1.svg` (green hand),
   email = `cursor-mail.svg`, avatar = `cursor-avatar-doge.svg`, close =
   `cursor-close-modal.svg`, text = `cursor-text.svg`, zoom =
-  `cursor-zoom-in.svg`. New exports have shadow padding, so every hotspot is
-  shifted to the 24×24 icon frame origin (`cursorSettings` in `cases.js` and
-  `variables.css`): default/link/email/avatar/logo/close = `4 3`, text =
-  `12 15`, zoom = `13 13`. If the two tables drift, the icon no longer sits
-  under the pointer. The desktop logo uses the logo pointer; every
+  `cursor-zoom-in.svg`. SVG exports include drop-shadow render bounds, which
+  shift the 24×24 frame inside the file; every hotspot is set to that frame
+  origin so the icon sits under the pointer (`cursorSettings` in `cases.js`
+  and `variables.css`): default `0 0`, link/logo `2 0`, email/avatar `4 3`,
+  close `3 2`, text `12 15` (centre of the I-beam), zoom `13 13`. If the two
+  tables drift, the icon no longer sits under the pointer and the bubble
+  offset breaks. The desktop logo uses the logo pointer; every
   `a[data-fancybox]` uses `cursor-zoom-in`, while Fancybox keeps its native
   cursor. Do not hardcode cursor URLs in CSS or JS.
 - **Cursor bubble** (`js/cursor-bubble.js`, `site.md` → `## Подписи курсоров`):
@@ -487,12 +489,15 @@ These decisions were made deliberately; do not roll them back:
   «Watch video». States without a label (close, text, zoom) hide it. Geometry
   from the Figma file: bubble left = pointer + 20 px, top = pointer + 24 px
   (no gap under the 24×24 cursor frame); near the right/bottom viewport edge it
-  flips left/up with an 8 px margin. Styles in `main.css`: Golos Text 13/16,
-  padding 6×8, radii 2/16/16/12, 1 px inset stroke, drop shadow `0 4 8` at 25%
-  of the fill; text shadow only on purple/blue/green. Typing is like skopin.io:
-  `clip-path` steps per character, 20 ms per character, 60 ms between lines,
-  restarted only when the state or language changes; under reduced motion the
-  text is shown at once. The layer is a manual `popover` so it is visible above
+  flips left/up with an 8 px margin. Styles in `main.css`: Golos Text 13/16
+  (line box 16 px), padding 6×8, radii 2/16/16/12, 1 px stroke **outside** the
+  frame (Figma `strokeAlign: OUTSIDE`, drawn with an outer box-shadow spread),
+  drop shadow `0 4 8` at 25% of the fill; text shadow only on purple/blue/
+  green. Typing is like skopin.io: `clip-path` steps per character, 50 ms per
+  character, 60 ms between lines, restarted only when the state or language
+  changes; under reduced motion the text is shown at once. Position is updated
+  directly in `pointermove` and `pointerrawupdate` without rounding or easing —
+  the bubble must follow the cursor with no inertia or lag. The layer is a manual `popover` so it is visible above
   the case dialog and Fancybox; it is `pointer-events: none`. Static case pages
   embed their labels in `<script type="application/json"
   id="cursorLabelsData">` (written by `scripts/build_cases.mjs`), the home page
@@ -1013,7 +1018,7 @@ touching JS if you keep the `site.md` structure and folder layout.
 | Works heading peeks into the hero | `@layer` made `section { padding }` beat `#works { padding-top }` | stylesheets stay unlayered; see 3.2.1 |
 | Link hover hue does not move | the old `?hover=hue` flag or a `.btn` link | links only; the flag is gone |
 | Cursor bubble sits under the case dialog | fixed layer outside the top layer | keep the bubble a manual `popover` with `pointer-events: none` |
-| Cursor bubble in the wrong place near the icon | new SVG shadow padding and old hotspots | hotspot = frame origin: 4 3 for actions, 12 15 text, 13 13 zoom |
+| Cursor bubble offset from the icon | SVG export render bounds shift the 24×24 frame; old hotspots were wrong | hotspot = frame origin: default 0 0, link/logo 2 0, email/avatar 4 3, close 3 2, text 12 15, zoom 13 13 |
 | Selected works heading has no text cursor and dots do not dim | it is a `.section-label` div, not an `h2` | keep `.section-label` in the text-target lists |
 | Dialog closes without animation | direct `dialog.close()` | only `closeCaseDialog()` |
 | `backdrop-filter` does not work in Safari | missing prefix | duplicate `-webkit-backdrop-filter` |

@@ -920,22 +920,22 @@ html.hover-hue {
 
 /* КУРСОРЫ
    Картинки без подписей: подпись-пузырь рисует js/cursor-bubble.js.
-   Hotspot сдвинут на поле тени SVG (кадр курсора 24×24 начинается с 4,3),
-   поэтому видимая иконка стоит точно под точкой курсора, а пузырь — +20px
-   слева и вплотную снизу от кадра 24×24. */
+   Hotspot = левый верхний угол кадра иконки 24×24 в экспортированном SVG
+   (экспорт сдвигает кадр тенью), поэтому иконка стоит точно под курсором,
+   а пузырь — +20px слева и вплотную снизу от кадра 24×24. */
 :root {
-  --cursor-default-ru: url("../assets/cursors/cursor-default-violet.svg?v=e3104c7f5bdf") 4 3, default;
-  --cursor-default-en: url("../assets/cursors/cursor-default-violet.svg?v=e3104c7f5bdf") 4 3, default;
-  --cursor-link-ru: url("../assets/cursors/cursor-pointer-blue.svg?v=29183bd49f47") 4 3, pointer;
-  --cursor-link-en: url("../assets/cursors/cursor-pointer-blue.svg?v=29183bd49f47") 4 3, pointer;
+  --cursor-default-ru: url("../assets/cursors/cursor-default-violet.svg?v=e3104c7f5bdf") 0 0, default;
+  --cursor-default-en: url("../assets/cursors/cursor-default-violet.svg?v=e3104c7f5bdf") 0 0, default;
+  --cursor-link-ru: url("../assets/cursors/cursor-pointer-blue.svg?v=29183bd49f47") 2 0, pointer;
+  --cursor-link-en: url("../assets/cursors/cursor-pointer-blue.svg?v=29183bd49f47") 2 0, pointer;
   --cursor-email-ru: url("../assets/cursors/cursor-mail.svg?v=b7e8d8667ecb") 4 3, pointer;
   --cursor-email-en: url("../assets/cursors/cursor-mail.svg?v=b7e8d8667ecb") 4 3, pointer;
   --cursor-avatar-ru: url("../assets/cursors/cursor-avatar-doge.svg?v=c57833af0c0d") 4 3, pointer;
   --cursor-avatar-en: url("../assets/cursors/cursor-avatar-doge.svg?v=c57833af0c0d") 4 3, pointer;
-  --cursor-logo-ru: url("../assets/cursors/cursor-pointer-blue-1.svg?v=d2dc1d5dcc5a") 4 3, pointer;
-  --cursor-logo-en: url("../assets/cursors/cursor-pointer-blue-1.svg?v=d2dc1d5dcc5a") 4 3, pointer;
+  --cursor-logo-ru: url("../assets/cursors/cursor-pointer-blue-1.svg?v=d2dc1d5dcc5a") 2 0, pointer;
+  --cursor-logo-en: url("../assets/cursors/cursor-pointer-blue-1.svg?v=d2dc1d5dcc5a") 2 0, pointer;
   --cursor-zoom: url("../assets/cursors/cursor-zoom-in.svg?v=78fa629405ae") 13 13, zoom-in;
-  --cursor-close: url("../assets/cursors/cursor-close-modal.svg?v=973cd34eac9e") 4 3, pointer;
+  --cursor-close: url("../assets/cursors/cursor-close-modal.svg?v=973cd34eac9e") 3 2, pointer;
   --cursor-text: url("../assets/cursors/cursor-text.svg?v=ef2ebebab6c4") 12 15, text;
   --cursor-default: var(--cursor-default-ru);
   --cursor-link: var(--cursor-link-ru);

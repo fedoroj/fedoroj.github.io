@@ -2645,7 +2645,7 @@ a[data-fancybox] :where(*) {
 /* Пузырь-подпись у курсора (js/cursor-bubble.js). Элемент — popover, поэтому
    живёт в top layer и виден поверх окна кейса и просмотрщика; клики не ловит.
    Размеры и цвета — из макета cursors for site portfolio:
-   Golos Text 13px/16px, padding 6×8, радиусы 2/16/16/12, рамка 1px внутри,
+   Golos Text 13px/16px, padding 6×8, радиусы 2/16/16/12, обводка 1px снаружи,
    тень 0 4 8 в 25% цвета заливки. */
 .cursor-bubble {
   position: fixed;
@@ -2666,6 +2666,7 @@ a[data-fancybox] :where(*) {
   overflow: visible;
   pointer-events: none;
   will-change: transform;
+  transition: none;
 }
 .cursor-bubble.is-visible {
   display: block;
@@ -2679,8 +2680,10 @@ a[data-fancybox] :where(*) {
   border-radius: 2px 16px 16px 12px;
   background: var(--cursor-bubble-bg);
   color: var(--cursor-bubble-text);
+  /* В Figma обводка 1px снаружи кадра (strokeAlign OUTSIDE), поэтому кольцо
+     рисуется внешним spread, а не inset-тенью. */
   box-shadow:
-    inset 0 0 0 var(--border-width-thin) var(--cursor-bubble-stroke),
+    0 0 0 var(--border-width-thin) var(--cursor-bubble-stroke),
     0 4px 8px var(--cursor-bubble-shadow);
   font-family: var(--font-golos);
   font-size: var(--fs-base);

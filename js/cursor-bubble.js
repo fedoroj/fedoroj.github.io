@@ -20,7 +20,7 @@
   const LEFT_OFFSET = 20;
   const FRAME = 24;
   const EDGE = 8;
-  const TYPE_STEP = 20; // мс на символ
+  const TYPE_STEP = 50; // мс на символ
   const LINE_GAP = 60; // мс между строками
 
   const bubble = document.createElement('div');
@@ -157,7 +157,7 @@
     if (y + boxHeight > vh - EDGE) y = pointerY - boxHeight;
     if (y < EDGE) y = EDGE;
     if (y + boxHeight > vh - EDGE) y = Math.max(EDGE, vh - EDGE - boxHeight);
-    bubble.style.transform = 'translate3d(' + Math.round(x) + 'px, ' + Math.round(y) + 'px, 0)';
+    bubble.style.transform = 'translate3d(' + x + 'px, ' + y + 'px, 0)';
   }
 
   function retype() {
@@ -210,6 +210,18 @@
   }
 
   document.addEventListener('pointermove', handlePointer, { passive: true });
+  // Сырые обновления указателя приходят чаще кадров и без coalescing:
+  // пузырь обновляет позицию максимально рано и не отстаёт от курсора.
+  if ('onpointerrawupdate' in window) {
+    window.addEventListener('pointerrawupdate', event => {
+      if (event.pointerType === 'touch') return;
+      if (event.pointerType) pointerType = event.pointerType;
+      hasPointer = true;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (visible) place();
+    }, { passive: true });
+  }
   document.addEventListener('pointerdown', event => {
     if (event.pointerType === 'touch') { hasPointer = false; pointerType = 'touch'; reset(); }
   }, { passive: true });

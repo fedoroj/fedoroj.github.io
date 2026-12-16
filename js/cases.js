@@ -296,13 +296,14 @@
   const localizedUrl = (ru, en) => pair(url(ru), url(en || ru));
   function links(rows) { return rows.map(([ru, en, href, hrefEn]) => ({ label: pair(ru, en), href: localizedUrl(href, hrefEn) })); }
   // Пути CMS переопределяют только языковые значения; переключение — через html[lang].
-  // Hotspots под новые SVG: кадр иконки 24×24 начинается с (4,3), поэтому
-  // точка клика сдвинута на поле тени — иконка стоит ровно под курсором.
+  // Hotspots под новые SVG: экспорт сдвигает кадр 24×24 на величину тени
+  // (render bounds). Точка клика = левый верхний угол кадра иконки, поэтому
+  // иконка стоит ровно под курсором, а пузырь — +20/24 от неё, как в Figma.
   const cursorSettings = {
-    default: [4, 3, 'default'], link: [4, 3, 'pointer'],
+    default: [0, 0, 'default'], link: [2, 0, 'pointer'],
     email: [4, 3, 'pointer'], avatar: [4, 3, 'pointer'],
-    logo: [4, 3, 'pointer'], zoom: [13, 13, 'zoom-in'],
-    close: [4, 3, 'pointer'], text: [12, 15, 'text']
+    logo: [2, 0, 'pointer'], zoom: [13, 13, 'zoom-in'],
+    close: [3, 2, 'pointer'], text: [12, 15, 'text']
   };
   function cursorValues(section) {
     const settings = section['Курсоры'] ? Object.fromEntries(rows(section, 'Курсоры').map(([key, ru, en]) => [key, { ru, en: en || ru }])) : {};
