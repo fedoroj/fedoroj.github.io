@@ -471,13 +471,19 @@ These decisions were made deliberately; do not roll them back:
   `cursor-pointer-blue.svg`, logo = `cursor-pointer-blue-1.svg` (green hand),
   email = `cursor-mail.svg`, avatar = `cursor-avatar-doge.svg`, close =
   `cursor-close-modal.svg`, text = `cursor-text.svg`, zoom =
-  `cursor-zoom-in.svg`. SVG exports include drop-shadow render bounds, which
-  shift the 24×24 frame inside the file; every hotspot is set to that frame
-  origin so the icon sits under the pointer (`cursorSettings` in `cases.js`
-  and `variables.css`): default `0 0`, link/logo `2 0`, email/avatar `4 3`,
-  close `3 2`, text `12 15` (centre of the I-beam), zoom `13 13`. If the two
-  tables drift, the icon no longer sits under the pointer and the bubble
-  offset breaks. The desktop logo uses the logo pointer; every
+  `cursor-zoom-in.svg`. Each SVG has a Retina twin `name@2x.png` (2× the SVG
+  canvas, shadow baked into the pixels); `variables.css` and `cases.js` use
+  `image-set(SVG 1x, PNG 2x)` with a plain `url(SVG)` fallback and
+  `@supports (cursor: image-set(...))` (the design30club approach). SVG exports
+  include drop-shadow render bounds, which shift the 24×24 frame inside the
+  file; every hotspot is set to that frame origin so the icon sits under the
+  pointer (`cursorSettings` in `cases.js` and `variables.css`, export
+  16.12.2026): default `0 0`, link/logo `0 0`, email/avatar `2 1`, close
+  `1 0`, text `12 13` (centre of the I-beam), zoom `12 11` (lens centre). If
+  the two tables drift, the icon no longer sits under the pointer and the
+  bubble offset breaks; bump the shared `?v=` hash for the SVG+PNG pair in
+  `site.md` and `variables.css` when replacing them. The desktop logo uses
+  the logo pointer; every
   `a[data-fancybox]` uses `cursor-zoom-in`, while Fancybox keeps its native
   cursor. Do not hardcode cursor URLs in CSS or JS.
 - **Cursor bubble** (`js/cursor-bubble.js`, `site.md` → `## Подписи курсоров`):
@@ -492,8 +498,12 @@ These decisions were made deliberately; do not roll them back:
   «Переключить / на Русский» on two lines (in `site.md` the cells follow the
   same RU/EN columns), `top` for `#backToTop` «Наверх/To the top» (also reuses
   the link colour). States without a label (close, text, zoom) hide it. The
-  `.fixed-theme` / `.fixed-lang` wrappers also carry `cursor: var(--cursor-link)`
-  so the blue hand does not slip on the padding around the buttons. Geometry
+  `.fixed-theme` / `.fixed-lang` wrappers and the `.fixed-preferences` container
+  also carry `cursor: var(--cursor-link)` (the container needs
+  `pointer-events: auto` on desktop, where the wrappers are `display: contents`)
+  so the blue hand does not slip in the gap/padding between theme and language;
+  `stateOf` picks the nearest of those two labels when the gap itself is hit.
+  Geometry
   from the Figma file: bubble left = pointer + 20 px, top = pointer + 24 px
   (no gap under the 24×24 cursor frame); near the right/bottom viewport edge it
   flips left/up with an 8 px margin and mirrors the corner radii
@@ -1036,7 +1046,10 @@ touching JS if you keep the `site.md` structure and folder layout.
 | Link hover hue does not move | the old `?hover=hue` flag or a `.btn` link | links only; the flag is gone; start hue 100 |
 | Cursor bubble hides under the context menu / dialog | both are in top layer; later shown wins, `z-index` is ignored | `raiseBubble` re-opens the bubble after `toggle` / dialog `open` |
 | Cursor bubble sits under the case dialog | fixed layer outside the top layer | keep the bubble a manual `popover` with `pointer-events: none` |
-| Cursor bubble offset from the icon | SVG export render bounds shift the 24×24 frame; old hotspots were wrong | hotspot = frame origin: default 0 0, link/logo 2 0, email/avatar 4 3, close 3 2, text 12 15, zoom 13 13 |
+| Cursor bubble offset from the icon | SVG export render bounds shift the 24×24 frame; old hotspots were wrong | hotspot = frame origin (`cursorSettings`): default/link/logo 0 0, email/avatar 2 1, close 1 0, text 12 13, zoom 12 11 |
+| Cursor blurry/without shadow on Retina | SVG cursor filter/1x asset | ship `name@2x.png` with baked shadow and `image-set(SVG 1x, PNG 2x)` + `@supports` fallback |
+| Pointer cursor slips between theme and language | desktop wrappers are `display: contents`; 6px gap/padding hit the container/body | `.fixed-preferences { pointer-events: auto; cursor: var(--cursor-link) }` and pick nearest bubble label |
+| Unknown `@2x.png` entries in audio-manifest | build_index scanned `assets/cursors/*.png` as content media | excluded cursor PNGs from the manifest scan |
 | Selected works heading has no text cursor and dots do not dim | it is a `.section-label` div, not an `h2` | keep `.section-label` in the text-target lists |
 | Dialog closes without animation | direct `dialog.close()` | only `closeCaseDialog()` |
 | `backdrop-filter` does not work in Safari | missing prefix | duplicate `-webkit-backdrop-filter` |

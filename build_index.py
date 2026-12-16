@@ -121,8 +121,10 @@ def update_audio_manifest():
         item for item in list((ROOT / 'assets').rglob('*')) + list((ROOT / 'cases').rglob('*'))
         if item.suffix.lower() in MEDIA_EXTENSIONS and item.is_file()
         and not item.stem.endswith('-poster')
-        # OG-картинки не показываются на сайте: им не нужны пропорции заглушки.
+        # OG-картинки и PNG-курсоры не показываются как контент: им не нужны
+        # пропорции заглушки.
         and item.name != 'og.jpg'
+        and not (item.parent == ROOT / 'assets' / 'cursors' and item.suffix.lower() == '.png')
     )
     if not media:
         return

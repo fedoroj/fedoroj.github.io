@@ -16,14 +16,14 @@
 
 | Состояние | Русский | English |
 | --- | --- | --- |
-| default | assets/cursors/cursor-default-violet.svg?v=e3104c7f5bdf | |
-| link | assets/cursors/cursor-pointer-blue.svg?v=29183bd49f47 | |
-| logo | assets/cursors/cursor-pointer-blue-1.svg?v=d2dc1d5dcc5a | |
-| zoom | assets/cursors/cursor-zoom-in.svg?v=78fa629405ae | |
-| email | assets/cursors/cursor-mail.svg?v=b7e8d8667ecb | |
-| avatar | assets/cursors/cursor-avatar-doge.svg?v=c57833af0c0d | |
-| close | assets/cursors/cursor-close-modal.svg?v=973cd34eac9e | |
-| text | assets/cursors/cursor-text.svg?v=ef2ebebab6c4 | |
+| default | assets/cursors/cursor-default-violet.svg?v=949fb9f09499 | |
+| link | assets/cursors/cursor-pointer-blue.svg?v=dc9475a3e57b | |
+| logo | assets/cursors/cursor-pointer-blue-1.svg?v=7fd3b159f921 | |
+| zoom | assets/cursors/cursor-zoom-in.svg?v=9a46163ecf32 | |
+| email | assets/cursors/cursor-mail.svg?v=f1d88cdabca0 | |
+| avatar | assets/cursors/cursor-avatar-doge.svg?v=a11af56ca017 | |
+| close | assets/cursors/cursor-close-modal.svg?v=28bbf2d57229 | |
+| text | assets/cursors/cursor-text.svg?v=0f3068aa3ba2 | |
 
 ## Подписи курсоров
 
@@ -677,8 +677,10 @@ URL — адрес публикации. Вся карточка открыва
 Для `close` и `text` используется один путь из колонки «Русский» для обоих языков.
 У остальных пустой English использует русский путь. Пустой русский путь возвращает
 резерв из variables.css. До загрузки Markdown также работают резервные пути.
-Точки клика: 0 0, текст — 12 14. При замене размера текстового SVG координаты
-можно изменить в --cursor-text в variables.css и в cursorSettings в js/cases.js.
+Для каждого курсора рядом с SVG лежит PNG-версия 2x (имя `@2x.png`) с запечённой
+тенью — браузер выбирает её на Retina-экранах через image-set. Точки клика
+хранятся в cursorSettings в js/cases.js и в variables.css; после замены SVG и PNG
+обновите `?v=` у пары файлов в site.md и variables.css.
 
 ### Как редактировать архив работ
 

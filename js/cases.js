@@ -296,22 +296,33 @@
   const localizedUrl = (ru, en) => pair(url(ru), url(en || ru));
   function links(rows) { return rows.map(([ru, en, href, hrefEn]) => ({ label: pair(ru, en), href: localizedUrl(href, hrefEn) })); }
   // Пути CMS переопределяют только языковые значения; переключение — через html[lang].
-  // Hotspots под новые SVG: экспорт сдвигает кадр 24×24 на величину тени
-  // (render bounds). Точка клика = левый верхний угол кадра иконки, поэтому
-  // иконка стоит ровно под курсором, а пузырь — +20/24 от неё, как в Figma.
+  // Hotspots под обновлённые SVG (экспорт 16.12.2026): экспорт сдвигает кадр
+  // 24×24 на величину тени (render bounds). Точка клика = левый верхний угол
+  // кадра иконки, поэтому иконка стоит ровно под курсором, а пузырь — +20/24
+  // от неё, как в Figma. У текста — центр кадра, у зума — центр линзы.
   const cursorSettings = {
-    default: [0, 0, 'default'], link: [2, 0, 'pointer'],
-    email: [4, 3, 'pointer'], avatar: [4, 3, 'pointer'],
-    logo: [2, 0, 'pointer'], zoom: [13, 13, 'zoom-in'],
-    close: [3, 2, 'pointer'], text: [12, 15, 'text']
+    default: [0, 0, 'default'], link: [0, 0, 'pointer'],
+    email: [2, 1, 'pointer'], avatar: [2, 1, 'pointer'],
+    logo: [0, 0, 'pointer'], zoom: [12, 11, 'zoom-in'],
+    close: [1, 0, 'pointer'], text: [12, 13, 'text']
   };
+  // Как на design30club: SVG для 1x, PNG 2x (с запечённой тенью) через image-set;
+  // без поддержки image-set в cursor остаётся обычный url(SVG).
+  const supportsCursorImageSet = typeof CSS !== 'undefined' && typeof CSS.supports === 'function'
+    && CSS.supports('cursor', 'image-set(url("cursor.png") 2x) 2 2, auto');
   function cursorValues(section) {
     const settings = section['Курсоры'] ? Object.fromEntries(rows(section, 'Курсоры').map(([key, ru, en]) => [key, { ru, en: en || ru }])) : {};
     return Object.entries(cursorSettings).flatMap(([key, [x, y, fallback]]) => {
       const shared = key === 'close' || key === 'text' || key === 'zoom';
       return (shared ? ['ru'] : ['ru', 'en']).map(lang => {
         const path = settings[key]?.[lang];
-        return [`--cursor-${key}${shared ? '' : '-' + lang}`, path ? `url(${JSON.stringify(url(path, base, true))}) ${x} ${y}, ${fallback}` : null];
+        if (!path) return [`--cursor-${key}${shared ? '' : '-' + lang}`, null];
+        const svg = url(path, base, true);
+        const pngPath = /\.svg(?=[?#]|$)/i.test(path) ? path.replace(/\.svg(?=[?#]|$)/i, '@2x.png') : null;
+        const value = supportsCursorImageSet && pngPath
+          ? `image-set(url(${JSON.stringify(svg)}) 1x, url(${JSON.stringify(url(pngPath, base, true))}) 2x) ${x} ${y}, ${fallback}`
+          : `url(${JSON.stringify(svg)}) ${x} ${y}, ${fallback}`;
+        return [`--cursor-${key}${shared ? '' : '-' + lang}`, value];
       });
     });
   }

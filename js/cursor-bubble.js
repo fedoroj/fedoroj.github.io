@@ -101,10 +101,25 @@
       if (match) fileState[fileOf(match[1])] = state;
     });
   }
+  function nearestPreference(target) {
+    const nodes = [target.querySelector('#themeBtn'), target.querySelector('.lang-btn:not(.active)')].filter(Boolean);
+    if (!nodes.length) return null;
+    let best = null, bestDistance = Infinity;
+    nodes.forEach(node => {
+      const rect = node.getBoundingClientRect();
+      const dx = Math.max(rect.left - pointerX, 0, pointerX - rect.right);
+      const dy = Math.max(rect.top - pointerY, 0, pointerY - rect.bottom);
+      const distance = dx * dx + dy * dy;
+      if (distance < bestDistance) { bestDistance = distance; best = node; }
+    });
+    if (best === target.querySelector('#themeBtn')) return 'theme';
+    return 'lang';
+  }
   function stateOf(target) {
     if (!target) return null;
     if (target.closest('#themeBtn, .fixed-theme')) return 'theme';
     if (target.closest('.lang-btn, .fixed-lang')) return 'lang';
+    if (target.matches('.fixed-preferences')) return nearestPreference(target);
     if (target.closest('#backToTop')) return 'top';
     const cursor = getComputedStyle(target).cursor || '';
     const match = /url\(\s*["']?([^"')]+)["']?\s*\)/.exec(cursor);

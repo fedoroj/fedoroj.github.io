@@ -920,23 +920,26 @@ html.hover-hue {
 
 /* КУРСОРЫ
    Картинки без подписей: подпись-пузырь рисует js/cursor-bubble.js.
+   SVG — версия 1x; для Retina 2x рядом лежит PNG с той же геометрией и
+   запечённой тенью (тот же кадр, что у SVG). В image-set браузер сам берёт
+   SVG на 1x и PNG на 2x; без @supports остаётся обычный url(SVG).
    Hotspot = левый верхний угол кадра иконки 24×24 в экспортированном SVG
    (экспорт сдвигает кадр тенью), поэтому иконка стоит точно под курсором,
    а пузырь — +20px слева и вплотную снизу от кадра 24×24. */
 :root {
-  --cursor-default-ru: url("../assets/cursors/cursor-default-violet.svg?v=e3104c7f5bdf") 0 0, default;
-  --cursor-default-en: url("../assets/cursors/cursor-default-violet.svg?v=e3104c7f5bdf") 0 0, default;
-  --cursor-link-ru: url("../assets/cursors/cursor-pointer-blue.svg?v=29183bd49f47") 2 0, pointer;
-  --cursor-link-en: url("../assets/cursors/cursor-pointer-blue.svg?v=29183bd49f47") 2 0, pointer;
-  --cursor-email-ru: url("../assets/cursors/cursor-mail.svg?v=b7e8d8667ecb") 4 3, pointer;
-  --cursor-email-en: url("../assets/cursors/cursor-mail.svg?v=b7e8d8667ecb") 4 3, pointer;
-  --cursor-avatar-ru: url("../assets/cursors/cursor-avatar-doge.svg?v=c57833af0c0d") 4 3, pointer;
-  --cursor-avatar-en: url("../assets/cursors/cursor-avatar-doge.svg?v=c57833af0c0d") 4 3, pointer;
-  --cursor-logo-ru: url("../assets/cursors/cursor-pointer-blue-1.svg?v=d2dc1d5dcc5a") 2 0, pointer;
-  --cursor-logo-en: url("../assets/cursors/cursor-pointer-blue-1.svg?v=d2dc1d5dcc5a") 2 0, pointer;
-  --cursor-zoom: url("../assets/cursors/cursor-zoom-in.svg?v=78fa629405ae") 13 13, zoom-in;
-  --cursor-close: url("../assets/cursors/cursor-close-modal.svg?v=973cd34eac9e") 3 2, pointer;
-  --cursor-text: url("../assets/cursors/cursor-text.svg?v=ef2ebebab6c4") 12 15, text;
+  --cursor-default-ru: url("../assets/cursors/cursor-default-violet.svg?v=949fb9f09499") 0 0, default;
+  --cursor-default-en: url("../assets/cursors/cursor-default-violet.svg?v=949fb9f09499") 0 0, default;
+  --cursor-link-ru: url("../assets/cursors/cursor-pointer-blue.svg?v=dc9475a3e57b") 0 0, pointer;
+  --cursor-link-en: url("../assets/cursors/cursor-pointer-blue.svg?v=dc9475a3e57b") 0 0, pointer;
+  --cursor-email-ru: url("../assets/cursors/cursor-mail.svg?v=f1d88cdabca0") 2 1, pointer;
+  --cursor-email-en: url("../assets/cursors/cursor-mail.svg?v=f1d88cdabca0") 2 1, pointer;
+  --cursor-avatar-ru: url("../assets/cursors/cursor-avatar-doge.svg?v=a11af56ca017") 2 1, pointer;
+  --cursor-avatar-en: url("../assets/cursors/cursor-avatar-doge.svg?v=a11af56ca017") 2 1, pointer;
+  --cursor-logo-ru: url("../assets/cursors/cursor-pointer-blue-1.svg?v=7fd3b159f921") 0 0, pointer;
+  --cursor-logo-en: url("../assets/cursors/cursor-pointer-blue-1.svg?v=7fd3b159f921") 0 0, pointer;
+  --cursor-zoom: url("../assets/cursors/cursor-zoom-in.svg?v=9a46163ecf32") 12 11, zoom-in;
+  --cursor-close: url("../assets/cursors/cursor-close-modal.svg?v=28bbf2d57229") 1 0, pointer;
+  --cursor-text: url("../assets/cursors/cursor-text.svg?v=0f3068aa3ba2") 12 13, text;
   --cursor-default: var(--cursor-default-ru);
   --cursor-link: var(--cursor-link-ru);
   --cursor-email: var(--cursor-email-ru);
@@ -949,6 +952,62 @@ html[lang="en"] {
   --cursor-email: var(--cursor-email-en);
   --cursor-avatar: var(--cursor-avatar-en);
   --cursor-logo: var(--cursor-logo-en);
+}
+@supports (cursor: image-set(url("../assets/cursors/cursor-default-violet@2x.png") 2x) 0 0, default) {
+  :root {
+    --cursor-default-ru: image-set(
+      url("../assets/cursors/cursor-default-violet.svg?v=949fb9f09499") 1x,
+      url("../assets/cursors/cursor-default-violet@2x.png?v=949fb9f09499") 2x
+    ) 0 0, default;
+    --cursor-default-en: image-set(
+      url("../assets/cursors/cursor-default-violet.svg?v=949fb9f09499") 1x,
+      url("../assets/cursors/cursor-default-violet@2x.png?v=949fb9f09499") 2x
+    ) 0 0, default;
+    --cursor-link-ru: image-set(
+      url("../assets/cursors/cursor-pointer-blue.svg?v=dc9475a3e57b") 1x,
+      url("../assets/cursors/cursor-pointer-blue@2x.png?v=dc9475a3e57b") 2x
+    ) 0 0, pointer;
+    --cursor-link-en: image-set(
+      url("../assets/cursors/cursor-pointer-blue.svg?v=dc9475a3e57b") 1x,
+      url("../assets/cursors/cursor-pointer-blue@2x.png?v=dc9475a3e57b") 2x
+    ) 0 0, pointer;
+    --cursor-email-ru: image-set(
+      url("../assets/cursors/cursor-mail.svg?v=f1d88cdabca0") 1x,
+      url("../assets/cursors/cursor-mail@2x.png?v=f1d88cdabca0") 2x
+    ) 2 1, pointer;
+    --cursor-email-en: image-set(
+      url("../assets/cursors/cursor-mail.svg?v=f1d88cdabca0") 1x,
+      url("../assets/cursors/cursor-mail@2x.png?v=f1d88cdabca0") 2x
+    ) 2 1, pointer;
+    --cursor-avatar-ru: image-set(
+      url("../assets/cursors/cursor-avatar-doge.svg?v=a11af56ca017") 1x,
+      url("../assets/cursors/cursor-avatar-doge@2x.png?v=a11af56ca017") 2x
+    ) 2 1, pointer;
+    --cursor-avatar-en: image-set(
+      url("../assets/cursors/cursor-avatar-doge.svg?v=a11af56ca017") 1x,
+      url("../assets/cursors/cursor-avatar-doge@2x.png?v=a11af56ca017") 2x
+    ) 2 1, pointer;
+    --cursor-logo-ru: image-set(
+      url("../assets/cursors/cursor-pointer-blue-1.svg?v=7fd3b159f921") 1x,
+      url("../assets/cursors/cursor-pointer-blue-1@2x.png?v=7fd3b159f921") 2x
+    ) 0 0, pointer;
+    --cursor-logo-en: image-set(
+      url("../assets/cursors/cursor-pointer-blue-1.svg?v=7fd3b159f921") 1x,
+      url("../assets/cursors/cursor-pointer-blue-1@2x.png?v=7fd3b159f921") 2x
+    ) 0 0, pointer;
+    --cursor-zoom: image-set(
+      url("../assets/cursors/cursor-zoom-in.svg?v=9a46163ecf32") 1x,
+      url("../assets/cursors/cursor-zoom-in@2x.png?v=9a46163ecf32") 2x
+    ) 12 11, zoom-in;
+    --cursor-close: image-set(
+      url("../assets/cursors/cursor-close-modal.svg?v=28bbf2d57229") 1x,
+      url("../assets/cursors/cursor-close-modal@2x.png?v=28bbf2d57229") 2x
+    ) 1 0, pointer;
+    --cursor-text: image-set(
+      url("../assets/cursors/cursor-text.svg?v=0f3068aa3ba2") 1x,
+      url("../assets/cursors/cursor-text@2x.png?v=0f3068aa3ba2") 2x
+    ) 12 13, text;
+  }
 }
 
 /* ПУЗЫРИ КУРСОРОВ — подписи, которые следуют за курсором. */
