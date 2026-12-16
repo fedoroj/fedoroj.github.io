@@ -2607,6 +2607,12 @@ html { cursor: var(--cursor-default); }
 #contacts a[href^="mailto:" i] {
   --cursor-link: var(--cursor-email);
 }
+/* Обёртки переключателей темы и языка: курсор не должен слетать на паддингах
+   и скруглённых углах вокруг кнопок. */
+.fixed-theme,
+.fixed-lang {
+  cursor: var(--cursor-link);
+}
 
 /* Курсор закрытия на свободном фоне окна; содержимое остаётся интерактивным.
    Нативный скроллбар не изменяем. Прозрачный промежуток самого dialog тоже закрывается. */
@@ -2652,7 +2658,7 @@ a[data-fancybox] :where(*) {
   inset: auto;
   left: 0;
   top: 0;
-  z-index: 2147483002;
+  z-index: 2147483647;
   display: none;
   width: max-content;
   height: auto;

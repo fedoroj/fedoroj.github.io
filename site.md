@@ -35,7 +35,8 @@
 | email | Копировать<br>почту | Copy email |
 | avatar | Ну да, не<br>3D голова | Watch video |
 | theme | Сменить тему | Change theme |
-| lang | Switch to English | Переключить на Русский |
+| lang | Switch to English | Переключить<br>на Русский |
+| top | Наверх | To the top |
 
 ## Навигация
 

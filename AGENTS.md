@@ -44,7 +44,7 @@ js/
                         custom context menu, outline-button glow
   theme.js              theme by local time (runs before paint)
   page-enter.js         page entrance
-  hover-hue.js          red link hover hue animation (on by default)
+  hover-hue.js          green link hover hue animation (on by default)
   cursor-bubble.js      mouse-follower bubble labels for the custom cursors
   page-dots.js          background dot grid on canvas
   telegram-particles.js dust on the Telegram button
@@ -443,7 +443,7 @@ These decisions were made deliberately; do not roll them back:
   from CSS by hand: they are recalculated on every build.
 - **The nav logo** is a `<span class="nav-mark">` masked by
   `assets/logos/sf-logo.svg` and filled with `currentColor`, so it follows the
-  theme colour and the red hover; there is no `invert()` for the dark theme.
+  theme colour and the green hover; there is no `invert()` for the dark theme.
   Do not turn it back into an `<img>`: a bitmap/SVG image cannot be tinted by
   the hue animation. Hovering it starts the link hue, like a link.
 - **The display font is named `"Lebowski by Pragmatica"`** in the `@font-face`
@@ -489,8 +489,11 @@ These decisions were made deliberately; do not roll them back:
   «Watch video». The theme switch and language buttons reuse the link colour
   and cursor but get their own labels: `theme` «Сменить тему/Change theme»,
   `lang` — the label in the *other* language: on RU «Switch to English», on EN
-  «Переключить на Русский» (in `site.md` the cells follow the same RU/EN
-  columns). States without a label (close, text, zoom) hide it. Geometry
+  «Переключить / на Русский» on two lines (in `site.md` the cells follow the
+  same RU/EN columns), `top` for `#backToTop` «Наверх/To the top» (also reuses
+  the link colour). States without a label (close, text, zoom) hide it. The
+  `.fixed-theme` / `.fixed-lang` wrappers also carry `cursor: var(--cursor-link)`
+  so the blue hand does not slip on the padding around the buttons. Geometry
   from the Figma file: bubble left = pointer + 20 px, top = pointer + 24 px
   (no gap under the 24×24 cursor frame); near the right/bottom viewport edge it
   flips left/up with an 8 px margin and mirrors the corner radii
@@ -506,7 +509,11 @@ These decisions were made deliberately; do not roll them back:
   the same frame) and `pointermove` (state changes) without rounding or
   easing; `data-flip` is only written when it changes. The bubble must follow
   the cursor with no inertia or lag. The layer is a manual `popover` so it is visible above
-  the case dialog and Fancybox; it is `pointer-events: none`. Static case pages
+  the case dialog and Fancybox; it is `pointer-events: none`. Top-layer order
+  is not `z-index`: any later popover/dialog paints above the bubble, so
+  `raiseBubble` re-opens the popover after other layers open (a `toggle`
+  listener for popovers and a `MutationObserver` on `open` for dialogs;
+  `window.raiseCursorBubble` is exposed too). Static case pages
   embed their labels in `<script type="application/json"
   id="cursorLabelsData">` (written by `scripts/build_cases.mjs`), the home page
   receives them from `cases.js`. Hide it for touch pointers.
@@ -529,19 +536,21 @@ These decisions were made deliberately; do not roll them back:
   pill in the web 2.0 spirit — neutral grey body (same in both themes),
   cylindrical side shading, a glass highlight on top, a 1 px dark border and
   inner light/shade only (no outer shadow). Hover brightens the metal
-  (neutral 70–80) instead of turning red; the track stays transparent.
+  (neutral 70–80); the track stays transparent.
   Firefox gets a flat neutral `scrollbar-color`. The case-dialog scrollbar
-  keeps its own thin blue style.
+  keeps its own thin blue style and turns green (`--palette-lime-40`) on hover.
 - **Link hover hue** (`js/hover-hue.js`): while the pointer stays on a link
   (`a:not([data-fancybox])`), `--hover-hue` advances 0.12deg per frame and the
-  red hover colour moves around the HSL wheel; on leave the counter resets to
-  the red of `--palette-red-base` (1.36deg 77.19% 55.29%). The block
+  green hover colour moves around the HSL wheel; on leave the counter resets to
+  the green of `--palette-lime-40` (`hsl(100deg 100% 40%)`). The block
   `html.hover-hue` in `variables.css` derives `--color-accent-hover` and the
-  article link hover from that hue, while the scrollbar and the toast error
-  stay red. Besides links, the nav logo, the theme switch and the language
-  buttons start the loop (they share the red text hover); `.btn` links do not:
-  they have their own hover. Under `prefers-reduced-motion` the class is not
-  added at all, so the hover stays red. The same
+  article link hover from that hue with 100% saturation and 40% lightness,
+  while the case-dialog scrollbar hover stays static green and the toast error
+  stays red (`--palette-red-base`). Besides links, the nav logo, the theme
+  switch and the language buttons start the loop (they share the green text
+  hover); `.btn` links do not: they have their own hover. Under
+  `prefers-reduced-motion` the class is not added at all, so the hover stays
+  green. The same
   script animates the `::selection` background: while text is
   selected it starts at the lime of `--palette-green-lime`, derives H/S/L from
   that token and advances 0.12deg per frame, setting
@@ -1000,8 +1009,8 @@ touching JS if you keep the `site.md` structure and folder layout.
 - `python3 scripts/check_site.py` and `python3 build_index.py` — no diff
   (except `sitemap.xml`, which CI forgives).
 - A case page opens at `/cases/<slug>/`, shows the OG image in a preview and
-  has exactly one `h1`; a link hover moves through hues and fades back to red;
-  the scrollbar hover stays red.
+  has exactly one `h1`; a link hover moves through hues and fades back to
+  green `hsl(100 100% 40%)`; the scrollbar hover stays green.
 
 ## 18. Traps we have already hit
 
@@ -1024,7 +1033,8 @@ touching JS if you keep the `site.md` structure and folder layout.
 | Outline glow spills outside the button | unmasked pseudo-element | keep the 1 px `mask-composite: exclude` ring |
 | Menu border glow is missing | scroll `overflow` clips the ring (the popover UA style adds it) | shell `overflow: visible`, scroll in `.context-menu__scroll` |
 | Works heading peeks into the hero | `@layer` made `section { padding }` beat `#works { padding-top }` | stylesheets stay unlayered; see 3.2.1 |
-| Link hover hue does not move | the old `?hover=hue` flag or a `.btn` link | links only; the flag is gone |
+| Link hover hue does not move | the old `?hover=hue` flag or a `.btn` link | links only; the flag is gone; start hue 100 |
+| Cursor bubble hides under the context menu / dialog | both are in top layer; later shown wins, `z-index` is ignored | `raiseBubble` re-opens the bubble after `toggle` / dialog `open` |
 | Cursor bubble sits under the case dialog | fixed layer outside the top layer | keep the bubble a manual `popover` with `pointer-events: none` |
 | Cursor bubble offset from the icon | SVG export render bounds shift the 24×24 frame; old hotspots were wrong | hotspot = frame origin: default 0 0, link/logo 2 0, email/avatar 4 3, close 3 2, text 12 15, zoom 13 13 |
 | Selected works heading has no text cursor and dots do not dim | it is a `.section-label` div, not an `h2` | keep `.section-label` in the text-target lists |

@@ -14,11 +14,12 @@
     email: { ru: 'Копировать\nпочту', en: 'Copy email' },
     avatar: { ru: 'Ну да, не\n3D голова', en: 'Watch video' },
     theme: { ru: 'Сменить тему', en: 'Change theme' },
-    lang: { ru: 'Switch to English', en: 'Переключить на Русский' }
+    lang: { ru: 'Switch to English', en: 'Переключить\nна Русский' },
+    top: { ru: 'Наверх', en: 'To the top' }
   };
   const STATES = ['default', 'link', 'logo', 'email', 'avatar', 'close', 'text', 'zoom'];
   // Псевдосостояния для подписи: цвет и курсор те же, что у link.
-  const STYLE_STATE = { theme: 'link', lang: 'link' };
+  const STYLE_STATE = { theme: 'link', lang: 'link', top: 'link' };
   // Геометрия из макета: пузырь +20px от левого края кадра курсора 24×24 и
   // вплотную под ним (без вертикального зазора).
   const LEFT_OFFSET = 20;
@@ -102,8 +103,9 @@
   }
   function stateOf(target) {
     if (!target) return null;
-    if (target.closest('#themeBtn')) return 'theme';
-    if (target.closest('.lang-btn')) return 'lang';
+    if (target.closest('#themeBtn, .fixed-theme')) return 'theme';
+    if (target.closest('.lang-btn, .fixed-lang')) return 'lang';
+    if (target.closest('#backToTop')) return 'top';
     const cursor = getComputedStyle(target).cursor || '';
     const match = /url\(\s*["']?([^"')]+)["']?\s*\)/.exec(cursor);
     if (!match) return null;
@@ -145,6 +147,28 @@
     if (supportsPopover) {
       try { if (bubble.matches(':popover-open')) bubble.hidePopover(); } catch (error) {}
     }
+  }
+
+  // Любой другой элемент top layer (меню, диалог) показывается позже пузыря
+  // и оказывается выше него, несмотря на z-index. Переоткрываем popover,
+  // чтобы пузырь снова стал последним в top layer и был поверх меню.
+  function raiseBubble() {
+    if (!visible || !supportsPopover) return;
+    try {
+      if (bubble.matches(':popover-open')) bubble.hidePopover();
+      bubble.showPopover();
+    } catch (error) {}
+  }
+  window.raiseCursorBubble = raiseBubble;
+
+  document.addEventListener('toggle', event => {
+    if (event.target === bubble) return;
+    queueMicrotask(raiseBubble);
+  }, true);
+  if (supportsPopover) {
+    new MutationObserver(() => {
+      if (visible) queueMicrotask(raiseBubble);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['open'], subtree: true });
   }
 
   function measure() {

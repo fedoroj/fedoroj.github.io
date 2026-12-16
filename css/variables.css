@@ -210,7 +210,7 @@
   /* Точные прежние акценты и прозрачные варианты кнопок. */
   --palette-blue-hover: hsl(220deg 100% 50%);
   --palette-red-base: hsl(1.36deg 77.19% 55.29%);
-  --palette-red-bright: hsl(0deg 100% 50%);
+  --palette-lime-40: hsl(100deg 100% 40%);
   --palette-green-lime: hsl(100deg 100% 50%);
   --palette-blue-alpha-6: hsl(215deg 100% 50% / 0.06);
   --palette-blue-alpha-12: hsl(215deg 100% 50% / 0.12);
@@ -276,12 +276,12 @@
   --color-status-available: var(--palette-green-45);
   --status-dot-size: 6px;
   --duration-status-pulse: 2.6s; /* Мигание статуса от видимого до прозрачного и обратно: полный цикл */
-  --color-accent-hover: var(--palette-red-base);
+  --color-accent-hover: var(--palette-lime-40);
   --color-focus-ring: var(--color-text-primary);
   --color-selection-background: var(--palette-green-lime);
   --color-selection-text: var(--palette-black-100);
   --color-scrollbar: var(--palette-blue-50);
-  --color-scrollbar-hover: var(--palette-red-bright);
+  --color-scrollbar-hover: var(--palette-lime-40);
   --color-shadow-video: var(--palette-black-30);
 
   /* ТИПОГРАФИКА */
@@ -463,7 +463,7 @@
   --color-case-sheet-handle: var(--palette-black-25);
   --case-modal-scrollbar-width: 4px; /* Вертикальная и горизонтальная полосы в кейсах на десктопе; внешняя — 8px */
   --color-case-modal-scrollbar: var(--palette-neutral-55); /* Средний серый, между neutral-50 и neutral-60 */
-  --color-case-modal-scrollbar-hover: var(--color-scrollbar-hover); /* Общий красный hover */
+  --color-case-modal-scrollbar-hover: var(--color-scrollbar-hover); /* Общий зелёный hover */
   --color-case-sheet-backdrop: var(--palette-black-60); /* Затемнение сайта под панелью */
   --case-modal-width: 1000px; /* Максимальная ширина поверхности модального окна кейса */
   --case-modal-gutter: calc(var(--space-16) + var(--space-6)); /* 88px по краям: место для внешнего крестика и правой навигации */
@@ -480,14 +480,14 @@
   ); /* Сохраняем пропорции SVG */
 }
 
-/* Красный ховер ссылок плавно меняет оттенок (js/hover-hue.js).
-   Оттенок и насыщенность повторяют --palette-red-base. Скроллбар и ошибка
+/* Зелёный ховер ссылок плавно меняет оттенок (js/hover-hue.js).
+   Старт — hsl(100 100% 40%), как у --palette-lime-40. Скроллбар и ошибка
    тоста остаются прежними: они не часть ховера. */
 html.hover-hue {
-  --color-accent-hover: hsl(var(--hover-hue, 1.36deg) 77.19% 55.29%);
-  --article-link-hover-color: hsl(var(--hover-hue, 1.36deg) 77.19% 55.29%);
-  --article-link-underline-hover-color: hsl(var(--hover-hue, 1.36deg) 77.19% 55.29%);
-  --color-scrollbar-hover: var(--palette-red-bright);
+  --color-accent-hover: hsl(var(--hover-hue, 100deg) 100% 40%);
+  --article-link-hover-color: hsl(var(--hover-hue, 100deg) 100% 40%);
+  --article-link-underline-hover-color: hsl(var(--hover-hue, 100deg) 100% 40%);
+  --color-scrollbar-hover: var(--palette-lime-40);
   --toast-error: var(--palette-red-base);
 }
 
@@ -796,8 +796,8 @@ html.hover-hue {
   --article-link-underline-color: var(--palette-blue-alpha-40); /* Подчёркивание */
   --article-link-underline-offset: var(--space-1); /* Отступ подчёркивания от текста только в кейсах */
   --article-link-underline-width: auto; /* Толщина линии только в кейсах: auto сохраняет выбор браузера; можно поставить, например, 1px */
-  --article-link-hover-color: var(--palette-red-base); /* Текст при наведении / нажатии на сенсорном экране */
-  --article-link-underline-hover-color: var(--palette-red-base); /* Подчёркивание при наведении / нажатии */
+  --article-link-hover-color: var(--palette-lime-40); /* Текст при наведении / нажатии на сенсорном экране */
+  --article-link-underline-hover-color: var(--palette-lime-40); /* Подчёркивание при наведении / нажатии */
 }
 [data-theme="dark"] {
   --article-link-color: var(--palette-blue-60);
@@ -915,7 +915,7 @@ html.hover-hue {
   ); /* Контрастный текст на белой плашке */
   --toast-shadow: var(--shadow-case); /* Та же тень, что у модалки кейса */
   --toast-success: var(--color-status-available);
-  --toast-error: var(--color-accent-hover);
+  --toast-error: var(--palette-red-base);
 }
 
 /* КУРСОРЫ
