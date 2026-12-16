@@ -179,6 +179,17 @@ function renderMarkdown(markdown, sourcePath, lang, mdToPage) {
 
 const cssFiles = ['reset.css', 'variables.css', 'base.css', 'main.css', 'case.css'];
 
+// Подписи курсоров для статической страницы: берём язык этой страницы,
+// скрипт пузыря печатает их и на RU-, и на EN-странице.
+const cursorLabelsJson = page => {
+  const labels = {};
+  for (const [state, value] of Object.entries(page.cursorLabels || {})) {
+    const text = value[page.lang] || value.ru || '';
+    if (text) labels[state] = { ru: text, en: text };
+  }
+  return JSON.stringify(labels).replace(/</g, '\\u003c');
+};
+
 const pageHtml = (data, page) => {
   const { lang, article, canonical, alternates, ogImage, siteUrl } = page;
   // Глубина папки: cases/<slug>/ — 2, cases/<slug>/en/ — 3.
@@ -263,6 +274,8 @@ ${article}
       </div>
       <div class="case-page__contacts">${contacts}</div>
     </footer>
+    <script type="application/json" id="cursorLabelsData">${cursorLabelsJson(page)}</script>
+    <script src="${root}js/cursor-bubble.js?v=${hash('js/cursor-bubble.js')}"></script>
     <script src="${root}js/hover-hue.js?v=${hash('js/hover-hue.js')}"></script>
   </body>
 </html>
@@ -296,6 +309,12 @@ async function main() {
   const navRows = tableWith(siteSections.get('Навигация') || [], 'Якорь')?.rows || [];
   const worksLabel = navRows.find(row => row[2] === '#works');
   const back = { ru: `← ${worksLabel?.[0] || 'Работы'}`, en: `← ${worksLabel?.[1] || 'Works'}` };
+  const cursorRows = tableWith(siteSections.get('Подписи курсоров') || [], 'Состояние')?.rows || [];
+  const cursorLabels = {};
+  for (const row of cursorRows) {
+    if (!row[0]) continue;
+    cursorLabels[row[0]] = { ru: row[1] || '', en: row[2] || row[1] || '' };
+  }
 
   const items = casesFromSite(site).map(caseData);
 
@@ -321,7 +340,7 @@ async function main() {
     const alternates = [{ lang: 'ru', href: ruUrl }];
     if (enUrl) alternates.push({ lang: 'en', href: enUrl });
 
-    const context = { hero, role, footer, contacts, back, siteUrl };
+    const context = { hero, role, footer, contacts, back, siteUrl, cursorLabels };
     pages.push({
       lang: 'ru', dir: `cases/${item.slug}`, source: item.urlRu,
       article: renderMarkdown(ruSource, item.urlRu, 'ru', mdToPage),

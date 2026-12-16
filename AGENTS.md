@@ -45,6 +45,7 @@ js/
   theme.js              theme by local time (runs before paint)
   page-enter.js         page entrance
   hover-hue.js          red link hover hue animation (on by default)
+  cursor-bubble.js      mouse-follower bubble labels for the custom cursors
   page-dots.js          background dot grid on canvas
   telegram-particles.js dust on the Telegram button
   action-sounds.js      three sounds for the hero buttons
@@ -167,8 +168,9 @@ changed.
 
 Required `site.md` keys:
 
-- `## Настройки вкладки` (tab settings), `## Курсоры` (cursors),
-  `## Навигация` (navigation)
+- `## Настройки вкладки` (tab settings), `## Курсоры` (cursor files),
+  `## Подписи курсоров` (RU/EN bubble labels per cursor state), `## Навигация`
+  (navigation)
 - `## Главный заголовок` (hero; fields `Имя`, `Подзаголовок`), `## Аватарка`,
   `## Описание`, `## Статус`, `## Кнопки` (rows `Telegram` and `CV` are
   required), `## Окно кейса`
@@ -462,11 +464,39 @@ These decisions were made deliberately; do not roll them back:
   `chevron-up-13`, `chevron-up-20` and `chevron-down-20` are not used. The same
   single-chevron flip (at every breakpoint) is used by `.disclosure-toggle`
   ("Раскрыть / Свернуть инструменты").
-- **Custom cursors** live in `site.md` → `## Курсоры` (RU/EN file per state)
-  and become `--cursor-*` variables via `cases.js`. The desktop logo uses the
-  SF pointer; every `a[data-fancybox]` uses `cursor-zoom-in`, while the
-  Fancybox viewer keeps its own native cursor. Do not hardcode cursor URLs in
-  CSS or JS.
+- **Custom cursors** live in `site.md` → `## Курсоры` and become `--cursor-*`
+  variables via `cases.js`; `variables.css` repeats the same defaults for the
+  static case pages. The SVG files are **label-free** (one file per state, same
+  for RU/EN): default = `cursor-default-violet.svg`, link =
+  `cursor-pointer-blue.svg`, logo = `cursor-pointer-blue-1.svg` (green hand),
+  email = `cursor-mail.svg`, avatar = `cursor-avatar-doge.svg`, close =
+  `cursor-close-modal.svg`, text = `cursor-text.svg`, zoom =
+  `cursor-zoom-in.svg`. New exports have shadow padding, so every hotspot is
+  shifted to the 24×24 icon frame origin (`cursorSettings` in `cases.js` and
+  `variables.css`): default/link/email/avatar/logo/close = `4 3`, text =
+  `12 15`, zoom = `13 13`. If the two tables drift, the icon no longer sits
+  under the pointer. The desktop logo uses the logo pointer; every
+  `a[data-fancybox]` uses `cursor-zoom-in`, while Fancybox keeps its native
+  cursor. Do not hardcode cursor URLs in CSS or JS.
+- **Cursor bubble** (`js/cursor-bubble.js`, `site.md` → `## Подписи курсоров`):
+  a mouse-follower label with no inertia. The state is read from the hovered
+  element's computed `cursor` URL (filename → CSS variable `--cursor-*`), so it
+  follows the same rules as the CSS cursors. Labels: default purple «Вы/You»,
+  link blue «Перейти/Go», logo green «С.Ф./S.F.», email white
+  «Копировать / почту» / «Copy email», avatar yellow «Ну да, не / 3D голова» /
+  «Watch video». States without a label (close, text, zoom) hide it. Geometry
+  from the Figma file: bubble left = pointer + 20 px, top = pointer + 24 px
+  (no gap under the 24×24 cursor frame); near the right/bottom viewport edge it
+  flips left/up with an 8 px margin. Styles in `main.css`: Golos Text 13/16,
+  padding 6×8, radii 2/16/16/12, 1 px inset stroke, drop shadow `0 4 8` at 25%
+  of the fill; text shadow only on purple/blue/green. Typing is like skopin.io:
+  `clip-path` steps per character, 20 ms per character, 60 ms between lines,
+  restarted only when the state or language changes; under reduced motion the
+  text is shown at once. The layer is a manual `popover` so it is visible above
+  the case dialog and Fancybox; it is `pointer-events: none`. Static case pages
+  embed their labels in `<script type="application/json"
+  id="cursorLabelsData">` (written by `scripts/build_cases.mjs`), the home page
+  receives them from `cases.js`. Hide it for touch pointers.
 - **The toast check icon is embedded in CSS as a data URI** (source:
   `assets/icons/check-fill-20.svg`). On the first toast the mask must not be a
   separate request that arrives after the text. This is the same rule as the
@@ -882,7 +912,8 @@ Order matters: if you reorder the scripts, some content will not appear.
    outline-button glow. `js/theme.js` sits at the start of `<body>` to avoid a
    flash. `js/page-dots.js` — the background grid,
    `js/action-sounds.js` — three hero button sounds,
-   `js/hover-hue.js` — the link hover hue.
+   `js/hover-hue.js` — the link hover hue,
+   `js/cursor-bubble.js` — the cursor bubble labels.
 8. `build_index.py` — CSS/JS/font versions, Open Graph, `lastmod` in the
    sitemap, video manifest and posters. `scripts/check_site.py` — the checks CI
    repeats.
@@ -933,6 +964,8 @@ touching JS if you keep the `site.md` structure and folder layout.
 | Menu, language, theme, about video | `js/main.js`, `js/theme.js` |
 | Context menu, outline glow, header states | `js/main.js`, `css/main.css`, `css/layout.css` |
 | Context menu labels | `site.md` → `## Контекстное меню` |
+| Cursor files and bubble labels | `site.md` → `## Курсоры`, `## Подписи курсоров` |
+| Cursor bubble logic and styles | `js/cursor-bubble.js`, `css/main.css`, `css/variables.css` |
 | Soft avatar edge | `assets/images/avatar-feather-*.svg`, `css/main.css` |
 | Background dot grid | `js/page-dots.js` |
 | Resource versions, OG, sitemap, manifest | `build_index.py` |
@@ -979,6 +1012,8 @@ touching JS if you keep the `site.md` structure and folder layout.
 | Menu border glow is missing | scroll `overflow` clips the ring (the popover UA style adds it) | shell `overflow: visible`, scroll in `.context-menu__scroll` |
 | Works heading peeks into the hero | `@layer` made `section { padding }` beat `#works { padding-top }` | stylesheets stay unlayered; see 3.2.1 |
 | Link hover hue does not move | the old `?hover=hue` flag or a `.btn` link | links only; the flag is gone |
+| Cursor bubble sits under the case dialog | fixed layer outside the top layer | keep the bubble a manual `popover` with `pointer-events: none` |
+| Cursor bubble in the wrong place near the icon | new SVG shadow padding and old hotspots | hotspot = frame origin: 4 3 for actions, 12 15 text, 13 13 zoom |
 | Selected works heading has no text cursor and dots do not dim | it is a `.section-label` div, not an `h2` | keep `.section-label` in the text-target lists |
 | Dialog closes without animation | direct `dialog.close()` | only `closeCaseDialog()` |
 | `backdrop-filter` does not work in Safari | missing prefix | duplicate `-webkit-backdrop-filter` |

@@ -16,14 +16,24 @@
 
 | Состояние | Русский | English |
 | --- | --- | --- |
-| default | assets/cursors/cursor-default-ru.svg?v=92b6601f9e75 | assets/cursors/cursor-default-eng.svg?v=cd104334dd6b |
-| link | assets/cursors/cursor-pointer-ru.svg?v=7fd69b31583b | assets/cursors/cursor-pointer-eng.svg?v=203fd967efcd |
-| logo | assets/cursors/cursor-pointer-sf-ru.svg?v=ff806eee0f23 | assets/cursors/cursor-pointer-sf-eng.svg?v=25bc678b13c8 |
-| zoom | assets/cursors/cursor-zoom-in.svg?v=81e2855054c3 | |
-| email | assets/cursors/cursor-mail-ru.svg?v=987fda16ba5b | assets/cursors/cursor-mail-eng.svg?v=db7d6f950990 |
-| avatar | assets/cursors/cursor-avatar-ru.svg?v=86e40f8dacfc | assets/cursors/cursor-avatar-eng.svg?v=d084b209254d |
-| close | assets/cursors/cursor-close-modal.svg?v=3154ad4d7f82 | |
-| text | assets/cursors/cursor-text.svg?v=ed12d94f6f3e | |
+| default | assets/cursors/cursor-default-violet.svg?v=e3104c7f5bdf | |
+| link | assets/cursors/cursor-pointer-blue.svg?v=29183bd49f47 | |
+| logo | assets/cursors/cursor-pointer-blue-1.svg?v=d2dc1d5dcc5a | |
+| zoom | assets/cursors/cursor-zoom-in.svg?v=78fa629405ae | |
+| email | assets/cursors/cursor-mail.svg?v=b7e8d8667ecb | |
+| avatar | assets/cursors/cursor-avatar-doge.svg?v=c57833af0c0d | |
+| close | assets/cursors/cursor-close-modal.svg?v=973cd34eac9e | |
+| text | assets/cursors/cursor-text.svg?v=ef2ebebab6c4 | |
+
+## Подписи курсоров
+
+| Состояние | Русский | English |
+| --- | --- | --- |
+| default | Вы | You |
+| link | Перейти | Go |
+| logo | С.Ф. | S.F. |
+| email | Копировать<br>почту | Copy email |
+| avatar | Ну да, не<br>3D голова | Watch video |
 
 ## Навигация
 

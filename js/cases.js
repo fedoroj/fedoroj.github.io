@@ -296,11 +296,13 @@
   const localizedUrl = (ru, en) => pair(url(ru), url(en || ru));
   function links(rows) { return rows.map(([ru, en, href, hrefEn]) => ({ label: pair(ru, en), href: localizedUrl(href, hrefEn) })); }
   // Пути CMS переопределяют только языковые значения; переключение — через html[lang].
+  // Hotspots под новые SVG: кадр иконки 24×24 начинается с (4,3), поэтому
+  // точка клика сдвинута на поле тени — иконка стоит ровно под курсором.
   const cursorSettings = {
-    default: [0, 0, 'default'], link: [0, 0, 'pointer'],
-    email: [0, 0, 'pointer'], avatar: [0, 0, 'pointer'],
-    logo: [4, 4, 'pointer'], zoom: [13, 13, 'zoom-in'],
-    close: [0, 0, 'pointer'], text: [12, 14, 'text']
+    default: [4, 3, 'default'], link: [4, 3, 'pointer'],
+    email: [4, 3, 'pointer'], avatar: [4, 3, 'pointer'],
+    logo: [4, 3, 'pointer'], zoom: [13, 13, 'zoom-in'],
+    close: [4, 3, 'pointer'], text: [12, 15, 'text']
   };
   function cursorValues(section) {
     const settings = section['Курсоры'] ? Object.fromEntries(rows(section, 'Курсоры').map(([key, ru, en]) => [key, { ru, en: en || ru }])) : {};
@@ -410,8 +412,9 @@
     const favicon = tabSettings.Favicon ? url(tabSettings.Favicon.ru, base, true) : null;
     const toastLabels = s['Уведомления'] ? fields(s, 'Уведомления', []) : {};
     const contextMenuLabels = s['Контекстное меню'] ? fields(s, 'Контекстное меню', []) : {};
+    const cursorLabels = s['Подписи курсоров'] ? fields(s, 'Подписи курсоров', []) : {};
     const loadingLabels = s['Состояния контента'] ? fields(s, 'Состояния контента', []) : {};
-    return { cursors: cursorValues(s), tabSettings, favicon, toastLabels, contextMenuLabels, loadingLabels, nav, hero, avatar, avatarMedia: url(media['Превью'] || media.GIF, base, true), avatarType: mediaType(media['Превью'] || media.GIF, media['Тип превью'] || 'auto'), avatarPoster: media['Постер'] ? url(media['Постер'], base, true) : null, video: url(media['Видео'], base, true),
+    return { cursors: cursorValues(s), tabSettings, favicon, toastLabels, contextMenuLabels, cursorLabels, loadingLabels, nav, hero, avatar, avatarMedia: url(media['Превью'] || media.GIF, base, true), avatarType: mediaType(media['Превью'] || media.GIF, media['Тип превью'] || 'auto'), avatarPoster: media['Постер'] ? url(media['Постер'], base, true) : null, video: url(media['Видео'], base, true),
       description, state, caseCloseLabel, buttons, works, cards, archive, archiveCards, gallery, artifacts, about, aboutPhoto, aboutSummary, aboutExperience, aboutTools, aboutIntro, publications, publicationItems, contacts, contactLinks, footer };
   }
   // В DOM живёт только версия текущего брейкпоинта: второй файл не грузим.
@@ -780,6 +783,7 @@
     ContentState.configure(data.loadingLabels);
     configureToast(data.toastLabels);
     if (window.configureContextMenu) window.configureContextMenu(data.contextMenuLabels);
+    if (window.configureCursorLabels) window.configureCursorLabels(data.cursorLabels);
     if (data.tabSettings.Title) translated(document.querySelector('title'), data.tabSettings.Title);
     if (data.favicon) document.getElementById('siteFavicon').href = data.favicon;
     const text = (selector, value) => translated(document.querySelector(selector), value);

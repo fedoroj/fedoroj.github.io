@@ -195,6 +195,18 @@
 
   --palette-green-45: hsl(142deg 71% 45%);
 
+  /* Цвета пузырей-подписей курсора (макет cursors for site portfolio). */
+  --palette-purple-64: hsl(266.09deg 100% 63.92%);
+  --palette-purple-51: hsl(266.12deg 59.04% 51.18%);
+  --palette-sky-53: hsl(205.29deg 100% 52.55%);
+  --palette-sky-42: hsl(205.36deg 90.65% 41.96%);
+  --palette-emerald-38: hsl(148.05deg 79.38% 38.04%);
+  --palette-emerald-30: hsl(148.29deg 79.35% 30.39%);
+  --palette-amber-58: hsl(45.98deg 100% 58.04%);
+  --palette-amber-46: hsl(45.96deg 72.15% 46.47%);
+  --palette-gray-88: hsl(0deg 0% 87.84%);
+  --palette-gray-52: hsl(0deg 0% 52.55%);
+
   /* Точные прежние акценты и прозрачные варианты кнопок. */
   --palette-blue-hover: hsl(220deg 100% 50%);
   --palette-red-base: hsl(1.36deg 77.19% 55.29%);
@@ -906,21 +918,25 @@ html.hover-hue {
   --toast-error: var(--color-accent-hover);
 }
 
-/* КУРСОРЫ */
+/* КУРСОРЫ
+   Картинки без подписей: подпись-пузырь рисует js/cursor-bubble.js.
+   Hotspot сдвинут на поле тени SVG (кадр курсора 24×24 начинается с 4,3),
+   поэтому видимая иконка стоит точно под точкой курсора, а пузырь — +20px
+   слева и вплотную снизу от кадра 24×24. */
 :root {
-  --cursor-default-ru: url("../assets/cursors/cursor-default-ru.svg?v=92b6601f9e75") 0 0, default;
-  --cursor-default-en: url("../assets/cursors/cursor-default-eng.svg?v=cd104334dd6b") 0 0, default;
-  --cursor-link-ru: url("../assets/cursors/cursor-pointer-ru.svg?v=7fd69b31583b") 0 0, pointer;
-  --cursor-link-en: url("../assets/cursors/cursor-pointer-eng.svg?v=203fd967efcd") 0 0, pointer;
-  --cursor-email-ru: url("../assets/cursors/cursor-mail-ru.svg?v=987fda16ba5b") 0 0, pointer;
-  --cursor-email-en: url("../assets/cursors/cursor-mail-eng.svg?v=db7d6f950990") 0 0, pointer;
-  --cursor-avatar-ru: url("../assets/cursors/cursor-avatar-ru.svg?v=86e40f8dacfc") 0 0, pointer;
-  --cursor-avatar-en: url("../assets/cursors/cursor-avatar-eng.svg?v=d084b209254d") 0 0, pointer;
-  --cursor-logo-ru: url("../assets/cursors/cursor-pointer-sf-ru.svg?v=ff806eee0f23") 4 4, pointer;
-  --cursor-logo-en: url("../assets/cursors/cursor-pointer-sf-eng.svg?v=25bc678b13c8") 4 4, pointer;
-  --cursor-zoom: url("../assets/cursors/cursor-zoom-in.svg?v=81e2855054c3") 13 13, zoom-in;
-  --cursor-close: url("../assets/cursors/cursor-close-modal.svg?v=3154ad4d7f82") 0 0, pointer;
-  --cursor-text: url("../assets/cursors/cursor-text.svg?v=ed12d94f6f3e") 12 14, text;
+  --cursor-default-ru: url("../assets/cursors/cursor-default-violet.svg?v=e3104c7f5bdf") 4 3, default;
+  --cursor-default-en: url("../assets/cursors/cursor-default-violet.svg?v=e3104c7f5bdf") 4 3, default;
+  --cursor-link-ru: url("../assets/cursors/cursor-pointer-blue.svg?v=29183bd49f47") 4 3, pointer;
+  --cursor-link-en: url("../assets/cursors/cursor-pointer-blue.svg?v=29183bd49f47") 4 3, pointer;
+  --cursor-email-ru: url("../assets/cursors/cursor-mail.svg?v=b7e8d8667ecb") 4 3, pointer;
+  --cursor-email-en: url("../assets/cursors/cursor-mail.svg?v=b7e8d8667ecb") 4 3, pointer;
+  --cursor-avatar-ru: url("../assets/cursors/cursor-avatar-doge.svg?v=c57833af0c0d") 4 3, pointer;
+  --cursor-avatar-en: url("../assets/cursors/cursor-avatar-doge.svg?v=c57833af0c0d") 4 3, pointer;
+  --cursor-logo-ru: url("../assets/cursors/cursor-pointer-blue-1.svg?v=d2dc1d5dcc5a") 4 3, pointer;
+  --cursor-logo-en: url("../assets/cursors/cursor-pointer-blue-1.svg?v=d2dc1d5dcc5a") 4 3, pointer;
+  --cursor-zoom: url("../assets/cursors/cursor-zoom-in.svg?v=78fa629405ae") 13 13, zoom-in;
+  --cursor-close: url("../assets/cursors/cursor-close-modal.svg?v=973cd34eac9e") 4 3, pointer;
+  --cursor-text: url("../assets/cursors/cursor-text.svg?v=ef2ebebab6c4") 12 15, text;
   --cursor-default: var(--cursor-default-ru);
   --cursor-link: var(--cursor-link-ru);
   --cursor-email: var(--cursor-email-ru);
@@ -933,6 +949,21 @@ html[lang="en"] {
   --cursor-email: var(--cursor-email-en);
   --cursor-avatar: var(--cursor-avatar-en);
   --cursor-logo: var(--cursor-logo-en);
+}
+
+/* ПУЗЫРИ КУРСОРОВ — подписи, которые следуют за курсором. */
+:root {
+  --cursor-bubble-default-bg: var(--palette-purple-64);
+  --cursor-bubble-default-stroke: var(--palette-purple-51);
+  --cursor-bubble-link-bg: var(--palette-sky-53);
+  --cursor-bubble-link-stroke: var(--palette-sky-42);
+  --cursor-bubble-email-bg: var(--palette-white-100);
+  --cursor-bubble-email-stroke: var(--palette-gray-88);
+  --cursor-bubble-email-shadow: var(--palette-gray-52);
+  --cursor-bubble-avatar-bg: var(--palette-amber-58);
+  --cursor-bubble-avatar-stroke: var(--palette-amber-46);
+  --cursor-bubble-logo-bg: var(--palette-emerald-38);
+  --cursor-bubble-logo-stroke: var(--palette-emerald-30);
 }
 
 /* ТЕГИ КЕЙСОВ — базовые цвета выбираются по имени в site.md.

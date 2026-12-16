@@ -1,0 +1,249 @@
+/* Пузырь-подпись у курсора на двух языках.
+   Новые SVG-курсоры идут без вшитых подписей, поэтому подпись рисует этот
+   скрипт: она следует за курсором без инерции, появляется над элементом с
+   курсорным состоянием, печатает текст по буквам и живёт в top layer, чтобы
+   быть видимой и в окне кейса, и в просмотрщике. */
+(() => {
+  'use strict';
+
+  // Запасные подписи; основные приходят из site.md («Подписи курсоров»).
+  const labels = {
+    default: { ru: 'Вы', en: 'You' },
+    link: { ru: 'Перейти', en: 'Go' },
+    logo: { ru: 'С.Ф.', en: 'S.F.' },
+    email: { ru: 'Копировать\nпочту', en: 'Copy email' },
+    avatar: { ru: 'Ну да, не\n3D голова', en: 'Watch video' }
+  };
+  const STATES = ['default', 'link', 'logo', 'email', 'avatar', 'close', 'text', 'zoom'];
+  // Геометрия из макета: пузырь +20px от левого края кадра курсора 24×24 и
+  // вплотную под ним (без вертикального зазора).
+  const LEFT_OFFSET = 20;
+  const FRAME = 24;
+  const EDGE = 8;
+  const TYPE_STEP = 20; // мс на символ
+  const LINE_GAP = 60; // мс между строками
+
+  const bubble = document.createElement('div');
+  bubble.className = 'cursor-bubble';
+  bubble.setAttribute('aria-hidden', 'true');
+  const supportsPopover = typeof bubble.showPopover === 'function';
+  if (supportsPopover) bubble.setAttribute('popover', 'manual');
+  const box = document.createElement('div');
+  box.className = 'cursor-bubble__box';
+  bubble.append(box);
+  document.body.append(bubble);
+
+  let visible = false;
+  let currentState = null;
+  let pointerX = 0;
+  let pointerY = 0;
+  let boxWidth = 0;
+  let boxHeight = 0;
+  let pointerType = '';
+  let hasPointer = false;
+  let lastTarget = null;
+
+  const language = () => document.documentElement.lang === 'en' ? 'en' : 'ru';
+  const normalize = value => String(value || '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/\r/g, '')
+    .split('\n')
+    .map(line => line.trim())
+    .filter(Boolean)
+    .join('\n');
+
+  function configureLabels(values) {
+    if (!values) return;
+    Object.keys(values).forEach(key => {
+      const value = values[key];
+      if (!value) return;
+      const ru = normalize(value.ru);
+      const en = normalize(value.en || value.ru);
+      if (ru || en) labels[key] = { ru: ru || en, en: en || ru };
+    });
+    retype();
+  }
+  window.configureCursorLabels = configureLabels;
+
+  // Статические страницы кейсов кладут подписи в JSON-блок рядом со скриптом.
+  const embedded = document.getElementById('cursorLabelsData');
+  if (embedded) {
+    try { configureLabels(JSON.parse(embedded.textContent)); } catch (error) {}
+  }
+
+  function labelFor(state) {
+    const entry = labels[state];
+    if (!entry) return '';
+    const code = language();
+    return normalize(entry[code] || entry.ru || '');
+  }
+
+  const fileState = Object.create(null);
+  function fileOf(url) {
+    try { return decodeURIComponent(url.split('/').pop().split('?')[0].split('#')[0]); }
+    catch (error) { return url.split('/').pop().split('?')[0]; }
+  }
+  function refreshStateMap() {
+    const style = getComputedStyle(document.documentElement);
+    STATES.forEach(state => {
+      let value = style.getPropertyValue('--cursor-' + state);
+      let match = /url\(\s*["']?([^"')]+)["']?\s*\)/.exec(value);
+      if (!match) {
+        value = style.getPropertyValue('--cursor-' + state + '-' + language());
+        match = /url\(\s*["']?([^"')]+)["']?\s*\)/.exec(value);
+      }
+      if (match) fileState[fileOf(match[1])] = state;
+    });
+  }
+  function stateOf(target) {
+    if (!target) return null;
+    const cursor = getComputedStyle(target).cursor || '';
+    const match = /url\(\s*["']?([^"')]+)["']?\s*\)/.exec(cursor);
+    if (!match) return null;
+    const file = fileOf(match[1]);
+    if (!fileState[file]) refreshStateMap();
+    return fileState[file] || null;
+  }
+
+  function renderLabel(text) {
+    box.replaceChildren();
+    if (!text) return;
+    let delay = 0;
+    text.split('\n').forEach(line => {
+      const span = document.createElement('span');
+      span.className = 'cursor-bubble__line';
+      span.textContent = line;
+      const chars = Math.max(1, Array.from(line).length);
+      const duration = chars * TYPE_STEP;
+      span.style.animationDuration = duration + 'ms';
+      span.style.animationDelay = delay + 'ms';
+      span.style.setProperty('--cursor-bubble-chars', String(chars));
+      box.append(span);
+      delay += duration + LINE_GAP;
+    });
+  }
+
+  function showBubble() {
+    if (visible) return;
+    visible = true;
+    bubble.classList.add('is-visible');
+    if (supportsPopover && !bubble.matches(':popover-open')) {
+      try { bubble.showPopover(); } catch (error) {}
+    }
+  }
+  function hideBubble() {
+    if (!visible) return;
+    visible = false;
+    bubble.classList.remove('is-visible');
+    if (supportsPopover) {
+      try { if (bubble.matches(':popover-open')) bubble.hidePopover(); } catch (error) {}
+    }
+  }
+
+  function measure() {
+    boxWidth = box.offsetWidth;
+    boxHeight = box.offsetHeight;
+  }
+
+  function place() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    let x = pointerX + LEFT_OFFSET;
+    let y = pointerY + FRAME;
+    // У правого края разворачиваем влево, у нижнего — вверх; подпись всегда читается.
+    if (x + boxWidth > vw - EDGE) x = pointerX + FRAME - LEFT_OFFSET - boxWidth;
+    if (x < EDGE) x = EDGE;
+    if (x + boxWidth > vw - EDGE) x = Math.max(EDGE, vw - EDGE - boxWidth);
+    if (y + boxHeight > vh - EDGE) y = pointerY - boxHeight;
+    if (y < EDGE) y = EDGE;
+    if (y + boxHeight > vh - EDGE) y = Math.max(EDGE, vh - EDGE - boxHeight);
+    bubble.style.transform = 'translate3d(' + Math.round(x) + 'px, ' + Math.round(y) + 'px, 0)';
+  }
+
+  function retype() {
+    if (!visible || !currentState || !hasPointer) return;
+    const text = labelFor(currentState);
+    if (!text) { hideBubble(); return; }
+    renderLabel(text);
+    measure();
+    place();
+  }
+
+  function applyState(state) {
+    if (state === currentState) {
+      if (visible) place();
+      return;
+    }
+    currentState = state;
+    if (!state) { hideBubble(); return; }
+    const text = labelFor(state);
+    if (!text) { hideBubble(); return; }
+    box.dataset.state = state;
+    renderLabel(text);
+    showBubble();
+    measure();
+    place();
+  }
+
+  function reset() {
+    currentState = null;
+    lastTarget = null;
+    hideBubble();
+  }
+
+  function handlePointer(event) {
+    if (event.pointerType === 'touch') {
+      if (hasPointer || visible || currentState) { hasPointer = false; pointerType = 'touch'; reset(); }
+      return;
+    }
+    pointerType = event.pointerType || 'mouse';
+    hasPointer = true;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    const target = event.target instanceof Element ? event.target : document.documentElement;
+    if (target !== lastTarget || !visible) {
+      lastTarget = target;
+      applyState(stateOf(target));
+    } else {
+      place();
+    }
+  }
+
+  document.addEventListener('pointermove', handlePointer, { passive: true });
+  document.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch') { hasPointer = false; pointerType = 'touch'; reset(); }
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', reset);
+  window.addEventListener('blur', reset);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); });
+
+  let scrollFrame = 0;
+  window.addEventListener('scroll', () => {
+    if (!hasPointer || pointerType === 'touch' || scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      if (!hasPointer || pointerType === 'touch') return;
+      if (pointerX < 0 || pointerY < 0 || pointerX > window.innerWidth || pointerY > window.innerHeight) return;
+      const target = document.elementFromPoint(pointerX, pointerY);
+      if (!target) { reset(); return; }
+      lastTarget = target;
+      applyState(stateOf(target));
+    });
+  }, { passive: true, capture: true });
+
+  document.addEventListener('languagechange', () => {
+    refreshStateMap();
+    if (!hasPointer) return;
+    const target = document.elementFromPoint(pointerX, pointerY) || lastTarget;
+    if (target) {
+      lastTarget = target;
+      const state = stateOf(target);
+      if (state !== currentState) { applyState(state); return; }
+    }
+    retype();
+  });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { if (visible) { measure(); place(); } });
+  }
+})();

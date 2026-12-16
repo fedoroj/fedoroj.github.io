@@ -2642,6 +2642,115 @@ a[data-fancybox] :where(*) {
   cursor: var(--cursor-zoom);
 }
 
+/* Пузырь-подпись у курсора (js/cursor-bubble.js). Элемент — popover, поэтому
+   живёт в top layer и виден поверх окна кейса и просмотрщика; клики не ловит.
+   Размеры и цвета — из макета cursors for site portfolio:
+   Golos Text 13px/16px, padding 6×8, радиусы 2/16/16/12, рамка 1px внутри,
+   тень 0 4 8 в 25% цвета заливки. */
+.cursor-bubble {
+  position: fixed;
+  inset: auto;
+  left: 0;
+  top: 0;
+  z-index: 2147483002;
+  display: none;
+  width: max-content;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+  pointer-events: none;
+  will-change: transform;
+}
+.cursor-bubble.is-visible {
+  display: block;
+}
+.cursor-bubble__box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border-radius: 2px 16px 16px 12px;
+  background: var(--cursor-bubble-bg);
+  color: var(--cursor-bubble-text);
+  box-shadow:
+    inset 0 0 0 var(--border-width-thin) var(--cursor-bubble-stroke),
+    0 4px 8px var(--cursor-bubble-shadow);
+  font-family: var(--font-golos);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: 16px;
+  letter-spacing: -0.01em;
+  text-shadow: var(--cursor-bubble-text-shadow);
+  white-space: nowrap;
+  text-align: left;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cursor-bubble__box[data-state="default"] {
+  --cursor-bubble-bg: var(--cursor-bubble-default-bg);
+  --cursor-bubble-stroke: var(--cursor-bubble-default-stroke);
+  --cursor-bubble-text: var(--palette-white-100);
+  --cursor-bubble-shadow: color-mix(in srgb, var(--cursor-bubble-default-bg) 25%, transparent);
+  --cursor-bubble-text-shadow: 0 1px 2px var(--palette-black-40);
+}
+.cursor-bubble__box[data-state="link"] {
+  --cursor-bubble-bg: var(--cursor-bubble-link-bg);
+  --cursor-bubble-stroke: var(--cursor-bubble-link-stroke);
+  --cursor-bubble-text: var(--palette-white-100);
+  --cursor-bubble-shadow: color-mix(in srgb, var(--cursor-bubble-link-bg) 25%, transparent);
+  --cursor-bubble-text-shadow: 0 1px 2px var(--palette-black-40);
+}
+.cursor-bubble__box[data-state="logo"] {
+  --cursor-bubble-bg: var(--cursor-bubble-logo-bg);
+  --cursor-bubble-stroke: var(--cursor-bubble-logo-stroke);
+  --cursor-bubble-text: var(--palette-white-100);
+  --cursor-bubble-shadow: color-mix(in srgb, var(--cursor-bubble-logo-bg) 25%, transparent);
+  --cursor-bubble-text-shadow: 0 1px 2px var(--palette-black-40);
+}
+.cursor-bubble__box[data-state="email"] {
+  --cursor-bubble-bg: var(--cursor-bubble-email-bg);
+  --cursor-bubble-stroke: var(--cursor-bubble-email-stroke);
+  --cursor-bubble-text: var(--palette-black-100);
+  --cursor-bubble-shadow: color-mix(in srgb, var(--cursor-bubble-email-shadow) 25%, transparent);
+  --cursor-bubble-text-shadow: none;
+}
+.cursor-bubble__box[data-state="avatar"] {
+  --cursor-bubble-bg: var(--cursor-bubble-avatar-bg);
+  --cursor-bubble-stroke: var(--cursor-bubble-avatar-stroke);
+  --cursor-bubble-text: var(--palette-black-100);
+  --cursor-bubble-shadow: color-mix(in srgb, var(--cursor-bubble-avatar-bg) 25%, transparent);
+  --cursor-bubble-text-shadow: none;
+}
+.cursor-bubble__line {
+  display: block;
+  white-space: nowrap;
+}
+/* Печать как на skopin.io: шторка clip-path идёт дискретными шагами
+   по числу символов; длительность и задержка строки задаются из скрипта. */
+@media (prefers-reduced-motion: no-preference) {
+  .cursor-bubble__line {
+    clip-path: inset(0 100% 0 0);
+    animation: cursor-bubble-type steps(var(--cursor-bubble-chars, 1), end) both;
+  }
+}
+@keyframes cursor-bubble-type {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-bubble__line {
+    clip-path: none;
+    animation: none;
+  }
+}
+
 /* На сенсорных экранах feedback только при удержании пальца, без задержки отпускания. */
 @media (hover: none), (pointer: coarse) {
   .btn, .link, .theme-switch, .lang-btn, .modal-close, .back-to-top,
