@@ -486,18 +486,26 @@ These decisions were made deliberately; do not roll them back:
   follows the same rules as the CSS cursors. Labels: default purple «Вы/You»,
   link blue «Перейти/Go», logo green «С.Ф./S.F.», email white
   «Копировать / почту» / «Copy email», avatar yellow «Ну да, не / 3D голова» /
-  «Watch video». States without a label (close, text, zoom) hide it. Geometry
+  «Watch video». The theme switch and language buttons reuse the link colour
+  and cursor but get their own labels: `theme` «Сменить тему/Change theme»,
+  `lang` — the label in the *other* language: on RU «Switch to English», on EN
+  «Переключить на Русский» (in `site.md` the cells follow the same RU/EN
+  columns). States without a label (close, text, zoom) hide it. Geometry
   from the Figma file: bubble left = pointer + 20 px, top = pointer + 24 px
   (no gap under the 24×24 cursor frame); near the right/bottom viewport edge it
-  flips left/up with an 8 px margin. Styles in `main.css`: Golos Text 13/16
+  flips left/up with an 8 px margin and mirrors the corner radii
+  (X: 16/2/12/16, Y: 12/16/16/2, both: 16/12/2/16) so the sharp 2 px corner
+  always faces the cursor. Styles in `main.css`: Golos Text 13/16
   (line box 16 px), padding 6×8, radii 2/16/16/12, 1 px stroke **outside** the
   frame (Figma `strokeAlign: OUTSIDE`, drawn with an outer box-shadow spread),
   drop shadow `0 4 8` at 25% of the fill; text shadow only on purple/blue/
-  green. Typing is like skopin.io: `clip-path` steps per character, 50 ms per
+  green. Typing is like skopin.io: `clip-path` steps per character, 30 ms per
   character, 60 ms between lines, restarted only when the state or language
   changes; under reduced motion the text is shown at once. Position is updated
-  directly in `pointermove` and `pointerrawupdate` without rounding or easing —
-  the bubble must follow the cursor with no inertia or lag. The layer is a manual `popover` so it is visible above
+  directly in `pointerrawupdate` (transform only, no DOM reads, so it lands in
+  the same frame) and `pointermove` (state changes) without rounding or
+  easing; `data-flip` is only written when it changes. The bubble must follow
+  the cursor with no inertia or lag. The layer is a manual `popover` so it is visible above
   the case dialog and Fancybox; it is `pointer-events: none`. Static case pages
   embed their labels in `<script type="application/json"
   id="cursorLabelsData">` (written by `scripts/build_cases.mjs`), the home page

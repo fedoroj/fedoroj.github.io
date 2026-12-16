@@ -12,15 +12,19 @@
     link: { ru: 'Перейти', en: 'Go' },
     logo: { ru: 'С.Ф.', en: 'S.F.' },
     email: { ru: 'Копировать\nпочту', en: 'Copy email' },
-    avatar: { ru: 'Ну да, не\n3D голова', en: 'Watch video' }
+    avatar: { ru: 'Ну да, не\n3D голова', en: 'Watch video' },
+    theme: { ru: 'Сменить тему', en: 'Change theme' },
+    lang: { ru: 'Switch to English', en: 'Переключить на Русский' }
   };
   const STATES = ['default', 'link', 'logo', 'email', 'avatar', 'close', 'text', 'zoom'];
+  // Псевдосостояния для подписи: цвет и курсор те же, что у link.
+  const STYLE_STATE = { theme: 'link', lang: 'link' };
   // Геометрия из макета: пузырь +20px от левого края кадра курсора 24×24 и
   // вплотную под ним (без вертикального зазора).
   const LEFT_OFFSET = 20;
   const FRAME = 24;
   const EDGE = 8;
-  const TYPE_STEP = 50; // мс на символ
+  const TYPE_STEP = 30; // мс на символ
   const LINE_GAP = 60; // мс между строками
 
   const bubble = document.createElement('div');
@@ -42,6 +46,7 @@
   let pointerType = '';
   let hasPointer = false;
   let lastTarget = null;
+  let lastFlip = '';
 
   const language = () => document.documentElement.lang === 'en' ? 'en' : 'ru';
   const normalize = value => String(value || '')
@@ -97,6 +102,8 @@
   }
   function stateOf(target) {
     if (!target) return null;
+    if (target.closest('#themeBtn')) return 'theme';
+    if (target.closest('.lang-btn')) return 'lang';
     const cursor = getComputedStyle(target).cursor || '';
     const match = /url\(\s*["']?([^"')]+)["']?\s*\)/.exec(cursor);
     if (!match) return null;
@@ -150,13 +157,28 @@
     const vh = window.innerHeight;
     let x = pointerX + LEFT_OFFSET;
     let y = pointerY + FRAME;
+    let flipX = false;
+    let flipY = false;
     // У правого края разворачиваем влево, у нижнего — вверх; подпись всегда читается.
-    if (x + boxWidth > vw - EDGE) x = pointerX + FRAME - LEFT_OFFSET - boxWidth;
+    if (x + boxWidth > vw - EDGE) {
+      x = pointerX + FRAME - LEFT_OFFSET - boxWidth;
+      flipX = true;
+    }
     if (x < EDGE) x = EDGE;
     if (x + boxWidth > vw - EDGE) x = Math.max(EDGE, vw - EDGE - boxWidth);
-    if (y + boxHeight > vh - EDGE) y = pointerY - boxHeight;
+    if (y + boxHeight > vh - EDGE) {
+      y = pointerY - boxHeight;
+      flipY = true;
+    }
     if (y < EDGE) y = EDGE;
     if (y + boxHeight > vh - EDGE) y = Math.max(EDGE, vh - EDGE - boxHeight);
+    // Угол 2px остаётся ближайшим к курсору: при развороте зеркалим скругления.
+    const flip = flipX && flipY ? 'xy' : flipX ? 'x' : flipY ? 'y' : '';
+    if (flip !== lastFlip) {
+      lastFlip = flip;
+      if (flip) box.dataset.flip = flip;
+      else delete box.dataset.flip;
+    }
     bubble.style.transform = 'translate3d(' + x + 'px, ' + y + 'px, 0)';
   }
 
@@ -178,7 +200,7 @@
     if (!state) { hideBubble(); return; }
     const text = labelFor(state);
     if (!text) { hideBubble(); return; }
-    box.dataset.state = state;
+    box.dataset.state = STYLE_STATE[state] || state;
     renderLabel(text);
     showBubble();
     measure();
@@ -211,7 +233,8 @@
 
   document.addEventListener('pointermove', handlePointer, { passive: true });
   // Сырые обновления указателя приходят чаще кадров и без coalescing:
-  // пузырь обновляет позицию максимально рано и не отстаёт от курсора.
+  // двигаем только transform, без чтения DOM и смены состояния, чтобы пузырь
+  // встал на новую точку до отрисовки кадра и не отставал от курсора.
   if ('onpointerrawupdate' in window) {
     window.addEventListener('pointerrawupdate', event => {
       if (event.pointerType === 'touch') return;
@@ -220,7 +243,7 @@
       pointerX = event.clientX;
       pointerY = event.clientY;
       if (visible) place();
-    }, { passive: true });
+    }, { passive: true, capture: true });
   }
   document.addEventListener('pointerdown', event => {
     if (event.pointerType === 'touch') { hasPointer = false; pointerType = 'touch'; reset(); }

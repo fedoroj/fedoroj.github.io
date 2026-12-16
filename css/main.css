@@ -2696,6 +2696,10 @@ a[data-fancybox] :where(*) {
   user-select: none;
   -webkit-user-select: none;
 }
+/* Зеркалим скругления при развороте у края: острый угол 2px всегда у курсора. */
+.cursor-bubble__box[data-flip="x"] { border-radius: 16px 2px 12px 16px; }
+.cursor-bubble__box[data-flip="y"] { border-radius: 12px 16px 16px 2px; }
+.cursor-bubble__box[data-flip="xy"] { border-radius: 16px 12px 2px 16px; }
 .cursor-bubble__box[data-state="default"] {
   --cursor-bubble-bg: var(--cursor-bubble-default-bg);
   --cursor-bubble-stroke: var(--cursor-bubble-default-stroke);
