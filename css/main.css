@@ -189,7 +189,7 @@ section {
 .hero-status__dot::after {
   content: "";
   position: absolute;
-  inset: -4px;
+  inset: -5px;
   box-sizing: border-box;
   border: 1px solid var(--color-status-available);
   border-radius: var(--radius-circle);
@@ -216,8 +216,8 @@ section {
 [data-theme="dark"] .hero-status__dot {
   background: var(--palette-white-100);
   box-shadow:
-    0 0 6px 1px color-mix(in srgb, var(--color-status-available) 85%, transparent),
-    0 0 14px 3px color-mix(in srgb, var(--color-status-available) 45%, transparent);
+    0 0 9px 2px color-mix(in srgb, var(--color-status-available) 100%, transparent),
+    0 0 22px 7px color-mix(in srgb, var(--color-status-available) 65%, transparent);
 }
 [data-theme="dark"] .hero-status__dot::after {
   border-color: var(--color-status-available);
