@@ -141,14 +141,14 @@
 | Название | Factory Director — производство | Factory Director — production |
 | Год | 2024 | 2024 |
 | Описание | Платформа для директоров производств: план и факт по цехам, заказы, простои и загрузка оборудования в одном окне. Заменила сводки из Excel и звонки начальников смен. Роль — продуктовый дизайнер | Platform for plant directors: plan and fact by workshop, orders, downtime and equipment load in one window. Replaced Excel reports and calls with shift supervisors. Role — product designer |
-| Теги | B2B; SaaS; Дашборд | B2B; SaaS; Dashboard |
+| Теги | Rd; Or; Am; Yl; Lm; Gr; Tl; Cy; Bl; In; Vi; Pu; Pk; Br; Gy | Rd; Or; Am; Yl; Lm; Gr; Tl; Cy; Bl; In; Vi; Pu; Pk; Br; Gy |
 
 | Параметр | Значение |
 | --- | --- |
-| Цвета тегов | cyan; blue; violet |
+| Цвета тегов | red; orange; amber; yellow; lime; green; teal; cyan; blue; indigo; violet; purple; pink; brown; gray |
 | Логотип | assets/logos/drozzi.svg |
 | Ссылка логотипа | cases/factory-director/factory-director-case.md |
-| Стиль тегов | neutral |
+| Стиль тегов | |
 | URL RU | cases/factory-director/factory-director-case.md |
 | URL EN | |
 
