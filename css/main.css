@@ -3092,7 +3092,6 @@ a[data-fancybox] :where(*) {
   }
   .site-header:not(.is-pinned) .lang-btn {
     justify-content: flex-end;
-    padding-right: var(--space-0-5);
   }
   .site-header:not(.is-pinned) .theme-switch {
     justify-content: flex-end;
