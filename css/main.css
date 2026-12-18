@@ -3058,14 +3058,6 @@ a[data-fancybox] :where(*) {
 /* Нулевое состояние шапки: у темы и языка нет обводки, кликабельная
    область — квадрат 40×40. */
 @media (max-width: 1024px) {
-  .site-header:not(.is-pinned) {
-    /* Логотип у левого края: видимый знак 32px внутри кнопки 40px
-       начинается с отступом space-1 (4px). */
-    grid-template-columns: var(--control-size-header) max-content minmax(0, 1fr);
-  }
-  .site-header:not(.is-pinned) .fixed-nav .logo {
-    justify-self: start;
-  }
   .site-header:not(.is-pinned) :is(.theme-switch, .lang-btn).header-outline {
     box-sizing: border-box;
     width: 32px;
@@ -3074,11 +3066,6 @@ a[data-fancybox] :where(*) {
     border: 0;
     border-radius: 0;
     background: transparent;
-  }
-  .site-header:not(.is-pinned) .theme-switch {
-    /* Иконка темы у правого края: внутри кнопки 32px она прижата вправо,
-       до края экрана остаётся space-1 (4px) с учётом padding-right группы. */
-    justify-content: end;
   }
   .site-header:not(.is-pinned) .fixed-preferences {
     gap: 0;
