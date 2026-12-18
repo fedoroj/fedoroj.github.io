@@ -722,8 +722,9 @@ if (siteHeader) {
 }
 // Вторая шапка появляется через 120px прокрутки.
 var HEADER_PIN_AT = 120;
-// Начало исчезновения — когда низ нулевой шапки касается верха экрана.
-var HEADER_FADE_AT = (siteHeader && siteHeader.offsetHeight) || 40;
+// Высота закрытой шапки (40px на мобильных) и порог её исчезновения.
+var HEADER_HEIGHT = (siteHeader && siteHeader.offsetHeight) || 40;
+var HEADER_FADE_AT = HEADER_HEIGHT;
 var headerFadeTimer = 0;
 function updateHeaderState() {
   if (!siteHeader || !headerSpacer) return;
@@ -736,6 +737,32 @@ function updateHeaderState() {
   if (siteHeader.querySelector('.fixed-nav.is-open')) {
     clearTimeout(headerFadeTimer); headerFadeTimer = 0;
     siteHeader.classList.remove('is-fading-out');
+    // Меню нулевой шапки живёт в потоке. Как только оно полностью ушло
+    // вверх за экран, закрываем его, чтобы шапка закрепилась и дальше
+    // работали обычные первое и второе состояния. Высоту меню убираем из
+    // потока — компенсируем прокрутку, чтобы контент не прыгнул вверх.
+    var expandedHeight = siteHeader.getBoundingClientRect().height;
+    if (!siteHeader.classList.contains('is-pinned') &&
+        siteHeader.getBoundingClientRect().bottom <= 0) {
+      // Меню уже за экраном: сворачиваем его без анимации высоты, чтобы
+      // закреплённая шапка сразу получила обычные 40px, а не ехала вниз
+      // раскрытой. Плавное появление — обычная animation: header-drop.
+      var mobileMenu = mobileNav.querySelector('nav');
+      siteHeader.style.transition = 'none';
+      if (mobileMenu) mobileMenu.style.transition = 'none';
+      mobileNav.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      headerSpacer.classList.add('is-active');
+      siteHeader.classList.add('is-pinned');
+      var compensated = window.scrollY - (expandedHeight - HEADER_HEIGHT);
+      window.scrollTo({ top: Math.max(HEADER_FADE_AT + 1, compensated), behavior: 'instant' });
+      void siteHeader.offsetWidth;
+      requestAnimationFrame(function() {
+        siteHeader.style.removeProperty('transition');
+        if (mobileMenu) mobileMenu.style.removeProperty('transition');
+      });
+      updateHeaderActions();
+    }
     return;
   }
   var pinned = window.scrollY > HEADER_PIN_AT;

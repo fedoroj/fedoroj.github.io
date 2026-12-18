@@ -836,7 +836,13 @@ at every width.
   and slide back out the same way when the hero returns (220 ms per button,
   `cubic-bezier(0.2, 0.7, 0.3, 1)`), always unless reduced motion is on.
 
-The zero state does not animate and scrolls away with the page. Scrolling back
+The zero state does not animate and scrolls away with the page. If the open menu
+is in the zero state and the expanded header is scrolled fully past the top
+(`getBoundingClientRect().bottom <= 0`), `updateHeaderState()` closes the menu
+and pins the header (so states 1/2 can appear). The removed menu height is
+compensated in `window.scrollTo` and the collapse transition is bypassed for
+one frame so the fixed bar appears at its normal 40px height without the
+content jumping. Scrolling back
 to the top fades the pinned glass bar out (`is-fading-out`) before it becomes
 static again: the fade starts only when the bottom of the zero header reaches
 the top of the viewport (`HEADER_FADE_AT` = the header's own height), not
