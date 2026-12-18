@@ -859,8 +859,20 @@ the top of the viewport (`HEADER_FADE_AT` = the header's own height), not
 100–150 px earlier. Reduced motion disables the drop-in, the CTA motion and
 the fade.
 
-**Prototype flags**: none currently; the CTA slide in/out is the default
-behaviour of `js/main.js`.
+**Prototype flags** (query string only, no default behaviour): `?sheet=gesture`
+turns the mobile case bottom sheet into a physics-driven one. Under this flag
+`html.case-sheet-gesture` disables the CSS keyframes on phones only, and
+`js/cases.js` drives enter/settle/close with WAAPI: the sheet follows the
+finger 1:1, closes on a downward flick (`> 0.5 px/ms`) or after dragging
+`max(96px, 28% of sheet height)`, snaps back with the iOS curve
+`cubic-bezier(0.32, 0.72, 0, 1)` (open 460 ms, settle 420 ms, close 320 ms),
+rubber-bands upward up to 44 px, and ties the backdrop opacity to
+`1 − y / height`. Touching the sheet during enter, settle or close catches the
+current visual frame and continues the gesture from there. A drag starting on
+the handle works at any article scroll position; the article body still only
+drags from `scrollTop === 0`. `prefers-reduced-motion` falls back to the old
+instant path. Without the flag the original CSS animations and 80 px threshold
+stay untouched. Prototype flags are listed here; no other flags are active.
 
 **Hero subtitle** uses the display face of the name (Lebowski, 20 px, bold,
 uppercase) as the default. It is one line sized by its text, so it overflows

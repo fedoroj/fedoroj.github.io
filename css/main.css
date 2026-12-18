@@ -3021,6 +3021,18 @@ a[data-fancybox] :where(*) {
 @keyframes case-sheet-out { from { transform: translateY(0); } to { transform: translateY(100%); } }
 @keyframes case-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
 
+/* ?sheet=gesture: анимациями листа и подложки управляет WAAPI (js/cases.js),
+   чтобы жест мог перехватить панель в любой момент. Отключаем CSS-keyframes
+   только для этого флага на телефоне; без флага всё как раньше. */
+@media (max-width: 767px) {
+  html.case-sheet-gesture .case-modal[open],
+  html.case-sheet-gesture .case-modal.is-closing,
+  html.case-sheet-gesture .case-sheet-backdrop:not([hidden]),
+  html.case-sheet-gesture .case-sheet-backdrop.is-closing {
+    animation: none;
+  }
+}
+
 /* Появление при загрузке. После animationend класс снимается: эффекты hover
    и существующие анимации компонентов продолжают работать самостоятельно. */
 @media (prefers-reduced-motion: no-preference) {
