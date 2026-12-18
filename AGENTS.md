@@ -699,10 +699,11 @@ These decisions were made deliberately; do not roll them back:
   its default colour on hover. The mask keeps the effect inside the button;
   do not remove it. Hidden where the control has no border (zero header state,
   desktop theme/language) and under reduce motion.
-- **Availability dot**: 6 px, 2.6 s cycle. It stays fully opaque until 65%,
+- **Availability dot**: 8 px (a true circle on 1x screens; 6 px read as a
+  rounded square), 2.6 s cycle. It stays fully opaque until 65%,
   then extinguishes during 65–78%, stays hidden 78–94% and fades back in by
   100%. The ring copies the Brejkish/SafariTrader "Online status Pulse": it is
-  a 16 px bordered circle (`inset: -5px`) that starts at `scale(0.1)` with
+  a 16 px bordered circle (`inset: -4px`) that starts at `scale(0.1)` with
   opacity 0, peaks at 60% opacity around 35%, expands to `scale(1.2)` and
   reaches opacity 0 by 65% (then rests invisible till 100%). In the dark theme
   the core is white with a green ring and green glow; in the light theme it

@@ -189,7 +189,7 @@ section {
 .hero-status__dot::after {
   content: "";
   position: absolute;
-  inset: -5px;
+  inset: -4px;
   box-sizing: border-box;
   border: 1px solid var(--color-status-available);
   border-radius: var(--radius-circle);
