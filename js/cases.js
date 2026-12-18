@@ -29,11 +29,15 @@
     sheetBackdrop.hidden = !active;
     dialog.setAttribute('aria-modal', String(active));
     if (active && sheetScroll === null) {
+      sheetBackdrop.style.removeProperty('opacity');
       sheetScroll = window.scrollY;
       document.body.style.setProperty('--case-page-offset', `${-sheetScroll}px`);
       sheetBackground.forEach(node => { previousInert.set(node, node.inert); node.inert = true; });
       document.documentElement.classList.add('case-sheet-open');
       document.body.classList.add('case-sheet-open');
+      // Замок body сбрасывает window.scrollY в 0; сообщаем шапке, чтобы она
+      // не реагировала на этот технический скролл под затемнением.
+      document.dispatchEvent(new CustomEvent('casesheetchange', { detail: { open: true } }));
     } else if (!active && sheetScroll !== null) {
       document.documentElement.classList.remove('case-sheet-open');
       document.body.classList.remove('case-sheet-open');
@@ -41,6 +45,7 @@
       sheetBackground.forEach(node => { node.inert = previousInert.get(node); });
       window.scrollTo({ top: sheetScroll, behavior: 'instant' });
       sheetScroll = null;
+      document.dispatchEvent(new CustomEvent('casesheetchange', { detail: { open: false } }));
     }
   }
   sheetQuery.addEventListener('change', syncCaseSheet);
@@ -72,6 +77,9 @@
       dialog.removeEventListener('animationend', onEnd);
       dialog.classList.remove('is-closing');
       sheetBackdrop.classList.remove('is-closing');
+      // До асинхронного события close подложка не должна успеть мигнуть
+      // обратно в opacity 1 после снятия класса/анимации.
+      sheetBackdrop.style.opacity = '0';
       caseClosing = false;
       dialog.close();
     };
@@ -209,7 +217,9 @@
       dialog.classList.remove('is-closing');
       sheetBackdrop.classList.remove('is-closing');
       dialog.style.removeProperty('transform');
-      sheetBackdrop.style.removeProperty('opacity');
+      // Держим подложку прозрачной до асинхронного close-события: иначе
+      // между cancel() и скрытием она может мигнуть на opacity 1.
+      sheetBackdrop.style.opacity = '0';
       dialog.close();
     };
     close.onfinish = finish;

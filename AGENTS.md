@@ -329,10 +329,13 @@ On phones a case opens as a bottom sheet: the panel slides up, and on close it
 
 That is why **you must not call `dialog.close()` directly** — the dialog would
 slam shut without animation. Every close path (the "Закрыть" button, a click
-outside, Escape, swipe down) goes through `closeCaseDialog()`. Swiping the strip
-at the top of the panel works at any article scroll position; swiping the
-article itself works only when it is at the top. On tablets and desktops the
-dialog closes instantly; there is no slide there.
+outside, Escape, swipe down) goes through `closeCaseDialog()`. The `close` event
+is asynchronous, so before calling `dialog.close()` the backdrop is pinned to
+`opacity: 0`; otherwise removing the closing class/animation could flash it back
+to full opacity for a frame. `syncCaseSheet()` clears that inline opacity on the
+next open. Swiping the strip at the top of the panel works at any article scroll
+position; swiping the article itself works only when it is at the top. On
+tablets and desktops the dialog closes instantly; there is no slide there.
 
 Article body text size is the `--article-font-size` token (`14px`); it also
 applies to tables inside a case.
@@ -858,6 +861,16 @@ static again: the fade starts only when the bottom of the zero header reaches
 the top of the viewport (`HEADER_FADE_AT` = the header's own height), not
 100–150 px earlier. Reduced motion disables the drop-in, the CTA motion and
 the fade.
+
+**While the mobile case sheet is open** (`html.case-sheet-open`), the header is
+frozen under the backdrop. `js/cases.js` dispatches `casesheetchange` when the
+body is locked or released; `js/main.js` cancels the header fade/CTA timers and
+ignores scroll-driven header and active-nav updates. Do not hide the navigation
+for the modal: the backdrop and `inert` already cover it, and hiding it made the
+glass bar fade out under the backdrop and drop back in (`header-drop`) after the
+saved scroll position was restored. On release the scroll is restored before the
+event refreshes state, so no header animation replays. The scrollbar lock sets
+`window.scrollY` to 0 — that technical scroll must never drive header state.
 
 **Prototype flags** (query string only, no default behaviour): `?sheet=gesture`
 turns the mobile case bottom sheet into a physics-driven one. Under this flag

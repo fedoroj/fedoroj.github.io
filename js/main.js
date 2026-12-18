@@ -302,10 +302,15 @@ window.addEventListener('hashchange', function() {
   cleanHash();
 });
 
+function caseSheetIsOpen() {
+  return document.documentElement.classList.contains('case-sheet-open');
+}
+
 // Подсвечиваем пункт меню, которому принадлежит текущая позиция.
 // Пробная линия берётся от верха окна: так последняя секция
 // подсвечивается и когда страница доскроллена до конца.
 function updateActiveNav() {
+  if (caseSheetIsOpen()) return;
   var probe = window.scrollY + 150;
   var links = Array.from(document.querySelectorAll('#primaryNavigation a'));
   var targets = links.map(function(link) {
@@ -706,6 +711,7 @@ function hideHeaderActions() {
   }, 300);
 }
 function updateHeaderActions() {
+  if (caseSheetIsOpen()) return;
   var visible = !headerHero.hasAttribute('data-cms-pending') && window.matchMedia('(max-width: 1024px)').matches && headerHero.getBoundingClientRect().bottom <= 0;
   if (visible === headerActionsVisible) return;
   if (visible) showHeaderActions();
@@ -728,6 +734,7 @@ var HEADER_FADE_AT = HEADER_HEIGHT;
 var headerFadeTimer = 0;
 function updateHeaderState() {
   if (!siteHeader || !headerSpacer) return;
+  if (caseSheetIsOpen()) return;
   if (!window.matchMedia('(max-width: 1024px)').matches) {
     clearTimeout(headerFadeTimer); headerFadeTimer = 0;
     siteHeader.classList.remove('is-pinned', 'is-fading-out');
@@ -803,6 +810,28 @@ window.addEventListener('scroll', function() {
   });
 }, { passive: true });
 window.addEventListener('resize', function() {
+  updateHeaderActions();
+  updateHeaderState();
+});
+// Замок body у мобильного окна кейса временно сбрасывает scrollY в 0.
+// Замораживаем шапку и CTA под затемнением, а после возврата скролла
+// восстанавливаем состояние без повторного выезда/затухания навигации.
+document.addEventListener('casesheetchange', function(event) {
+  if (event.detail && event.detail.open) {
+    clearTimeout(headerFadeTimer); headerFadeTimer = 0;
+    if (siteHeader) siteHeader.classList.remove('is-fading-out');
+    if (headerActions) {
+      if (!headerActions.hidden && !headerActionsVisible) {
+        stopHeaderActionsAnimation();
+        headerActions.hidden = true;
+      } else {
+        stopHeaderActionsAnimation();
+        if (headerActionsVisible) headerActions.hidden = false;
+      }
+    }
+    return;
+  }
+  updateActiveNav();
   updateHeaderActions();
   updateHeaderState();
 });
