@@ -96,17 +96,6 @@
 | --- | --- | --- |
 | Кнопка закрытия | Закрыть | Close |
 
-## Окно CV
-
-| Поле | Русский | English |
-| --- | --- | --- |
-| Заголовок | Резюме | CV |
-| Скачать | Скачать PDF | Download PDF |
-| Открыть в новой вкладке | Открыть в новой вкладке | Open in new tab |
-| Подсказка | Если предпросмотр не открылся, скачайте PDF или откройте его в новой вкладке. | If the preview does not open, download the PDF or open it in a new tab. |
-| Кнопка закрытия | Закрыть | Close |
-| PDF | assets/cv/sergey-fedorov-cv-ru.pdf | assets/cv/sergey-fedorov-cv-ru.pdf |
-
 ## Работы
 
 | Поле | Русский | English |

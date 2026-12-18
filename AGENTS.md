@@ -173,8 +173,7 @@ Required `site.md` keys:
   (navigation)
 - `## Главный заголовок` (hero; fields `Имя`, `Подзаголовок`), `## Аватарка`,
   `## Описание`, `## Статус`, `## Кнопки` (rows `Telegram` and `CV` are
-  required), `## Окно кейса`, `## Окно CV` (prototype `?cv=modal` copy and PDF
-  path)
+  required), `## Окно кейса`
 - `## Работы` and `### Кейс: <slug>` blocks. The `Описание` row is optional:
   remove it and the hint under the heading disappears together with its
   spacing (`#worksDescription` gets `hidden`). Commenting a table row is not
@@ -860,12 +859,8 @@ the top of the viewport (`HEADER_FADE_AT` = the header's own height), not
 100–150 px earlier. Reduced motion disables the drop-in, the CTA motion and
 the fade.
 
-**Prototype flags** (query string only, no default behaviour): `?cv=modal`
-opens the CV button as a preview modal with the local PDF
-(`assets/cv/sergey-fedorov-cv-ru.pdf`), a download link and an open-in-new-tab
-fallback. Labels and PDF paths live in `site.md` → `## Окно CV`; without the
-flag CV links keep their original behaviour. The CTA slide in/out is now the
-default behaviour of `js/main.js` (no flag).
+**Prototype flags**: none currently; the CTA slide in/out is the default
+behaviour of `js/main.js`.
 
 **Hero subtitle** uses the display face of the name (Lebowski, 20 px, bold,
 uppercase) as the default. It is one line sized by its text, so it overflows
