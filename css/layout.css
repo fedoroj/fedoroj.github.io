@@ -339,6 +339,7 @@ main {
     justify-self: end;
     gap: var(--space-1);
     flex-shrink: 0;
+    padding-right: var(--space-1);
   }
   .site-header :is(.logo, .menu-toggle, .theme-switch, .lang-btn) {
     width: var(--control-size-header);

@@ -2210,7 +2210,7 @@ section {
     max-height: calc(100dvh - var(--mobile-header-height) - var(--mobile-header-offset) - var(--space-4));
     margin: var(--space-0);
     padding: var(--space-0) var(--space-4);
-    gap: var(--space-2);
+    gap: var(--space-1);
     /* Zoom применяется к ширине текста, а не ко всей ширине меню. */
     align-items: center;
     /* Фон, blur и обводка общие с шапкой, без отдельной всплывающей панели. */
