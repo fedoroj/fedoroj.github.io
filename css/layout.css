@@ -355,7 +355,6 @@ main {
     width: auto;
     padding-inline: var(--space-1);
   }
-  .site-header .menu-toggle__chevron { width: var(--icon-size-navigation); height: var(--icon-size-navigation); }
   .site-header .lang-btn:not(.active) { display: flex; }
   .header-actions .btn {
     --btn-height: var(--control-height-header);

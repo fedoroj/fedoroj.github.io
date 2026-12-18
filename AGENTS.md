@@ -459,11 +459,12 @@ These decisions were made deliberately; do not roll them back:
   files `assets/icons/sun-20.svg` and `moon-20.svg` remain the source: if you
   change an icon, re-encode it into a data URI in the `.icon--sun` /
   `.icon--moon` rules (`css/main.css`).
-  The mobile menu uses only `assets/icons/chevron-down-13.svg` (13 px); when
-  open it is flipped with `rotate(180deg)` and a short transform transition.
-  `chevron-up-13`, `chevron-up-20` and `chevron-down-20` are not used. The same
-  single-chevron flip (at every breakpoint) is used by `.disclosure-toggle`
-  ("Раскрыть / Свернуть инструменты").
+  The mobile menu uses `assets/icons/plus-13.svg` (13 px): closed it is a plus,
+  when open it rotates 45deg into a cross with the same short transform
+  transition (and reverses on close); `.menu-toggle .menu-toggle__plus` maps
+  `--icon-url`. `chevron-down-13.svg` remains the source for the inline
+  `.icon--down` chevron (used by `.disclosure-toggle`, which flips 180deg);
+  `chevron-up-13`, `chevron-up-20` and `chevron-down-20` are not used.
 - **Custom cursors** live in `site.md` → `## Курсоры` and become `--cursor-*`
   variables via `cases.js`; `variables.css` repeats the same defaults for the
   static case pages. The SVG files are **label-free** (one file per state, same

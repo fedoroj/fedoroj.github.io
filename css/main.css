@@ -994,13 +994,13 @@ section {
   letter-spacing: inherit;
   white-space: nowrap;
 }
-.menu-toggle .menu-toggle__chevron {
-  --icon-url: url("../assets/icons/chevron-down-13.svg");
+.menu-toggle .menu-toggle__plus {
+  --icon-url: url("../assets/icons/plus-13.svg");
   transform-origin: center;
   transition: transform var(--duration-short) ease;
 }
-.menu-toggle[aria-expanded="true"] .menu-toggle__chevron {
-  transform: rotate(180deg);
+.menu-toggle[aria-expanded="true"] .menu-toggle__plus {
+  transform: rotate(45deg);
 }
 /* Вне плавающей шапки переключателям не нужна размытая подложка. */
 .site-header .header-outline {
@@ -1046,13 +1046,13 @@ section {
   height: var(--icon-size-navigation);
 }
 
-/* Шеврон мобильного меню — 13 px, как исходная иконка. */
-.menu-toggle .menu-toggle__chevron {
+/* Плюс мобильного меню — 13 px; при открытии поворачивается на 45° в крест. */
+.menu-toggle .menu-toggle__plus {
   width: 13px;
   height: 13px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .menu-toggle .menu-toggle__chevron { transition: none; }
+  .menu-toggle .menu-toggle__plus { transition: none; }
 }
 
 /* На телефоне долгое нажатие не должно выделять подписи «МЕНЮ», «EN»/«RU».
