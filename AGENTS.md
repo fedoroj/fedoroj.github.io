@@ -456,9 +456,12 @@ These decisions were made deliberately; do not roll them back:
 - **Theme switch icons are embedded in CSS as data URIs.** This is not a whim:
   the icons are drawn with `mask`, and if the mask file fails to load the
   browser paints nothing — on a dark background the button "disappears". The
-  files `assets/icons/sun-20.svg` and `moon-20.svg` remain the source: if you
-  change an icon, re-encode it into a data URI in the `.icon--sun` /
-  `.icon--moon` rules (`css/main.css`).
+  files `assets/icons/sun-20.svg` and `moon-20.svg` are the desktop source;
+  `assets/icons/sun-16.svg` and `moon-16.svg` are embedded as data URIs in the
+  `@media (max-width: 1024px)` override, where `.theme-switch .icon` is 16px
+  (zero-state theme button is 26px so the language-to-theme gap stays 10px).
+  If you change an icon, re-encode it into the matching `.icon--sun` /
+  `.icon--moon` rule in `css/main.css`.
   The mobile menu uses `assets/icons/plus-13.svg` (13 px): closed it is a plus,
   when open it rotates 45deg into a cross with the same short transform
   transition (and reverses on close); `.menu-toggle .menu-toggle__plus` maps
