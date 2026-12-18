@@ -179,7 +179,9 @@ section {
   width: var(--status-dot-size);
   height: var(--status-dot-size);
   aspect-ratio: 1;
-  border-radius: var(--radius-circle);
+  /* Полное скругление (999px-токен; на 5px-точке clamped до круга) —
+     без percentage-скругления, чтобы избежать squircle-эффекта. */
+  border-radius: var(--radius-full);
   background: var(--color-status-available);
   animation: status-pulse var(--duration-status-pulse) ease-in-out infinite;
 }
