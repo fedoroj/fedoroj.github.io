@@ -660,8 +660,6 @@ document.addEventListener('click', function(event) {
 // CTA появляются, когда hero полностью прошёл под верхней границей окна.
 var headerActions = document.getElementById('headerActions');
 var headerHero = document.getElementById('hero');
-// ?header=motion — прототип: две новые кнопки выезжают и уезжают.
-var headerMotion = new URLSearchParams(location.search).get('header') === 'motion';
 var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 var headerActionsVisible = false;
 var headerActionsTimer = 0;
@@ -692,13 +690,13 @@ function showHeaderActions() {
   stopHeaderActionsAnimation();
   headerActions.hidden = false;
   headerActionsVisible = true;
-  if (headerMotion && !reducedMotion.matches) animateHeaderActions('in');
+  if (!reducedMotion.matches) animateHeaderActions('in');
 }
 function hideHeaderActions() {
   if (headerActions.hidden) { headerActionsVisible = false; return; }
   stopHeaderActionsAnimation();
   headerActionsVisible = false;
-  if (!headerMotion || reducedMotion.matches) { headerActions.hidden = true; return; }
+  if (reducedMotion.matches) { headerActions.hidden = true; return; }
   animateHeaderActions('out');
   headerActionsTimer = setTimeout(function() {
     headerActions.hidden = true;

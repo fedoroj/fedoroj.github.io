@@ -832,9 +832,9 @@ at every width.
   drops in. A spacer keeps the header height in the flow, so the page does not
   jump.
 - **CTA**: once the hero has scrolled past, CV and Telegram are added to the
-  right cluster. With the `?header=motion` prototype flag they fade and slide
-  in from the right with a 45 ms stagger, and slide back out the same way when
-  the hero returns; without the flag they appear and disappear at once.
+  right cluster. They fade and slide in from the right with a 45 ms stagger,
+  and slide back out the same way when the hero returns (220 ms per button,
+  `cubic-bezier(0.2, 0.7, 0.3, 1)`), always unless reduced motion is on.
 
 The zero state does not animate and scrolls away with the page. Scrolling back
 to the top fades the pinned glass bar out (`is-fading-out`) before it becomes
@@ -843,9 +843,8 @@ the top of the viewport (`HEADER_FADE_AT` = the header's own height), not
 100–150 px earlier. Reduced motion disables the drop-in, the CTA motion and
 the fade.
 
-**Prototype flags** (query string only, no default behaviour): `?header=motion`
-adds the CTA slide in/out. It is applied in `js/main.js`; remove the flag when
-the variant is rejected.
+**Prototype flags**: none currently; the CTA slide in/out is the default
+behaviour of `js/main.js`.
 
 **Hero subtitle** uses the display face of the name (Lebowski, 20 px, bold,
 uppercase) as the default. It is one line sized by its text, so it overflows
