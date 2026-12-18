@@ -3068,6 +3068,12 @@ a[data-fancybox] :where(*) {
     width: var(--logo-width-sm);
     justify-self: start;
   }
+  /* В нулевом состоянии у шапки нет рамки: при открытии меню первая строка
+     должна остаться 40px, иначе лого/меню/язык/тема дёргаются вверх на 1px
+     из-за вычитания толщины рамки, которое нужно только закреплённой шапке. */
+  .site-header:not(.is-pinned):has(.fixed-nav.is-open) {
+    grid-template-rows: var(--mobile-header-height) 1fr;
+  }
   .site-header:not(.is-pinned) .menu-toggle {
     margin-left: var(--space-2);
   }
