@@ -3055,18 +3055,21 @@ a[data-fancybox] :where(*) {
     color: var(--btn-text-hover);
   }
 }
-/* Нулевое состояние шапки: у темы и языка нет обводки, кликабельная
-   область — квадрат 40×40. По краям одинаково: 4px header-паддинга плюс
-   внутренние 4px логотипа и 4px (2px сдвига группы) у иконки темы —
-   визуально ровно 8px и слева, и справа; зазор между языком и темой
-   сохраняет прежний вид за счёт центрирования внутри кнопок. */
+/* Нулевое состояние шапки: лого+меню слева, язык+тема справа, по краям 8px.
+   Логотип-кнопка равен ширине знака (32px), чтобы знак начинался от паддинга;
+   иконка темы и подпись языка прижаты к правому краю своих кнопок, чтобы
+   визуальные 8px до края не зависели от внутреннего поля иконки. */
 @media (max-width: 1024px) {
   .site-header:not(.is-pinned) {
-    padding-inline: var(--space-1);
-    grid-template-columns: var(--control-size-header) max-content minmax(0, 1fr);
+    padding-inline: var(--space-2);
+    grid-template-columns: auto max-content minmax(0, 1fr);
   }
   .site-header:not(.is-pinned) .fixed-nav .logo {
+    width: var(--logo-width-sm);
     justify-self: start;
+  }
+  .site-header:not(.is-pinned) .menu-toggle {
+    margin-left: var(--space-2);
   }
   .site-header:not(.is-pinned) :is(.theme-switch, .lang-btn).header-outline {
     box-sizing: border-box;
@@ -3080,7 +3083,13 @@ a[data-fancybox] :where(*) {
   .site-header:not(.is-pinned) .fixed-preferences {
     gap: 0;
     padding-right: 0;
-    margin-right: -2px;
+  }
+  .site-header:not(.is-pinned) .lang-btn {
+    justify-content: flex-end;
+    padding-right: var(--space-0-5);
+  }
+  .site-header:not(.is-pinned) .theme-switch {
+    justify-content: flex-end;
   }
   .site-header:not(.is-pinned) :is(.theme-switch, .lang-btn)::before {
     display: none;
