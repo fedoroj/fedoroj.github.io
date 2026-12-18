@@ -3056,8 +3056,17 @@ a[data-fancybox] :where(*) {
   }
 }
 /* Нулевое состояние шапки: у темы и языка нет обводки, кликабельная
-   область — квадрат 40×40. */
+   область — квадрат 40×40. Паддинг по краям одинаковый: 8px до видимого
+   логотипа и 8px до иконки темы. */
 @media (max-width: 1024px) {
+  .site-header:not(.is-pinned) {
+    padding-inline: var(--space-2);
+    grid-template-columns: var(--control-size-header) max-content minmax(0, 1fr);
+  }
+  .site-header:not(.is-pinned) .fixed-nav .logo {
+    justify-self: start;
+    justify-content: flex-start;
+  }
   .site-header:not(.is-pinned) :is(.theme-switch, .lang-btn).header-outline {
     box-sizing: border-box;
     width: 32px;
@@ -3067,8 +3076,12 @@ a[data-fancybox] :where(*) {
     border-radius: 0;
     background: transparent;
   }
+  .site-header:not(.is-pinned) .theme-switch {
+    justify-content: flex-end;
+  }
   .site-header:not(.is-pinned) .fixed-preferences {
     gap: 0;
+    padding-right: 0;
   }
   .site-header:not(.is-pinned) :is(.theme-switch, .lang-btn)::before {
     display: none;
