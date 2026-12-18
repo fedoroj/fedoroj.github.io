@@ -338,6 +338,15 @@
     const description = fields(s, 'Описание', ['Текст'])['Текст'];
     const state = fields(s, 'Статус', ['Текст'])['Текст'];
     const caseCloseLabel = fields(s, 'Окно кейса', ['Кнопка закрытия'])['Кнопка закрытия'];
+    const cvWindow = s['Окно CV'] ? fields(s, 'Окно CV', ['Заголовок', 'Скачать', 'Открыть в новой вкладке', 'Подсказка', 'Кнопка закрытия']) : null;
+    const cvModal = cvWindow ? {
+      title: cvWindow['Заголовок'],
+      download: cvWindow['Скачать'],
+      open: cvWindow['Открыть в новой вкладке'],
+      hint: cvWindow['Подсказка'],
+      close: cvWindow['Кнопка закрытия'],
+      pdf: cvWindow.PDF && cvWindow.PDF.ru ? localizedUrl(cvWindow.PDF.ru, cvWindow.PDF.en || cvWindow.PDF.ru) : null
+    } : null;
     const buttons = Object.fromEntries(rows(s, 'Кнопки').map(([key, ru, en, href, hrefEn]) => [key, { label: pair(ru, en), href: localizedUrl(href, hrefEn) }]));
     if (!buttons.Telegram || !buttons.CV) throw new Error('Нужны строки Telegram и CV');
     // «Описание» необязательно: строку можно удалить, и подпись исчезнет.
@@ -427,7 +436,7 @@
     const cursorLabels = s['Подписи курсоров'] ? fields(s, 'Подписи курсоров', []) : {};
     const loadingLabels = s['Состояния контента'] ? fields(s, 'Состояния контента', []) : {};
     return { cursors: cursorValues(s), tabSettings, favicon, toastLabels, contextMenuLabels, cursorLabels, loadingLabels, nav, hero, avatar, avatarMedia: url(media['Превью'] || media.GIF, base, true), avatarType: mediaType(media['Превью'] || media.GIF, media['Тип превью'] || 'auto'), avatarPoster: media['Постер'] ? url(media['Постер'], base, true) : null, video: url(media['Видео'], base, true),
-      description, state, caseCloseLabel, buttons, works, cards, archive, archiveCards, gallery, artifacts, about, aboutPhoto, aboutSummary, aboutExperience, aboutTools, aboutIntro, publications, publicationItems, contacts, contactLinks, footer };
+      description, state, caseCloseLabel, cvModal, buttons, works, cards, archive, archiveCards, gallery, artifacts, about, aboutPhoto, aboutSummary, aboutExperience, aboutTools, aboutIntro, publications, publicationItems, contacts, contactLinks, footer };
   }
   // В DOM живёт только версия текущего брейкпоинта: второй файл не грузим.
   // На телефоне можно подставить свой кадр (например, 3:4 вместо 16:9).
@@ -805,6 +814,25 @@
       }));
       updateActiveNav();
     });
+    if (data.cvModal) {
+      const cvModal = document.getElementById('cvDialog');
+      if (cvModal) {
+        if (data.cvModal.pdf) {
+          cvModal.dataset.pdfRu = data.cvModal.pdf.ru;
+          cvModal.dataset.pdfEn = data.cvModal.pdf.en || data.cvModal.pdf.ru;
+        }
+        const cvLabel = (selector, value) => {
+          const node = cvModal.querySelector(selector);
+          if (node && value) translated(node, value);
+        };
+        cvLabel('#cvDialogTitle', data.cvModal.title);
+        cvLabel('#cvDownload', data.cvModal.download);
+        cvLabel('#cvOpen', data.cvModal.open);
+        cvLabel('#cvHint', data.cvModal.hint);
+        const cvClose = cvModal.querySelector('.cv-modal__close');
+        if (cvClose) translated(cvClose, data.cvModal.close, true);
+      }
+    }
     text('#heroName', data.hero['Имя']); text('#heroSubtitle', data.hero['Подзаголовок']);
     text('#avatarCaption', data.avatar['Подпись']); text('#heroStatus', data.state);
     text('#aboutVideoHint', data.avatar['Подсказка звука']);
