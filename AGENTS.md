@@ -457,9 +457,9 @@ These decisions were made deliberately; do not roll them back:
   the icons are drawn with `mask`, and if the mask file fails to load the
   browser paints nothing — on a dark background the button "disappears". The
   files `assets/icons/sun-20.svg` and `moon-20.svg` are the desktop source;
-  `assets/icons/sun-16.svg` and `moon-16.svg` are embedded as data URIs in the
-  `@media (max-width: 1024px)` override, where `.theme-switch .icon` is 16px
-  (zero-state theme button is 26px so the language-to-theme gap stays 10px).
+  `assets/icons/sun-18.svg` and `moon-18.svg` are embedded as data URIs in the
+  `@media (max-width: 1024px)` override, where `.theme-switch .icon` is 18px
+  (zero-state theme button is 28px so the language-to-theme gap stays 10px).
   If you change an icon, re-encode it into the matching `.icon--sun` /
   `.icon--moon` rule in `css/main.css`.
   The mobile menu uses `assets/icons/plus-13.svg` (13 px): closed it is a plus,
