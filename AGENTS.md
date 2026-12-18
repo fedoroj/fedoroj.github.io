@@ -699,11 +699,15 @@ These decisions were made deliberately; do not roll them back:
   its default colour on hover. The mask keeps the effect inside the button;
   do not remove it. Hidden where the control has no border (zero header state,
   desktop theme/language) and under reduce motion.
-- **Availability dot**: 6 px, 2.6 s cycle. It stays fully opaque until the
-  radar ring reaches its limit at 65%, then extinguishes; the ring grows to 3×
-  and fades over the same 65%. In the dark theme the core is white with a green
-  ring and green glow; in the light theme it stays green. Under
-  `prefers-reduced-motion` the dot remains visible and the ring is removed.
+- **Availability dot**: 6 px, 2.6 s cycle. It stays fully opaque until 65%,
+  then extinguishes during 65–78%, stays hidden 78–94% and fades back in by
+  100%. The ring copies the Brejkish/SafariTrader "Online status Pulse": it is
+  a 16 px bordered circle (`inset: -5px`) that starts at `scale(0.1)` with
+  opacity 0, peaks at 60% opacity around 35%, expands to `scale(1.2)` and
+  reaches opacity 0 by 65% (then rests invisible till 100%). In the dark theme
+  the core is white with a green ring and green glow; in the light theme it
+  stays green. Under `prefers-reduced-motion` the dot remains visible and the
+  ring is removed.
 - **Fancybox scrollbar**: the viewer hides the page scrollbar (its CSS sets
   `overflow: visible` on `html` plus `hide-scrollbar` on body). Do not force it
   back: a browser scrollbar paints above the viewer overlay. The stable

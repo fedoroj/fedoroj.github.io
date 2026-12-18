@@ -183,12 +183,13 @@ section {
   background: var(--color-status-available);
   animation: status-pulse var(--duration-status-pulse) ease-in-out infinite;
 }
-/* Мини-радар: кольцо стартует, когда точка полностью непрозрачна,
-   расширяется и гаснет за первую половину цикла. */
+/* Волна как в Online status Pulse (Brejkish / SafariTrader): контурное
+   кольцо стартует из центра точки, разгорается к середине и гаснет, не
+   дожидаясь конца цикла; дальше вместе с точкой уходит в паузу. */
 .hero-status__dot::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -5px;
   box-sizing: border-box;
   border: 1px solid var(--color-status-available);
   border-radius: var(--radius-circle);
@@ -198,12 +199,15 @@ section {
 }
 @keyframes status-radar {
   0% {
-    transform: scale(1);
-    opacity: 0.45;
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.6;
   }
   65%,
   100% {
-    transform: scale(3);
+    transform: scale(1.2);
     opacity: 0;
   }
 }
