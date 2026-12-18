@@ -702,9 +702,11 @@ These decisions were made deliberately; do not roll them back:
 - **Availability dot**: 5 px, 2.6 s cycle. It stays fully opaque until 65%,
   then extinguishes during 65–78%, stays hidden 78–94% and fades back in by
   100%. The ring copies the Brejkish/SafariTrader "Online status Pulse": it is
-  a 15 px bordered circle (`inset: -5px`) that starts at `scale(0.1)` with
-  opacity 0, peaks at 60% opacity around 35%, expands to `scale(1.2)` and
-  reaches opacity 0 by 65% (then rests invisible till 100%). In the dark theme
+  a 15 px bordered circle (`inset: -5px`) that starts at `scale(0.1)`; in the
+  light theme it starts at the dot's opacity (1, same colour, slightly more
+  noticeable), in the dark theme from opacity 0, peaks at 60% opacity around
+  35%, expands to `scale(1.2)` and reaches opacity 0 by 65% (then rests
+  invisible till 100%). In the dark theme
   the core is white with a green ring and a stronger double green glow
   (`0 0 9px 2px` at 100% + `0 0 22px 7px` at 65%); in the light theme it stays
   green. Under `prefers-reduced-motion` the dot remains visible and the ring is
