@@ -3093,7 +3093,8 @@ a[data-fancybox] :where(*) {
   .site-header:not(.is-pinned) .lang-btn {
     justify-content: flex-end;
   }
-  .site-header:not(.is-pinned) .theme-switch {
+  .site-header:not(.is-pinned) .theme-switch.header-outline {
+    width: calc(var(--control-height-header) - 2px);
     justify-content: flex-end;
   }
   .site-header:not(.is-pinned) :is(.theme-switch, .lang-btn)::before {
