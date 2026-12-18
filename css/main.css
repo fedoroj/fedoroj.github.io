@@ -3055,13 +3055,13 @@ a[data-fancybox] :where(*) {
     color: var(--btn-text-hover);
   }
 }
-/* Нулевое состояние шапки: лого+меню слева, язык+тема справа, по краям 8px.
+/* Нулевое состояние шапки: лого+меню слева, язык+тема справа, по краям 12px.
    Логотип-кнопка равен ширине знака (32px), чтобы знак начинался от паддинга;
    иконка темы и подпись языка прижаты к правому краю своих кнопок, чтобы
-   визуальные 8px до края не зависели от внутреннего поля иконки. */
+   визуальные 12px до края не зависели от внутреннего поля иконки. */
 @media (max-width: 1024px) {
   .site-header:not(.is-pinned) {
-    padding-inline: var(--space-2);
+    padding-inline: var(--space-3);
     grid-template-columns: auto max-content minmax(0, 1fr);
   }
   .site-header:not(.is-pinned) .fixed-nav .logo {
