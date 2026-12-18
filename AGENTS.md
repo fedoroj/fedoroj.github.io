@@ -835,6 +835,11 @@ at every width.
   in from the right with a 45 ms stagger, and slide back out the same way when
   the hero returns; without the flag they appear and disappear at once.
 
+In the zero state on ≤1024px the visible logo mark starts 4px (`space-1`) from
+the left edge and the 20px theme icon ends 4px from the right edge: the first
+grid column is `--control-size-header` (40px) with the logo `justify-self: start`,
+and `.theme-switch` uses `justify-content: end` inside the 32px button (group
+`padding-right: space-1`). The pinned state keeps its own spacing.
 The zero state does not animate and scrolls away with the page. Scrolling back
 to the top fades the pinned glass bar out (`is-fading-out`) before it becomes
 static again: the fade starts only when the bottom of the zero header reaches
