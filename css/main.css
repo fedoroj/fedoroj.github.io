@@ -1991,8 +1991,8 @@ section {
   font-optical-sizing: auto;
   margin-top: var(--article-heading-gap);
 }
-/* Заголовок и следующий за ним блок — одна смысловая группа, но шаг после
-   заголовка (H2 — 24px, H3–H6 — 20px) всегда больше абзацного (16px).
+/* Заголовок и следующий за ним блок — одна смысловая группа: после любого
+   заголовка 20px — ближе, чем было, но всё ещё больше абзацного шага 16px.
    Правило действует и для медиа. */
 .case-modal__content :is(h1, h2) + :is(p, ul, ol, blockquote, .article-table, .article-media) {
   margin-top: var(--article-heading-text-gap);
