@@ -1970,14 +1970,10 @@ section {
 .case-modal__content > * + * {
   margin-top: var(--article-block-gap);
 }
-/* Медиа без подписи не резервирует 24px: до него 16px во всех брейкпоинтах. */
-.case-modal__content > .article-media:not(:first-child):not(:has(figcaption)) {
-  margin-top: var(--space-4);
-}
-/* Первый блок статьи — обложка из карточки. Заголовок стоит к ней ближе,
-   чем обычные блоки друг к другу. */
+/* Первый блок статьи — обложка из карточки. До заголовка — тот же шаг,
+   что и между остальными блоками: 24px, без отдельного «зазора» в 8px. */
 .case-modal__content > :first-child + h1 {
-  margin-top: var(--space-2);
+  margin-top: var(--article-block-gap);
 }
 .case-modal__content :is(h1, h2, h3, h4, h5, h6) {
   color: var(--article-heading-color);
@@ -1990,8 +1986,13 @@ section {
   font-optical-sizing: auto;
   margin-top: var(--article-heading-gap);
 }
-.case-modal__content :is(h1, h2, h3, h4, h5, h6) + :is(p, ul, ol, blockquote, .article-table) {
+/* Заголовок и следующий за ним блок — одна смысловая группа: после H2
+   оставляем 16px, после H3–H6 — 12px. Правило действует и для медиа. */
+.case-modal__content :is(h1, h2) + :is(p, ul, ol, blockquote, .article-table, .article-media) {
   margin-top: var(--article-heading-text-gap);
+}
+.case-modal__content :is(h3, h4, h5, h6) + :is(p, ul, ol, blockquote, .article-table, .article-media) {
+  margin-top: var(--article-subheading-text-gap);
 }
 .case-modal__content h1 {
   font-size: var(--article-h1);
@@ -2001,15 +2002,19 @@ section {
 }
 .case-modal__content h3 {
   font-size: var(--article-h3);
+  margin-top: var(--article-subheading-gap);
 }
 .case-modal__content h4 {
   font-size: var(--article-h4);
+  margin-top: var(--article-minor-heading-gap);
 }
 .case-modal__content h5 {
   font-size: var(--article-h5);
+  margin-top: var(--article-minor-heading-gap);
 }
 .case-modal__content h6 {
   font-size: var(--article-h6);
+  margin-top: var(--article-minor-heading-gap);
 }
 .case-modal__content > :first-child {
   margin-top: 0;
@@ -2584,11 +2589,11 @@ section {
 .case-skeleton__media {
   width: 100%;
   aspect-ratio: var(--media-placeholder-ratio);
-  /* Первым идёт медиа, как в статье; заголовок — уже под ним. */
-  margin-block: var(--space-0) var(--space-2);
+  /* Первым идёт медиа, как в статье; заголовок — уже под ним, через 24px. */
+  margin-block: var(--space-0) var(--article-block-gap);
 }
 .case-skeleton__copy + .case-skeleton__copy {
-  margin-top: var(--article-block-gap);
+  margin-top: var(--article-heading-text-gap);
 }
 .case-skeleton__line {
   height: var(--space-3);

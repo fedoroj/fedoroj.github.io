@@ -834,9 +834,12 @@ html.hover-hue {
   --article-h6: 14px;
   --article-padding: var(--space-8); /* 32px внутри статьи */
   --article-padding-mobile: var(--space-4); /* 16px на телефонах */
-  --article-block-gap: var(--space-6); /* 24px между блоками */
-  --article-heading-text-gap: var(--space-4); /* 16px от заголовка до текста, списков и таблиц */
-  --article-heading-gap: var(--space-10); /* 40px перед разделом */
+  --article-block-gap: var(--space-6); /* 24px между абзацами, списками, медиа и таблицами */
+  --article-heading-gap: var(--space-12); /* 48px перед H2: главный раздел статьи */
+  --article-subheading-gap: var(--space-10); /* 40px перед H3: подраздел внутри H2 */
+  --article-minor-heading-gap: var(--space-8); /* 32px перед H4–H6 */
+  --article-heading-text-gap: var(--space-4); /* 16px от H1/H2 до текста, списков, таблиц и медиа */
+  --article-subheading-text-gap: var(--space-3); /* 12px от H3–H6 до текста, списков, таблиц и медиа */
   --shadow-case: 0 16px 64px var(--palette-black-30);
 }
 
