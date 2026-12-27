@@ -876,7 +876,7 @@ event refreshes state, so no header animation replays. The scrollbar lock sets
 `window.scrollY` to 0 — that technical scroll must never drive header state.
 
 **Prototype flags** (query string only, no default behaviour): `?logo=text`
-replaces the nav SVG mark with the wordmark `С.Ф.` / `S.F.` (language-aware via
+replaces the nav SVG mark with the wordmark `СФ` / `SF` (language-aware via
 `data-ru`/`data-en` on `.nav-wordmark` inside `index.html`). At every
 breakpoint the wordmark is set like a nav item (Geist Mono, 13px, regular,
 inherited line-height and tracking) but uppercase — no Lebowski heading style.
@@ -884,7 +884,7 @@ On mobile/tablet (≤1024px) the logo grid column and button hug the word in all
 three header states (zero, pinned, pinned + CTA): `grid-template-columns: auto
 max-content minmax(0, 1fr)`, logo width auto, menu `margin-left: 8px`, so there
 is no extra 32/40px wrapper and the visual 12px gaps from the edge and to
-«МЕНЮ» stay for both `С.Ф.` and `S.F.`. `html.nav-logo-text` hides `.nav-mark` and
+«МЕНЮ» stay for both `СФ` and `SF`. `html.nav-logo-text` hides `.nav-mark` and
 shows `.nav-wordmark`; without the flag the masked SVG stays untouched.
 `?sheet=gesture` turns the mobile case bottom sheet into a physics-driven one. Under this flag
 `html.case-sheet-gesture` disables the CSS keyframes on phones only, and
