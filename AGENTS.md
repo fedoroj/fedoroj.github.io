@@ -303,8 +303,11 @@ Paths in card tables are relative to the site root
 (`cases/<slug>/assets/...`); in the article itself, relative to the article
 folder (`assets/...`).
 
-- `Цвета тегов`: `red, orange, amber, yellow, lime, green, teal, cyan, blue,
-  indigo, violet, purple, pink, brown, gray`. Separate multiple values with `;`.
+- `Цвета тегов`: `red, orange, yellow, lime, green, cyan, blue, violet, purple,
+  pink, gray` — exactly the 11 colors from the Figma `tags` frame (node 24:15,
+  `SZxEyjee6Sgywh1mLAlJRI`). Separate multiple values with `;`. Each named
+  color maps to explicit `--tag-<name>-bg` / `--tag-<name>-fg` pairs for light
+  and dark themes in `css/variables.css`; the neutral outline style is separate.
 - `Тип`: `auto` (video by `.mp4`/`.webm`, everything else is an image), or an
   explicit `image`, `gif`, `video`. Needed for URLs without an extension.
 - `Ширина`: `full`, `min` or a pixel count.

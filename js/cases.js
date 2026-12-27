@@ -636,16 +636,23 @@
     const en = data.copy['Теги'].en.split(';').map(s => s.trim()).filter(Boolean);
     const tagPalette = ['blue', 'violet', 'green', 'pink', 'orange', 'lime', 'gray'];
     // Последовательность автоматических цветов сохраняем для существующих карточек.
-    const tagColors = [...tagPalette, 'red', 'yellow', 'amber', 'cyan', 'teal', 'purple', 'indigo', 'brown'];
-    const tagAliases = { grey: 'gray', turquoise: 'teal', aqua: 'cyan', gold: 'amber' };
+    // Именованные цвета — ровно те, что есть в Figma-фрейме «tags» (node 24:15).
+    const tagColors = ['red', 'orange', 'yellow', 'lime', 'green', 'cyan', 'blue', 'violet', 'purple', 'pink', 'gray'];
+    const tagAliases = { grey: 'gray', aqua: 'cyan' };
     ru.forEach((tag, i) => {
       const badge = element('span', 'work-tag', pair(tag.replace(/^#/, ''), (en[i] || tag).replace(/^#/, '')));
       const entered = (data.tagColors[i] || tagPalette[i % tagPalette.length]).trim().toLowerCase();
       const choice = tagAliases[entered] || entered;
-      const color = tagColors.includes(choice) ? `var(--tag-${choice})`
-        : /^hsla?\(/i.test(choice) && CSS.supports('color', choice) ? choice
-        : `var(--tag-${tagPalette[i % tagPalette.length]})`;
-      badge.style.setProperty('--tag-color', color);
+      if (tagColors.includes(choice)) {
+        badge.style.setProperty('--tag-bg', `var(--tag-${choice}-bg)`);
+        badge.style.setProperty('--tag-fg', `var(--tag-${choice}-fg)`);
+      } else if (/^hsla?\(/i.test(choice) && CSS.supports('color', choice)) {
+        badge.style.setProperty('--tag-color', choice);
+      } else {
+        const fallback = tagPalette[i % tagPalette.length];
+        badge.style.setProperty('--tag-bg', `var(--tag-${fallback}-bg)`);
+        badge.style.setProperty('--tag-fg', `var(--tag-${fallback}-fg)`);
+      }
       tags.append(badge);
     });
     // Порядок: описание, теги, затем ссылки.

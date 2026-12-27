@@ -119,7 +119,7 @@
 | Стиль тегов | neutral |
 | URL RU | cases/zinda-business/zinda-business-case.md |
 | URL EN | |
-<!-- Цвета тегов: red, orange, amber, yellow, lime, green, teal, cyan, blue, indigo, violet, purple, pink, brown, gray. Синонимы: grey, turquoise, aqua, gold. В строке «Цвета тегов» разделяйте значения точкой с запятой (;). -->
+<!-- Цвета тегов (из Figma): red, orange, yellow, lime, green, cyan, blue, violet, purple, pink, gray. Синонимы: grey, aqua. В строке «Цвета тегов» разделяйте значения точкой с запятой (;). -->
 
 | Русский | English | URL RU | URL EN |
 | --- | --- | --- | --- |
@@ -141,11 +141,11 @@
 | Название | Factory Director — производство | Factory Director — production |
 | Год | 2024 | 2024 |
 | Описание | Платформа для директоров производств: план и факт по цехам, заказы, простои и загрузка оборудования в одном окне. Заменила сводки из Excel и звонки начальников смен. Роль — продуктовый дизайнер | Platform for plant directors: plan and fact by workshop, orders, downtime and equipment load in one window. Replaced Excel reports and calls with shift supervisors. Role — product designer |
-| Теги | Rd; Or; Am; Yl; Lm; Gr; Tl; Cy; Bl; In; Vi; Pu; Pk; Br; Gy | Rd; Or; Am; Yl; Lm; Gr; Tl; Cy; Bl; In; Vi; Pu; Pk; Br; Gy |
+| Теги | Rd; Or; Yl; Lm; Gr; Cy; Bl; Vi; Pu; Pk; Gy | Rd; Or; Yl; Lm; Gr; Cy; Bl; Vi; Pu; Pk; Gy |
 
 | Параметр | Значение |
 | --- | --- |
-| Цвета тегов | red; orange; amber; yellow; lime; green; teal; cyan; blue; indigo; violet; purple; pink; brown; gray |
+| Цвета тегов | red; orange; yellow; lime; green; cyan; blue; violet; purple; pink; gray |
 | Логотип | assets/logos/drozzi.svg |
 | Ссылка логотипа | cases/factory-director/factory-director-case.md |
 | Стиль тегов | |
@@ -173,7 +173,7 @@
 
 | Параметр | Значение |
 | --- | --- |
-| Цвета тегов | green; lime; amber |
+| Цвета тегов | green; lime; yellow |
 | Логотип | assets/logos/natali.svg |
 | Ссылка логотипа | cases/natali/natali-case.md |
 | Стиль тегов | neutral |
@@ -229,7 +229,7 @@
 
 | Параметр | Значение |
 | --- | --- |
-| Цвета тегов | violet; purple; indigo |
+| Цвета тегов | violet; purple; blue |
 | Логотип | assets/logos/sf-logo.svg |
 | Ссылка логотипа | cases/chums/chums-case.md |
 | Стиль тегов | neutral |
@@ -537,11 +537,11 @@ Asana, ClickUp, Notion, Bitrix24, Figma, FigJam, Miro, Framer, Tilda, Pen and pa
 В таблице параметров каждого кейса есть «Цвета тегов»: перечислите цвета через `;` в порядке тегов.
 Строка `Стиль тегов` переключает оформление: пусто — цветные плашки, `neutral` — контурные с серым текстом.
 Строки `Логотип` и `Ссылка логотипа` добавляют иконку приложения 48×48 над названием: путь к файлу и адрес, куда ведёт клик. Пустой адрес — иконка без ссылки.
-Готовые цвета: `red` (красный), `orange` (оранжевый), `amber` (янтарный), `yellow` (жёлтый), `lime` (салатовый), `green` (зелёный), `teal` (бирюзовый), `cyan` (голубой), `blue` (синий), `indigo` (индиго), `violet` (фиолетовый), `purple` (пурпурный), `pink` (розовый), `brown` (коричневый), `gray` (серый).
-Также принимаются `grey`, `turquoise`, `aqua`, `gold` — синонимы `gray`, `teal`, `cyan`, `amber`. Регистр названия не важен.
+Готовые цвета: `red` (красный), `orange` (оранжевый), `yellow` (жёлтый), `lime` (салатовый), `green` (зелёный), `cyan` (голубой), `blue` (синий), `violet` (фиолетовый), `purple` (пурпурный), `pink` (розовый), `gray` (серый).
+Также принимаются `grey` и `aqua` — синонимы `gray` и `cyan`. Регистр названия не важен.
 Например: `blue; violet; green` или `blue; hsl(320deg 70% 40%); green`.
 Цвет один для обоих языков. Фон и текст автоматически адаптируются к теме.
-Готовые оттенки подобраны с контрастом текста к подложке не ниже 4,5:1 в обеих темах. При ручном вводе HSL или изменении токенов контраст нужно проверить заново.
+Цвета именованных тегов перенесены из Figma (фрейм «tags»): тёмная тема проходит контраст с запасом, в светлой у части оттенков он ниже 4,5:1. При ручном вводе HSL или изменении токенов контраст нужно проверить заново.
 Если цвет пропущен или записан с ошибкой, используется цвет из стандартной последовательности.
 Добавляя новый тег, добавьте его перевод и следующий цвет. Общая палитра и оформление — в variables.css и main.css.
 Карточка — мини-сторителлинг: сверху название, год, описание, теги и ссылки, ниже картинки друг за другом.

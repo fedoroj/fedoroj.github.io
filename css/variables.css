@@ -1030,30 +1030,39 @@ html[lang="en"] {
   --cursor-bubble-logo-stroke: var(--palette-emerald-30);
 }
 
-/* ТЕГИ КЕЙСОВ — базовые цвета выбираются по имени в site.md.
-   HSL можно менять здесь для всех тегов одного цвета сразу.
-   Сила цвета — его доля при смешивании с белым/чёрным для каждой темы. */
+/* ТЕГИ КЕЙСОВ — цвета перенесены из Figma «cursors-for-site-portfolio»,
+   фрейм «tags» (node 24:15): 11 именованных пар «подложка / текст»
+   отдельно для светлой и тёмной тем. Имена совпадают со site.md. */
 :root {
   --tag-height: 22px; /* Высота однострочного тега; длинный текст может переноситься. */
   --tag-padding-inline: var(--space-1-5); /* 6px слева и справа */
   --tag-radius: var(--radius-xs); /* 4px */
-  --tag-blue: hsl(215deg 75% 40%);
-  --tag-violet: hsl(258deg 60% 45%);
-  --tag-pink: hsl(320deg 70% 40%);
-  --tag-lime: hsl(85deg 65% 27%);
-  --tag-orange: hsl(18deg 85% 37%);
-  --tag-green: hsl(155deg 80% 25%);
-  --tag-gray: var(--palette-neutral-40);
-  /* Тёмные базовые оттенки обеспечивают читаемый текст на светлой плашке.
-     В тёмной теме текст осветляется, а подложка затемняется правилами ниже. */
-  --tag-red: hsl(0deg 75% 40%);
-  --tag-yellow: hsl(50deg 95% 24%);
-  --tag-amber: hsl(38deg 90% 28%);
-  --tag-cyan: hsl(190deg 85% 28%);
-  --tag-teal: hsl(175deg 70% 25%);
-  --tag-purple: hsl(280deg 65% 40%);
-  --tag-indigo: hsl(240deg 60% 42%);
-  --tag-brown: hsl(25deg 50% 32%);
+  /* Светлая тема (Figma → light theme). */
+  --tag-red-bg: #ffe5e6;
+  --tag-red-fg: #e50000;
+  --tag-orange-bg: #ffede5;
+  --tag-orange-fg: #e54500;
+  --tag-yellow-bg: #fff6cc;
+  --tag-yellow-fg: #b29500;
+  --tag-lime-bg: #eaffcc;
+  --tag-lime-fg: #599900;
+  --tag-green-bg: #eaffe5;
+  --tag-green-fg: #158000;
+  --tag-cyan-bg: #e5fbff;
+  --tag-cyan-fg: #00aacc;
+  --tag-blue-bg: #e5f0ff;
+  --tag-blue-fg: #006aff;
+  --tag-violet-bg: #ede5ff;
+  --tag-violet-fg: #7033ff;
+  --tag-purple-bg: #f7e5ff;
+  --tag-purple-fg: #aa00ff;
+  --tag-pink-bg: #ffe5f6;
+  --tag-pink-fg: #e50099;
+  --tag-gray-bg: #f1f2f3;
+  --tag-gray-fg: #5a6272;
+  /* Резерв для ручных hsl(...) в site.md: из одного цвета собираются
+     текст и подложка по силе смешивания. У именованных цветов выше
+     заданы точные пары из Figma. */
   --tag-text-strength: 100%;
   --tag-text-mix: var(--palette-black-100);
   --tag-bg-strength: 16%;
@@ -1065,6 +1074,29 @@ html[lang="en"] {
   --media-hairline: rgb(0 0 0 / 0.05);
 }
 [data-theme="dark"] {
+  /* Тёмная тема (Figma → dark theme). */
+  --tag-red-bg: #330000;
+  --tag-red-fg: #ff8080;
+  --tag-orange-bg: #351200;
+  --tag-orange-fg: #ffa680;
+  --tag-yellow-bg: #332a00;
+  --tag-yellow-fg: #ffea80;
+  --tag-lime-bg: #1e3300;
+  --tag-lime-fg: #caff80;
+  --tag-green-bg: #093300;
+  --tag-green-fg: #95ff80;
+  --tag-cyan-bg: #002b33;
+  --tag-cyan-fg: #80eaff;
+  --tag-blue-bg: #001a3d;
+  --tag-blue-fg: #80b5ff;
+  --tag-violet-bg: #17004d;
+  --tag-violet-fg: #b899ff;
+  --tag-purple-bg: #2c0042;
+  --tag-purple-fg: #dd99ff;
+  --tag-pink-bg: #330022;
+  --tag-pink-fg: #ff99dd;
+  --tag-gray-bg: #191b20;
+  --tag-gray-fg: #b5b8c0;
   --tag-text-strength: 45%;
   --tag-text-mix: var(--palette-white-100);
   --tag-bg-strength: 28%;

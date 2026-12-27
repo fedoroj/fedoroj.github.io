@@ -1527,7 +1527,9 @@ section {
   background: transparent;
   border: var(--border-width-thin) solid var(--tag-outline-border);
 }
-/* Некликабельные теги; цвет каждого задаётся из site.md. */
+/* Некликабельные теги; именованный цвет из site.md даёт точную пару
+   --tag-*-bg / --tag-*-fg из Figma. Ручной hsl(...) по-прежнему
+   смешивается через --tag-color и силу цвета. */
 .work-tag {
   display: inline-flex;
   align-items: center;
@@ -1540,8 +1542,8 @@ section {
   font-weight: var(--fw-regular);
   line-height: var(--main-copy-line-height, var(--lh-heading));
   overflow-wrap: anywhere;
-  color: color-mix(in srgb, var(--tag-color, var(--tag-blue)) var(--tag-text-strength), var(--tag-text-mix));
-  background: color-mix(in srgb, var(--tag-color, var(--tag-blue)) var(--tag-bg-strength), var(--tag-bg-mix));
+  color: var(--tag-fg, color-mix(in srgb, var(--tag-color, var(--tag-blue-fg)) var(--tag-text-strength), var(--tag-text-mix)));
+  background: var(--tag-bg, color-mix(in srgb, var(--tag-color, var(--tag-blue-fg)) var(--tag-bg-strength), var(--tag-bg-mix)));
 }
 .work-links {
   display: flex;
