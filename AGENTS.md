@@ -875,8 +875,13 @@ saved scroll position was restored. On release the scroll is restored before the
 event refreshes state, so no header animation replays. The scrollbar lock sets
 `window.scrollY` to 0 — that technical scroll must never drive header state.
 
-**Prototype flags** (query string only, no default behaviour): `?sheet=gesture`
-turns the mobile case bottom sheet into a physics-driven one. Under this flag
+**Prototype flags** (query string only, no default behaviour): `?logo=text`
+replaces the nav SVG mark with the wordmark `СФ` / `SF` (language-aware via
+`data-ru`/`data-en` on `.nav-wordmark` inside `index.html`) set in Lebowski
+like `.section-label` (20px, bold, uppercase, line-height 1). It works at
+every breakpoint; `html.nav-logo-text` hides `.nav-mark` and shows
+`.nav-wordmark`; without the flag the masked SVG stays untouched.
+`?sheet=gesture` turns the mobile case bottom sheet into a physics-driven one. Under this flag
 `html.case-sheet-gesture` disables the CSS keyframes on phones only, and
 `js/cases.js` drives enter/settle/close with WAAPI: the sheet follows the
 finger 1:1, closes on a downward flick (`> 0.5 px/ms`) or after dragging
