@@ -2994,7 +2994,6 @@ a[data-fancybox] :where(*) {
     inset: 0;
     z-index: 1000;
     background: var(--color-case-sheet-backdrop);
-    animation: case-backdrop-in var(--duration-normal) ease both;
   }
   .case-modal {
     inset: auto 0 0;
@@ -3031,11 +3030,9 @@ a[data-fancybox] :where(*) {
     border-radius: var(--radius-2xl);
     background: var(--color-case-sheet-handle);
   }
-  .case-modal[open] { animation: case-sheet-in var(--duration-long) ease both; }
-  /* Закрытие: панель уезжает вниз, подложка гаснет. Класс ставит closeCaseDialog()
-     в js/cases.js, после animationend диалог закрывается по-настоящему. */
-  .case-modal.is-closing { animation: case-sheet-out var(--duration-long) ease both; }
-  .case-sheet-backdrop.is-closing { animation: case-backdrop-out var(--duration-normal) ease both; }
+  /* Запасной жест без WAAPI и при reduced motion: лист следует за пальцем
+     через CSS-переменную, закрытие происходит сразу. Основную анимацию
+     открытия/закрытия/возврата ведёт WAAPI в js/cases.js. */
   .case-modal[open].is-dragging {
     translate: 0 var(--case-sheet-drag, 0px);
   }
@@ -3061,26 +3058,6 @@ a[data-fancybox] :where(*) {
     bottom: max(var(--space-2), env(safe-area-inset-bottom));
     margin: var(--space-0);
     width: calc(100% - var(--space-2) * 2);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .case-modal[open], .case-modal.is-closing,
-    .case-sheet-backdrop, .case-sheet-backdrop.is-closing { animation: none; }
-  }
-}
-@keyframes case-sheet-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
-@keyframes case-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes case-sheet-out { from { transform: translateY(0); } to { transform: translateY(100%); } }
-@keyframes case-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
-
-/* ?sheet=gesture: анимациями листа и подложки управляет WAAPI (js/cases.js),
-   чтобы жест мог перехватить панель в любой момент. Отключаем CSS-keyframes
-   только для этого флага на телефоне; без флага всё как раньше. */
-@media (max-width: 767px) {
-  html.case-sheet-gesture .case-modal[open],
-  html.case-sheet-gesture .case-modal.is-closing,
-  html.case-sheet-gesture .case-sheet-backdrop:not([hidden]),
-  html.case-sheet-gesture .case-sheet-backdrop.is-closing {
-    animation: none;
   }
 }
 

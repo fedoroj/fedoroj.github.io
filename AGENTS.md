@@ -325,20 +325,28 @@ No code changes are needed.
 
 ### 4.1. Case dialog and closing
 
-On phones a case opens as a bottom sheet: the panel slides up, and on close it
-**slides down** (`case-sheet-out` in `main.css`). The animation is started by
-`closeCaseDialog()` in `js/cases.js`: it adds the `is-closing` class, waits for
-`animationend` and only then calls `dialog.close()`.
+On phones a case opens as a bottom sheet driven by WAAPI in `js/cases.js`
+(there are no CSS keyframes for the mobile sheet): the panel slides up over
+460 ms, follows the finger 1:1, closes on a downward flick (`> 0.5 px/ms`) or
+after dragging `max(96px, 28% of sheet height)`, snaps back with
+`cubic-bezier(0.32, 0.72, 0, 1)` (settle 420 ms, close 320 ms), rubber-bands
+upward up to 44 px, and ties the backdrop opacity to `1 − y / height`. Touching
+the sheet during enter, settle or close catches the current visual frame and
+continues the gesture from there. A drag starting on the handle works at any
+article scroll position; the article body still only drags from
+`scrollTop === 0`.
 
 That is why **you must not call `dialog.close()` directly** — the dialog would
 slam shut without animation. Every close path (the "Закрыть" button, a click
-outside, Escape, swipe down) goes through `closeCaseDialog()`. The `close` event
-is asynchronous, so before calling `dialog.close()` the backdrop is pinned to
-`opacity: 0`; otherwise removing the closing class/animation could flash it back
-to full opacity for a frame. `syncCaseSheet()` clears that inline opacity on the
-next open. Swiping the strip at the top of the panel works at any article scroll
-position; swiping the article itself works only when it is at the top. On
-tablets and desktops the dialog closes instantly; there is no slide there.
+outside, Escape, swipe down) goes through `closeCaseDialog()`: on phones it
+delegates to `closeCaseSheet()` (WAAPI), on tablets/desktops it keeps the
+fade/scale `overlay-out`. The `close` event is asynchronous, so before calling
+`dialog.close()` the backdrop is pinned to `opacity: 0`; otherwise removing the
+closing class/animation could flash it back to full opacity for a frame.
+`syncCaseSheet()` clears that inline opacity on the next open.
+`prefers-reduced-motion` (or a browser without `dialog.animate`) closes
+instantly; dragging still follows the finger through `--case-sheet-drag`. On
+tablets and desktops there is no slide — only the dialog fade/scale.
 
 Article body text size is the `--article-font-size` token (`14px`); it also
 applies to tables inside a case.
@@ -812,6 +820,9 @@ does not enter search, but links from it are followed.
 - Do not commit `.DS_Store`, archives or video sources.
 - Do not wrap the stylesheets in `@layer` and do not add a framework/build
   step: the site must stay plain CSS/JS (see 3.2.1 for the layer regression).
+- Do not push unfinished prototype features or leave query flags behind on
+  `main`; merge the approved behaviour without its flag or remove both (see
+  section 19).
 
 ## 12. Division of work
 
@@ -881,20 +892,9 @@ saved scroll position was restored. On release the scroll is restored before the
 event refreshes state, so no header animation replays. The scrollbar lock sets
 `window.scrollY` to 0 — that technical scroll must never drive header state.
 
-**Prototype flags** (query string only, no default behaviour):
-`?sheet=gesture` turns the mobile case bottom sheet into a physics-driven one. Under this flag
-`html.case-sheet-gesture` disables the CSS keyframes on phones only, and
-`js/cases.js` drives enter/settle/close with WAAPI: the sheet follows the
-finger 1:1, closes on a downward flick (`> 0.5 px/ms`) or after dragging
-`max(96px, 28% of sheet height)`, snaps back with the iOS curve
-`cubic-bezier(0.32, 0.72, 0, 1)` (open 460 ms, settle 420 ms, close 320 ms),
-rubber-bands upward up to 44 px, and ties the backdrop opacity to
-`1 − y / height`. Touching the sheet during enter, settle or close catches the
-current visual frame and continues the gesture from there. A drag starting on
-the handle works at any article scroll position; the article body still only
-drags from `scrollTop === 0`. `prefers-reduced-motion` falls back to the old
-instant path. Without the flag the original CSS animations and 80 px threshold
-stay untouched. Prototype flags are listed here; no other flags are active.
+**Prototype flags**: none currently. The mobile case-sheet physics described in
+4.1 is the default behaviour, not a flag. How test features, flags and pushes to
+`main` are handled is documented in section 19.
 
 **Hero subtitle** uses the display face of the name (Lebowski, 20 px, bold,
 uppercase) as the default. It is one line sized by its text, so it overflows
@@ -1141,3 +1141,21 @@ touching JS if you keep the `site.md` structure and folder layout.
 | An edit landed in a look-alike folder | two directories with different Unicode dashes | check `pwd` and `git status` |
 | CI fails after a CSS/JS edit | `build_index.py` was not run | run the build and commit |
 | `git push` rejected | the owner pushed meanwhile | `git pull --rebase origin main`, then push |
+
+## 19. Prototype features, flags and pushes to main
+
+- When the owner asks for an experimental feature, build it behind a separate
+  query flag (for example `?name=value`): JS adds a class to `<html>` and the
+  default behaviour stays untouched. Keep all flag handling in that one place.
+- The flag is temporary and **never lives on `main`**. Develop and review it
+  locally (Live Server) or on a separate non-`main` branch; do not push flag
+  prototypes to `main`, because `main` is the published site.
+- If the owner approves the feature: make it the default behaviour, remove the
+  query flag and its dead branches/classes, update `AGENTS.md` and the docs,
+  rebuild (`node scripts/build_cases.mjs`, `python3 build_index.py`,
+  `python3 scripts/check_site.py`) and push the clean result to `main`.
+- If the owner rejects it: delete the feature and the flag completely — no
+  dangling CSS, JS, tokens, copy or docs — rebuild, check and push the cleanup.
+- Do not leave a disabled flag or half-removed prototype on `main` "just in
+  case". Git history keeps old implementations; the current tree has no
+  experimental flags once the decision is made.

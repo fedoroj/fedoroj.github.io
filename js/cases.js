@@ -14,11 +14,9 @@
   sheetBackdrop.setAttribute('aria-hidden', 'true');
   dialog.before(sheetBackdrop);
   const sheetQuery = window.matchMedia('(max-width: 767px)');
-  // ?sheet=gesture — тестовый вариант физики bottom sheet на телефоне:
-  // инерция и скорость свайпа, пружинный возврат, резинка вверх, затемнение
-  // по прогрессу жеста и перехват панели в середине анимации.
-  const sheetGestureFlag = new URLSearchParams(location.search).get('sheet') === 'gesture';
-  if (sheetGestureFlag) document.documentElement.classList.add('case-sheet-gesture');
+  // Физика мобильного bottom sheet: инерция и скорость свайпа, пружинный
+  // возврат, резинка вверх, затемнение по прогрессу жеста и перехват панели
+  // в середине анимации. На планшете/десктопе лист не выезжает.
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let sheetScroll = null;
   const sheetBackground = [document.querySelector('header'), document.querySelector('main')];
@@ -56,13 +54,14 @@
   let caseClosing = false;
   function closeCaseDialog() {
     if (!dialog.open) return;
-    if (proSheetActive()) {
-      closeCaseSheetPro();
+    if (sheetPhysicsActive()) {
+      closeCaseSheet();
       return;
     }
     if (caseClosing) return;
-    // На телефоне панель уезжает вниз, на планшете/десктопе окно гаснет и сжимается.
-    if (reducedMotionQuery.matches) {
+    // На телефоне без WAAPI или при reduced motion закрываем сразу;
+    // на планшете/десктопе окно гаснет и сжимается, как раньше.
+    if (reducedMotionQuery.matches || (sheetQuery.matches && typeof dialog.animate !== 'function')) {
       dialog.close();
       return;
     }
@@ -89,17 +88,17 @@
     const timer = setTimeout(finish, 700);
   }
 
-  /* ---------- ?sheet=gesture: физика листа поверх прежнего поведения ---------- */
-  const SHEET_PRO_EASE = 'cubic-bezier(0.32, 0.72, 0, 1)';
-  const SHEET_PRO_OPEN_MS = 460;
-  const SHEET_PRO_SETTLE_MS = 420;
-  const SHEET_PRO_CLOSE_MS = 320;
-  const SHEET_PRO_DISMISS_VELOCITY = 0.5; // px/ms вниз
+  /* ---------- Физика мобильного bottom sheet (WAAPI) ---------- */
+  const SHEET_EASE = 'cubic-bezier(0.32, 0.72, 0, 1)';
+  const SHEET_OPEN_MS = 460;
+  const SHEET_SETTLE_MS = 420;
+  const SHEET_CLOSE_MS = 320;
+  const SHEET_DISMISS_VELOCITY = 0.5; // px/ms вниз
   let sheetMotion = { enter: null, settle: null, close: null, backdrop: null, closeTimer: null };
-  let proGesture = null;
+  let sheetPhysicsGesture = null;
 
-  function proSheetActive() {
-    return sheetGestureFlag && sheetQuery.matches && !reducedMotionQuery.matches && typeof dialog.animate === 'function';
+  function sheetPhysicsActive() {
+    return sheetQuery.matches && !reducedMotionQuery.matches && typeof dialog.animate === 'function';
   }
   function readSheetY() {
     const value = getComputedStyle(dialog).transform;
@@ -110,7 +109,7 @@
     const value = parseFloat(getComputedStyle(sheetBackdrop).opacity);
     return Number.isFinite(value) ? value : 1;
   }
-  function cancelSheetMotionPro() {
+  function cancelSheetMotion() {
     if (sheetMotion.closeTimer) clearTimeout(sheetMotion.closeTimer);
     [sheetMotion.enter, sheetMotion.settle, sheetMotion.close, sheetMotion.backdrop].forEach(animation => {
       if (!animation) return;
@@ -122,20 +121,20 @@
     dialog.classList.remove('is-closing');
     sheetBackdrop.classList.remove('is-closing');
   }
-  function playSheetEnterPro() {
-    if (!proSheetActive()) return;
-    cancelSheetMotionPro();
+  function playSheetEnter() {
+    if (!sheetPhysicsActive()) return;
+    cancelSheetMotion();
     const height = dialog.getBoundingClientRect().height;
     if (!height) return;
     dialog.style.removeProperty('transform');
     sheetBackdrop.style.removeProperty('opacity');
     const enter = dialog.animate(
       [{ transform: `translateY(${height}px)` }, { transform: 'translateY(0)' }],
-      { duration: SHEET_PRO_OPEN_MS, easing: SHEET_PRO_EASE }
+      { duration: SHEET_OPEN_MS, easing: SHEET_EASE }
     );
     const backdrop = sheetBackdrop.animate(
       [{ opacity: 0 }, { opacity: 1 }],
-      { duration: Math.min(SHEET_PRO_CLOSE_MS, 280), easing: 'ease-out' }
+      { duration: Math.min(SHEET_CLOSE_MS, 280), easing: 'ease-out' }
     );
     sheetMotion.enter = enter;
     sheetMotion.backdrop = backdrop;
@@ -144,29 +143,29 @@
   }
   // Перехват в середине открытия/закрытия/возврата: фиксируем текущий кадр,
   // отменяем анимацию и продолжаем жест ровно с этого места.
-  function catchSheetMotionPro() {
+  function catchSheetMotion() {
     const moving = sheetMotion.enter || sheetMotion.settle || sheetMotion.close || sheetMotion.backdrop;
     if (!moving) return null;
     const y = readSheetY();
     const opacity = readBackdropOpacity();
-    cancelSheetMotionPro();
+    cancelSheetMotion();
     dialog.style.transform = `translateY(${y}px)`;
     sheetBackdrop.style.opacity = String(opacity);
     return y;
   }
-  function settleSheetPro(fromY) {
-    cancelSheetMotionPro();
+  function settleSheet(fromY) {
+    cancelSheetMotion();
     const height = dialog.getBoundingClientRect().height || 1;
     const opacity = Math.max(0, Math.min(1, 1 - Math.max(0, fromY) / height));
     dialog.style.transform = `translateY(${fromY}px)`;
     sheetBackdrop.style.opacity = String(opacity);
     const settle = dialog.animate(
       [{ transform: `translateY(${fromY}px)` }, { transform: 'translateY(0)' }],
-      { duration: SHEET_PRO_SETTLE_MS, easing: SHEET_PRO_EASE, fill: 'both' }
+      { duration: SHEET_SETTLE_MS, easing: SHEET_EASE, fill: 'both' }
     );
     const backdrop = sheetBackdrop.animate(
       [{ opacity }, { opacity: 1 }],
-      { duration: Math.min(SHEET_PRO_CLOSE_MS, 260), easing: 'ease-out', fill: 'both' }
+      { duration: Math.min(SHEET_CLOSE_MS, 260), easing: 'ease-out', fill: 'both' }
     );
     sheetMotion.settle = settle;
     sheetMotion.backdrop = backdrop;
@@ -181,25 +180,25 @@
     };
     settle.onfinish = finish;
   }
-  function closeCaseSheetPro() {
+  function closeCaseSheet() {
     if (!dialog.open || caseClosing) return;
     // Если окно уже едет (открывается, возвращается или его закрывают повторно),
     // стартуем закрытие с текущего визуального положения, без скачка.
     const fromY = Math.max(0, readSheetY());
     const fromOpacity = readBackdropOpacity();
     const height = dialog.getBoundingClientRect().height || 1;
-    cancelSheetMotionPro();
+    cancelSheetMotion();
     dialog.style.transform = `translateY(${fromY}px)`;
     sheetBackdrop.style.opacity = String(fromOpacity);
     caseClosing = true;
     dialog.classList.add('is-closing');
     sheetBackdrop.classList.add('is-closing');
     const duration = fromY <= 0
-      ? SHEET_PRO_CLOSE_MS
-      : Math.max(180, Math.min(SHEET_PRO_CLOSE_MS, SHEET_PRO_CLOSE_MS - (fromY / height) * 120));
+      ? SHEET_CLOSE_MS
+      : Math.max(180, Math.min(SHEET_CLOSE_MS, SHEET_CLOSE_MS - (fromY / height) * 120));
     const close = dialog.animate(
       [{ transform: `translateY(${fromY}px)` }, { transform: `translateY(${height}px)` }],
-      { duration, easing: SHEET_PRO_EASE, fill: 'both' }
+      { duration, easing: SHEET_EASE, fill: 'both' }
     );
     const backdrop = sheetBackdrop.animate(
       [{ opacity: fromOpacity }, { opacity: 0 }],
@@ -1192,7 +1191,7 @@
       dialog.classList.toggle('is-pointer-open', sheetQuery.matches && event.detail > 0);
       dialog.show();
       syncCaseSheet();
-      playSheetEnterPro();
+      playSheetEnter();
       const closeControl = dialog.querySelector(window.matchMedia('(max-width: 767px)').matches ? '.case-modal__close-action' : '.case-modal__close');
       closeControl.focus({ preventScroll: true });
     }
@@ -1234,11 +1233,11 @@
   let sheetClickBlockedUntil = 0;
   function resetSheetGesture() {
     sheetGesture = null;
-    proGesture = null;
+    sheetPhysicsGesture = null;
     dialog.classList.remove('is-dragging');
     dialog.style.removeProperty('--case-sheet-drag');
   }
-  function sheetVelocityPro(samples, now) {
+  function sheetVelocity(samples, now) {
     if (!samples || samples.length < 2) return 0;
     const last = samples[samples.length - 1];
     if (now - last.t > 110) return 0;
@@ -1263,10 +1262,10 @@
         event.target.closest('a:not(.case-image-link), button, video, input, textarea, select, .article-table, pre') ||
         window.getSelection()?.toString()) return;
     const touch = event.touches[0];
-    if (proSheetActive()) {
-      const caught = catchSheetMotionPro();
+    if (sheetPhysicsActive()) {
+      const caught = catchSheetMotion();
       const base = caught === null ? 0 : caught;
-      proGesture = {
+      sheetPhysicsGesture = {
         id: touch.identifier, x: touch.clientX, y: touch.clientY,
         base, offset: base, fromHandle,
         dragging: caught !== null,
@@ -1277,10 +1276,10 @@
     }
     sheetGesture = { id: touch.identifier, x: touch.clientX, y: touch.clientY, distance: 0, dragging: false, fromHandle };
   }
-  function moveSheetGesturePro(event) {
-    const g = proGesture;
+  function moveSheetGesturePhysics(event) {
+    const g = sheetPhysicsGesture;
     const touch = [...event.touches].find(item => item.identifier === g.id);
-    if (!touch || event.touches.length !== 1) { endSheetGesturePro(null, false); return; }
+    if (!touch || event.touches.length !== 1) { endSheetGesturePhysics(null, false); return; }
     const dy = touch.clientY - g.y;
     const dx = Math.abs(touch.clientX - g.x);
     if (!g.dragging) {
@@ -1291,7 +1290,7 @@
       } else if (Math.abs(dy) < 2 && dx < 2) return;
       g.dragging = true;
     }
-    if (!event.cancelable) { endSheetGesturePro(null, false); return; }
+    if (!event.cancelable) { endSheetGesturePhysics(null, false); return; }
     event.preventDefault();
     let raw = g.base + dy;
     // Вверх за верхнюю кромку — с сопротивлением, как у нативного листа.
@@ -1304,25 +1303,25 @@
     g.samples.push({ y: touch.clientY, t: now });
     while (g.samples.length > 2 && now - g.samples[0].t > 140) g.samples.shift();
   }
-  function endSheetGesturePro(event, preventClick) {
-    const g = proGesture;
+  function endSheetGesturePhysics(event, preventClick) {
+    const g = sheetPhysicsGesture;
     if (!g) return;
-    proGesture = null;
+    sheetPhysicsGesture = null;
     if (!g.dragging) return;
     if (event && event.cancelable) event.preventDefault();
     if (preventClick) sheetClickBlockedUntil = performance.now() + 500;
-    const velocity = sheetVelocityPro(g.samples, performance.now());
+    const velocity = sheetVelocity(g.samples, performance.now());
     const height = g.height || dialog.getBoundingClientRect().height || 1;
     const threshold = Math.max(96, height * 0.28);
     const offset = g.offset;
     // Быстрый флик вниз закрывает, медленный свайп — от порога по высоте.
     // Сильный флик вверх после протяжки отменяет закрытие и возвращает лист.
-    const dismiss = offset > 0 && (velocity > SHEET_PRO_DISMISS_VELOCITY || (offset >= threshold && velocity > -0.05));
-    if (dismiss) closeCaseSheetPro();
-    else settleSheetPro(offset);
+    const dismiss = offset > 0 && (velocity > SHEET_DISMISS_VELOCITY || (offset >= threshold && velocity > -0.05));
+    if (dismiss) closeCaseSheet();
+    else settleSheet(offset);
   }
   function moveSheetGesture(event) {
-    if (proGesture) { moveSheetGesturePro(event); return; }
+    if (sheetPhysicsGesture) { moveSheetGesturePhysics(event); return; }
     if (!sheetGesture) return;
     const touch = [...event.touches].find(item => item.identifier === sheetGesture.id);
     if (!touch || event.touches.length !== 1 || (!sheetGesture.fromHandle && body.scrollTop > 1)) { resetSheetGesture(); return; }
@@ -1339,7 +1338,7 @@
     dialog.style.setProperty('--case-sheet-drag', `${sheetGesture.distance}px`);
   }
   function endSheetGesture(event) {
-    if (proGesture) { endSheetGesturePro(event, true); return; }
+    if (sheetPhysicsGesture) { endSheetGesturePhysics(event, true); return; }
     const dragged = sheetGesture?.dragging;
     const dismiss = dragged && sheetGesture.distance >= 80;
     if (dragged) {
@@ -1351,7 +1350,7 @@
     if (dismiss) dialog.querySelector('.case-modal__close-action').click();
   }
   function cancelSheetGesture(event) {
-    if (proGesture) { endSheetGesturePro(event, false); return; }
+    if (sheetPhysicsGesture) { endSheetGesturePhysics(event, false); return; }
     resetSheetGesture();
   }
   // Отмена нативного жеста нужна только открытому мобильному bottom sheet.
@@ -1378,11 +1377,9 @@
     event.stopImmediatePropagation();
   }, true);
   dialog.addEventListener('close', () => {
-    if (sheetGestureFlag) {
-      cancelSheetMotionPro();
-      dialog.style.removeProperty('transform');
-      sheetBackdrop.style.removeProperty('opacity');
-    }
+    cancelSheetMotion();
+    dialog.style.removeProperty('transform');
+    sheetBackdrop.style.removeProperty('opacity');
     resetSheetGesture();
     if (dialog.open) return;
     dialog.classList.remove('is-pointer-open');
