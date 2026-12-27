@@ -950,7 +950,7 @@ section {
   font-weight: var(--fw-regular);
   letter-spacing: var(--ls-tight);
   /* Единственный зазор до меню: 12px от логотипа до «Главной». */
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-1);
   cursor: var(--cursor-link);
   border: none;
   background: none;
@@ -1171,7 +1171,7 @@ section {
 .about-photo {
   width: var(--panel-width);
   max-width: 100%;
-  margin: var(--space-6) auto var(--space-0);
+  margin: var(--space-10) auto var(--space-0);
 }
 .about-photo__link {
   display: block;
@@ -1282,7 +1282,7 @@ section {
   --_link-color: var(--color-text-secondary);
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
   width: fit-content;
   padding: var(--space-0);
   border: none;
@@ -1523,7 +1523,7 @@ section {
   .work-info .work-logo {
     position: absolute;
     top: var(--space-0);
-    right: calc(100% + var(--space-8));
+    right: calc(100% + var(--space-4));
     margin-bottom: var(--space-0);
   }
 }

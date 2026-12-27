@@ -100,7 +100,7 @@
 
 | Поле | Русский | English |
 | --- | --- | --- |
-| Заголовок | Работы | Selected works |
+| Заголовок | Избранные работы | Selected works |
 
 ### Кейс: zinda-business
 
