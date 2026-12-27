@@ -504,7 +504,7 @@ These decisions were made deliberately; do not roll them back:
   a mouse-follower label with no inertia. The state is read from the hovered
   element's computed `cursor` URL (filename → CSS variable `--cursor-*`), so it
   follows the same rules as the CSS cursors. Labels: default purple «Вы/You»,
-  link blue «Перейти/Go», logo green «С.Ф./S.F.», email white
+  link blue «Перейти/Go», logo green «На главную/Go to main», email white
   «Копировать / почту» / «Copy email», avatar yellow «Ну да, не / 3D голова» /
   «Watch video». The theme switch and language buttons reuse the link colour
   and cursor but get their own labels: `theme` «Сменить тему/Change theme»,
@@ -878,9 +878,12 @@ event refreshes state, so no header animation replays. The scrollbar lock sets
 **Prototype flags** (query string only, no default behaviour): `?logo=text`
 replaces the nav SVG mark with the wordmark `СФ` / `SF` (language-aware via
 `data-ru`/`data-en` on `.nav-wordmark` inside `index.html`) set in Lebowski
-like `.section-label` (20px, bold, uppercase, line-height 1). It works at
-every breakpoint; `html.nav-logo-text` hides `.nav-mark` and shows
-`.nav-wordmark`; without the flag the masked SVG stays untouched.
+like `.section-label` on desktop (Lebowski, 20px, bold, line-height 1). On
+mobile/tablet (≤1024px) the wordmark copies the «МЕНЮ» label instead: Geist
+Mono, 13px, regular, inherited line-height and tracking, and the zero-state
+logo button hugs the word so the 12px gap to the menu stays for both `СФ` and
+`SF`. It works at every breakpoint; `html.nav-logo-text` hides `.nav-mark` and
+shows `.nav-wordmark`; without the flag the masked SVG stays untouched.
 `?sheet=gesture` turns the mobile case bottom sheet into a physics-driven one. Under this flag
 `html.case-sheet-gesture` disables the CSS keyframes on phones only, and
 `js/cases.js` drives enter/settle/close with WAAPI: the sheet follows the

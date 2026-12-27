@@ -984,10 +984,21 @@ html.nav-logo-text .nav-wordmark {
   font-stretch: normal;
   white-space: nowrap;
 }
-/* В нулевой мобильной шапке кнопка логотипа по ширине слова (а не 32px):
-   так визуальные 12px до края страницы и 12px до «МЕНЮ» сохраняются
-   и для «СФ», и для более короткого «SF». */
+/* На мобильных и планшетах словесный логотип набран как надпись «МЕНЮ»:
+   Geist Mono 13px, обычное начертание, тот же межстрочный и трекинг.
+   Lebowski 20px bold остаётся только на десктопе (от 1025px). */
 @media (max-width: 1024px) {
+  html.nav-logo-text .nav-wordmark {
+    font-family: inherit;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-regular);
+    line-height: var(--main-copy-line-height, var(--lh-heading));
+    letter-spacing: inherit;
+    text-transform: none;
+  }
+  /* В нулевой мобильной шапке кнопка логотипа по ширине слова (а не 32px):
+     так визуальные 12px до края страницы и 12px до «МЕНЮ» сохраняются
+     и для «СФ», и для более короткого «SF». */
   html.nav-logo-text .site-header:not(.is-pinned) .fixed-nav .logo {
     width: auto;
     justify-content: flex-start;

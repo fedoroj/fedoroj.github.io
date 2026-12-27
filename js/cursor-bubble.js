@@ -10,7 +10,7 @@
   const labels = {
     default: { ru: 'Вы', en: 'You' },
     link: { ru: 'Перейти', en: 'Go' },
-    logo: { ru: 'С.Ф.', en: 'S.F.' },
+    logo: { ru: 'На главную', en: 'Go to main' },
     email: { ru: 'Копировать\nпочту', en: 'Copy email' },
     avatar: { ru: 'Ну да, не\n3D голова', en: 'Watch video' },
     theme: { ru: 'Сменить тему', en: 'Change theme' },
