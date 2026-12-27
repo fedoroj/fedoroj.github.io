@@ -31,7 +31,7 @@
 | --- | --- | --- |
 | default | Вы | You |
 | link | Перейти | Go |
-| logo | На главную | Go to main |
+| logo | Это я | That's me |
 | email | Копировать<br>почту | Copy email |
 | avatar | Ну да, не<br>3D голова | Watch video |
 | theme | Сменить тему | Change theme |

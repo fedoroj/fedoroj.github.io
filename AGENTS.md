@@ -518,7 +518,7 @@ These decisions were made deliberately; do not roll them back:
   a mouse-follower label with no inertia. The state is read from the hovered
   element's computed `cursor` URL (filename → CSS variable `--cursor-*`), so it
   follows the same rules as the CSS cursors. Labels: default purple «Вы/You»,
-  link blue «Перейти/Go», logo green «На главную/Go to main», email white
+  link blue «Перейти/Go», logo green «Это я/That's me», email white
   «Копировать / почту» / «Copy email», avatar yellow «Ну да, не / 3D голова» /
   «Watch video». The theme switch and language buttons reuse the link colour
   and cursor but get their own labels: `theme` «Сменить тему/Change theme»,
