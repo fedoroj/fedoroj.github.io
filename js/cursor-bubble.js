@@ -14,7 +14,7 @@
     email: { ru: 'Копировать\nпочту', en: 'Copy email' },
     avatar: { ru: 'Ну да, не\n3D голова', en: 'Watch video' },
     theme: { ru: 'Сменить тему', en: 'Change theme' },
-    lang: { ru: 'Switch to English', en: 'Переключить\nна Русский' },
+    lang: { ru: 'Switch to\nEnglish', en: 'Переключить\nна Русский' },
     top: { ru: 'Наверх', en: 'To the top' }
   };
   const STATES = ['default', 'link', 'logo', 'email', 'avatar', 'close', 'text', 'zoom'];

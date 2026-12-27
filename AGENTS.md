@@ -522,7 +522,7 @@ These decisions were made deliberately; do not roll them back:
   «Копировать / почту» / «Copy email», avatar yellow «Ну да, не / 3D голова» /
   «Watch video». The theme switch and language buttons reuse the link colour
   and cursor but get their own labels: `theme` «Сменить тему/Change theme»,
-  `lang` — the label in the *other* language: on RU «Switch to English», on EN
+  `lang` — the label in the *other* language: on RU «Switch to<br>English» (two lines), on EN
   «Переключить / на Русский» on two lines (in `site.md` the cells follow the
   same RU/EN columns), `top` for `#backToTop` «Наверх/To the top» (also reuses
   the link colour). States without a label (close, text, zoom) hide it. The
