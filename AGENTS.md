@@ -447,11 +447,17 @@ These decisions were made deliberately; do not roll them back:
   replacement may keep serving the old (or broken) copy — text falls back to a
   system font and looks like "the font failed to load". Do not remove versions
   from CSS by hand: they are recalculated on every build.
-- **The nav logo** is a `<span class="nav-mark">` masked by
-  `assets/logos/sf-logo.svg` and filled with `currentColor`, so it follows the
-  theme colour and the green hover; there is no `invert()` for the dark theme.
-  Do not turn it back into an `<img>`: a bitmap/SVG image cannot be tinted by
-  the hue animation. Hovering it starts the link hue, like a link.
+- **The nav logo** is the text wordmark `<span class="nav-wordmark">` inside
+  `.fixed-nav .logo`: `СФ` / `SF` via `data-ru`/`data-en`, set in Geist Mono
+  13px regular, uppercase, with the same tracking as nav items. It inherits
+  `currentColor`, so it follows the theme colour and the green hover/hue like
+  a link. The old masked SVG span (`.nav-mark`) is kept in CSS for the
+  static case-page logo (`case-page__mark nav-mark` is an `<img>`), not used
+  in the home header anymore. On mobile/tablet (≤1024px) the logo grid column
+  and button hug the word in all three header states (`grid-template-columns:
+  auto max-content minmax(0, 1fr)`, logo width auto, menu `margin-left: 8px`,
+  pinned header `padding-left: 11px`), so the visual 12px gaps from the edge
+  and to «МЕНЮ» stay for both `СФ` and `SF` without a 32/40px wrapper.
 - **The display font is named `"Lebowski by Pragmatica"`** in the `@font-face`
   rules and in `--font-heading`. Do not shorten it to `"Lebowski"`:
   Figma capture resolves the installed font by its full name.
@@ -875,17 +881,7 @@ saved scroll position was restored. On release the scroll is restored before the
 event refreshes state, so no header animation replays. The scrollbar lock sets
 `window.scrollY` to 0 — that technical scroll must never drive header state.
 
-**Prototype flags** (query string only, no default behaviour): `?logo=text`
-replaces the nav SVG mark with the wordmark `СФ` / `SF` (language-aware via
-`data-ru`/`data-en` on `.nav-wordmark` inside `index.html`). At every
-breakpoint the wordmark is set like a nav item (Geist Mono, 13px, regular,
-inherited line-height and tracking) but uppercase — no Lebowski heading style.
-On mobile/tablet (≤1024px) the logo grid column and button hug the word in all
-three header states (zero, pinned, pinned + CTA): `grid-template-columns: auto
-max-content minmax(0, 1fr)`, logo width auto, menu `margin-left: 8px`, so there
-is no extra 32/40px wrapper and the visual 12px gaps from the edge and to
-«МЕНЮ» stay for both `СФ` and `SF`. `html.nav-logo-text` hides `.nav-mark` and
-shows `.nav-wordmark`; without the flag the masked SVG stays untouched.
+**Prototype flags** (query string only, no default behaviour):
 `?sheet=gesture` turns the mobile case bottom sheet into a physics-driven one. Under this flag
 `html.case-sheet-gesture` disables the CSS keyframes on phones only, and
 `js/cases.js` drives enter/settle/close with WAAPI: the sheet follows the

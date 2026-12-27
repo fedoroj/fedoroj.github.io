@@ -15,11 +15,6 @@ import('./ui-sounds.js?v=11c0feaa3e1b').then(function(module) { uiSounds = modul
 // Ручной выбор → первый поддерживаемый язык браузера → русский.
 var languageStorageKey = 'serge-portfolio-language';
 
-// ?logo=text — тестовый словесный логотип в навигации: «СФ» / «SF»
-// шрифтом Lebowski в стиле заголовков секций вместо SVG-знака.
-if (new URLSearchParams(location.search).get('logo') === 'text') {
-  document.documentElement.classList.add('nav-logo-text');
-}
 
 // Описание для поисковиков: держим в согласии с языком интерфейса,
 // чтобы сниппет в выдаче совпадал с тем, что видит посетитель.
