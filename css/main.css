@@ -968,40 +968,37 @@ section {
   -webkit-mask: url("../assets/logos/sf-logo.svg") center / contain no-repeat;
   mask: url("../assets/logos/sf-logo.svg") center / contain no-repeat;
 }
-/* Словесный логотип включается только флагом ?logo=text: «СФ» / «SF»
-   шрифтом Lebowski, как заголовки секций. Без флага знак прежний. */
+/* Словесный логотип включается только флагом ?logo=text: «СФ» / «SF».
+   На всех брейкпоинтах это набор пункта меню (Geist Mono 13px, regular,
+   тот же трекинг), только в uppercase. Без флага знак прежний. */
 .nav-wordmark { display: none; }
 html.nav-logo-text .fixed-nav .nav-mark { display: none; }
 html.nav-logo-text .nav-wordmark {
   display: block;
-  font-family: var(--font-heading);
-  font-size: var(--fs-mobile-display);
-  font-weight: var(--fw-bold);
-  line-height: var(--lh-single);
-  letter-spacing: var(--ls-normal);
+  font-family: inherit;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: var(--main-copy-line-height, var(--lh-heading));
+  letter-spacing: inherit;
   text-transform: uppercase;
   font-variation-settings: normal;
   font-stretch: normal;
   white-space: nowrap;
 }
-/* На мобильных и планшетах словесный логотип набран как надпись «МЕНЮ»:
-   Geist Mono 13px, обычное начертание, тот же межстрочный и трекинг.
-   Lebowski 20px bold остаётся только на десктопе (от 1025px). */
+/* На мобильных и планшетах у логотипа нет лишней обёртки-кнопки 32/40px:
+   во всех трёх состояниях шапки (нулевом, закреплённом и закреплённом с CTA)
+   его колонка и кнопка равны ширине слова. Тогда визуальные 12px от края
+   и 12px до «МЕНЮ» сохраняются и для «СФ», и для «SF». */
 @media (max-width: 1024px) {
-  html.nav-logo-text .nav-wordmark {
-    font-family: inherit;
-    font-size: var(--fs-base);
-    font-weight: var(--fw-regular);
-    line-height: var(--main-copy-line-height, var(--lh-heading));
-    letter-spacing: inherit;
-    text-transform: none;
+  html.nav-logo-text .site-header {
+    grid-template-columns: auto max-content minmax(0, 1fr);
   }
-  /* В нулевой мобильной шапке кнопка логотипа по ширине слова (а не 32px):
-     так визуальные 12px до края страницы и 12px до «МЕНЮ» сохраняются
-     и для «СФ», и для более короткого «SF». */
-  html.nav-logo-text .site-header:not(.is-pinned) .fixed-nav .logo {
+  html.nav-logo-text .site-header .fixed-nav .logo {
     width: auto;
     justify-content: flex-start;
+  }
+  html.nav-logo-text .site-header .menu-toggle {
+    margin-left: var(--space-2);
   }
 }
 /* Логотип, как ссылки: красный ховер, который участвует в hue-анимации. */
