@@ -993,6 +993,12 @@ html.nav-logo-text .nav-wordmark {
   html.nav-logo-text .site-header {
     grid-template-columns: auto max-content minmax(0, 1fr);
   }
+  /* В закреплённой пилюле (состояния 1 и 2) слово не прилипает к её краю:
+     те же визуальные 12px внутри пилюли, что и в нулевой шапке от края
+     экрана. Кнопка при этом остаётся шириной в слово, без обёртки 40px. */
+  html.nav-logo-text .site-header.is-pinned {
+    padding-left: calc(var(--space-3) - var(--border-width-thin));
+  }
   html.nav-logo-text .site-header .fixed-nav .logo {
     width: auto;
     justify-content: flex-start;
