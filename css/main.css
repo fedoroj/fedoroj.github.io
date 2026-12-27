@@ -968,7 +968,7 @@ section {
   -webkit-mask: url("../assets/logos/sf-logo.svg") center / contain no-repeat;
   mask: url("../assets/logos/sf-logo.svg") center / contain no-repeat;
 }
-/* Словесный логотип включается только флагом ?logo=text: «СФ» / «SF».
+/* Словесный логотип включается только флагом ?logo=text: «С.Ф.» / «S.F.».
    На всех брейкпоинтах это набор пункта меню (Geist Mono 13px, regular,
    тот же трекинг), только в uppercase. Без флага знак прежний. */
 .nav-wordmark { display: none; }
@@ -988,7 +988,7 @@ html.nav-logo-text .nav-wordmark {
 /* На мобильных и планшетах у логотипа нет лишней обёртки-кнопки 32/40px:
    во всех трёх состояниях шапки (нулевом, закреплённом и закреплённом с CTA)
    его колонка и кнопка равны ширине слова. Тогда визуальные 12px от края
-   и 12px до «МЕНЮ» сохраняются и для «СФ», и для «SF». */
+   и 12px до «МЕНЮ» сохраняются и для «С.Ф.», и для «S.F.». */
 @media (max-width: 1024px) {
   html.nav-logo-text .site-header {
     grid-template-columns: auto max-content minmax(0, 1fr);
