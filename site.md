@@ -108,7 +108,7 @@
 | --- | --- | --- |
 | Название | Zinda Business — цифровой банк | Zinda Business — bank app |
 | Год | 2025–2026 | 2025–2026 |
-| Описание | Экраны банка для бизнеса Таджикистана. Роль — дизайн-лид | Banking screens for businesses in Tajikistan. Role — design lead |
+| Описание | Экраны банка для бизнеса Таджикистана. Роль — дизайн-лид. Платформа для директоров производств: план и факт по цехам, заказы, простои и загрузка оборудования в одном окне. Заменила сводки из Excel и звонки начальников смен. Роль — продуктовый дизайнер | Banking screens for businesses in Tajikistan. Role — design lead. Platform for plant directors: plan and fact by workshop, orders, downtime and equipment load in one window. Replaced Excel reports and calls with shift supervisors. Role — product designer |
 | Теги | финтех; b2b; app; web; дс | fintech; b2b; app; web; design system |
 
 | Параметр | Значение | 
@@ -116,14 +116,14 @@
 | Цвета тегов | green; cyan; pink; blue; violet |
 | Логотип | assets/logos/cedro.svg |
 | Ссылка логотипа | https://zinda.tj/ru |
-| Стиль тегов | neutral |
+| Стиль тегов | |
 | URL RU | cases/zinda-business/zinda-business-case.md |
 | URL EN | |
 <!-- Цвета тегов (из Figma): red, orange, yellow, lime, green, cyan, blue, violet, purple, pink, gray. Синонимы: grey, aqua. В строке «Цвета тегов» разделяйте значения точкой с запятой (;). -->
 
 | Русский | English | URL RU | URL EN |
 | --- | --- | --- | --- |
-| Читать кейс | Case Study | cases/zinda-business/zinda-business-case.md | |
+| Читать кейс ↗ | Case Study ↗ | cases/zinda-business/zinda-business-case.md | |
 | App Store | App Store | https://apps.apple.com/us/app/zinda-business/id6759039919?l=ru | |
 | Google Play | Google Play | https://play.google.com/store/apps/details?id=com.zinda.b2b&hl=ru | |
 | Zinda.tj | Zinda.tj | https://zinda.tj/ru | |
