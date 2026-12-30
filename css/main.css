@@ -3749,7 +3749,7 @@ html.status-matrix-flag .status-matrix {
   /* Тот же зазор до текста, что был у точки: 12px. */
   margin-right: var(--space-3);
   --matrix-active: var(--color-status-available);
-  --matrix-cycle: 1600ms;
+  --matrix-cycle: 1200ms;
   --matrix-ease: linear;
 }
 html.status-matrix-flag .status-matrix i {

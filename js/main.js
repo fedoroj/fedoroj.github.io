@@ -823,7 +823,7 @@ function bindGallery() {
   var outer = [1, 2, 7, 11, 14, 13, 8, 4];
   // Какая внутренняя точка центра ведёт луч на каждом шаге (два шага подряд).
   var innerStart = { 5: 7, 6: 1, 10: 3, 9: 5 };
-  var cycle = 1600;
+  var cycle = 1200;
   var step = cycle / outer.length;
   for (var idx = 0; idx < 16; idx++) {
     var dot = document.createElement('i');
