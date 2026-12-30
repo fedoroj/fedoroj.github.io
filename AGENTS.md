@@ -466,6 +466,16 @@ These decisions were made deliberately; do not roll them back:
   auto max-content minmax(0, 1fr)`, logo width auto, menu `margin-left: 8px`,
   pinned header `padding-left: 11px`), so the visual 12px gaps from the edge
   and to «МЕНЮ» stay for both `СФ` and `SF` without a 32/40px wrapper.
+- **The nav photo** (`<span class="nav-photo">` inside `.fixed-nav .logo`,
+  `assets/icons/nav-photo.png` extracted from `favicon.ico`) sits to the left
+  of the wordmark: 14×14px (`--logo-photo-size`), `border-radius: 4px`, 4px gap
+  (`margin-right: var(--space-1)`). On mobile/tablet (≤1024px) it is always
+  visible in every header state and at any scroll position. On desktop
+  (≥1025px) it is collapsed (`margin-left: -18px`, opacity 0, shifted left) and
+  slides in left-to-right when `hero.getBoundingClientRect().bottom <= 0`
+  (`.is-photo-visible` toggled by `updateNavPhoto()` in `js/main.js`); scrolling
+  back into the hero hides it again. Under `prefers-reduced-motion` the photo
+  still appears/hides but without the transition.
 - **The display font is named `"Lebowski by Pragmatica"`** in the `@font-face`
   rules and in `--font-heading`. Do not shorten it to `"Lebowski"`:
   Figma capture resolves the installed font by its full name.

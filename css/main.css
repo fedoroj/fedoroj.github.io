@@ -968,6 +968,42 @@ section {
   -webkit-mask: url("../assets/logos/sf-logo.svg") center / contain no-repeat;
   mask: url("../assets/logos/sf-logo.svg") center / contain no-repeat;
 }
+/* Фото рядом с текстовым логотипом: 14×14, радиус 4px, зазор 4px;
+   кадр из favicon (assets/icons/nav-photo.png). На десктопе (≥1025px) оно
+   выезжает слева направо после того, как hero полностью ушёл вверх, и
+   уезжает при возврате. На мобильных и планшетах (≤1024px) видно всегда. */
+.nav-photo {
+  display: block;
+  flex: none;
+  width: var(--logo-photo-size);
+  height: var(--logo-photo-size);
+  margin-left: 0;
+  margin-right: var(--space-1);
+  border-radius: var(--radius-xs);
+  background: url("../assets/icons/nav-photo.png") center / cover no-repeat;
+  pointer-events: none;
+}
+@media (min-width: 1025px) {
+  .fixed-nav .logo .nav-photo {
+    /* Скрытое состояние занимает 0px: -18px = ширина 14 + зазор 4. */
+    margin-left: calc(-1 * (var(--logo-photo-size) + var(--space-1)));
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--space-2)));
+    transition:
+      margin-left var(--duration-long) cubic-bezier(0.32, 0.72, 0, 1),
+      transform var(--duration-long) cubic-bezier(0.32, 0.72, 0, 1),
+      opacity var(--duration-normal) ease;
+  }
+  .fixed-nav .logo.is-photo-visible .nav-photo {
+    margin-left: 0;
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@media (min-width: 1025px) and (prefers-reduced-motion: reduce) {
+  .fixed-nav .logo .nav-photo { transition: none; }
+}
+
 /* Словесный логотип в навигации: «СФ» / «SF». На всех брейкпоинтах это
    набор пункта меню (Geist Mono 13px, regular, тот же трекинг), только
    в uppercase; язык переключают data-ru/data-en. */

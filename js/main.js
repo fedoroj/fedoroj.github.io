@@ -16,6 +16,7 @@ import('./ui-sounds.js?v=11c0feaa3e1b').then(function(module) { uiSounds = modul
 var languageStorageKey = 'serge-portfolio-language';
 
 
+
 // Описание для поисковиков: держим в согласии с языком интерфейса,
 // чтобы сниппет в выдаче совпадал с тем, что видит посетитель.
 var metaDescriptions = {
@@ -666,6 +667,7 @@ document.addEventListener('click', function(event) {
 // CTA появляются, когда hero полностью прошёл под верхней границей окна.
 var headerActions = document.getElementById('headerActions');
 var headerHero = document.getElementById('hero');
+var navLogoPhoto = document.querySelector('.fixed-nav .logo');
 var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 var headerActionsVisible = false;
 var headerActionsTimer = 0;
@@ -717,6 +719,14 @@ function updateHeaderActions() {
   if (visible === headerActionsVisible) return;
   if (visible) showHeaderActions();
   else hideHeaderActions();
+}
+// На десктопе фото у логотипа появляется, когда hero полностью ушёл вверх;
+// на мобильных и планшетах (≤1024px) оно видно постоянно (через CSS).
+function updateNavPhoto() {
+  if (!navLogoPhoto) return;
+  var mobile = window.matchMedia('(max-width: 1024px)').matches;
+  var visible = mobile || headerHero.getBoundingClientRect().bottom <= 0;
+  navLogoPhoto.classList.toggle('is-photo-visible', visible);
 }
 // Три состояния плавающей шапки: нулевое (без стекла), первое (стекло)
 // и второе (стекло + CTA). Пока меню раскрыто, состояние не трогаем.
@@ -808,11 +818,13 @@ window.addEventListener('scroll', function() {
     headerFrame = 0;
     updateHeaderActions();
     updateHeaderState();
+    updateNavPhoto();
   });
 }, { passive: true });
 window.addEventListener('resize', function() {
   updateHeaderActions();
   updateHeaderState();
+  updateNavPhoto();
 });
 // Замок body у мобильного окна кейса временно сбрасывает scrollY в 0.
 // Замораживаем шапку и CTA под затемнением, а после возврата скролла
@@ -836,9 +848,13 @@ document.addEventListener('casesheetchange', function(event) {
   updateHeaderActions();
   updateHeaderState();
 });
-new ResizeObserver(updateHeaderActions).observe(headerHero);
+new ResizeObserver(function() {
+  updateHeaderActions();
+  updateNavPhoto();
+}).observe(headerHero);
 updateHeaderActions();
 updateHeaderState();
+updateNavPhoto();
 
 // Световая точка на обводке outline-кнопок следует за курсором.
 document.addEventListener('pointermove', function (event) {
