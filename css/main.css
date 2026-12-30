@@ -3725,3 +3725,56 @@ html:has(.fancybox__container) {
     padding: var(--space-6) var(--space-5) calc(var(--space-6) + env(safe-area-inset-bottom));
   }
 }
+
+/* ?status=matrix (прототип): matrix dot loader из transitions.dev,
+   вариант orbit со скрытыми углами (12 точек 2×2px, шаг 2px).
+   Активные точки зелёные в обеих темах, неактивные — серый оттенок
+   (--color-status-info: neutral-70 в светлой, neutral-60 в тёмной). */
+.status-matrix {
+  display: none;
+}
+html.status-matrix-flag .hero-status__dot {
+  display: none;
+}
+html.status-matrix-flag .status-matrix {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(4, 2px);
+  grid-auto-rows: 2px;
+  gap: 2px;
+  width: 14px;
+  height: 14px;
+  /* Тот же зазор до текста, что был у точки: 12px. */
+  margin-right: var(--space-3);
+  --matrix-base: var(--color-status-info);
+  --matrix-active: var(--color-status-available);
+  --matrix-cycle: 1200ms;
+  --matrix-ease: ease-in-out;
+}
+html.status-matrix-flag .status-matrix i {
+  display: block;
+  background: var(--matrix-base);
+  animation: status-matrix-pulse var(--matrix-cycle) var(--matrix-ease) infinite;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+html.status-matrix-flag .status-matrix i.is-gap {
+  visibility: hidden;
+  animation: none;
+}
+/* Центральные точки орбиты остаются неподвижными. */
+html.status-matrix-flag .status-matrix i.is-static {
+  animation: none;
+}
+@keyframes status-matrix-pulse {
+  0%, 45%, 100% { background-color: var(--matrix-base); }
+  15% { background-color: var(--matrix-active); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.status-matrix-flag .status-matrix i {
+    animation: none;
+  }
+  /* Без анимации статус всё равно читается: кольцо статично зелёное, центр серый. */
+  html.status-matrix-flag .status-matrix i:not(.is-gap):not(.is-static) {
+    background-color: var(--matrix-active);
+  }
+}

@@ -805,6 +805,35 @@ function bindGallery() {
   });
 })();
 
+// ?status=matrix — прототип: вместо мигающей точки статуса — matrix dot
+// loader с transitions.dev (третий вариант, orbit, со скрытыми углами:
+// 12 точек, 8 точек кольца по кругу, центр статичен).
+(function () {
+  if (new URLSearchParams(location.search).get('status') !== 'matrix') return;
+  var row = document.querySelector('.hero-status');
+  var anchor = row && row.querySelector('.hero-status__dot');
+  if (!row || !anchor) return;
+  document.documentElement.classList.add('status-matrix-flag');
+  var matrix = document.createElement('span');
+  matrix.className = 'status-matrix';
+  matrix.setAttribute('aria-hidden', 'true');
+  var corners = [0, 3, 12, 15];
+  var ring = [1, 2, 7, 11, 14, 13, 8, 4];
+  var cycle = 1200;
+  for (var idx = 0; idx < 16; idx++) {
+    var dot = document.createElement('i');
+    if (corners.indexOf(idx) !== -1) {
+      dot.className = 'is-gap';
+    } else if (ring.indexOf(idx) === -1) {
+      dot.className = 'is-static';
+    } else {
+      dot.style.setProperty('--d', String(Math.round(ring.indexOf(idx) * (cycle / 8))));
+    }
+    matrix.appendChild(dot);
+  }
+  row.insertBefore(matrix, anchor);
+})();
+
 // Статические кнопки шапки и возврата наверх.
 document.querySelector('.fixed-nav .logo').addEventListener('click', scrollToTop);
 document.getElementById('backToTop').addEventListener('click', scrollToTop);
