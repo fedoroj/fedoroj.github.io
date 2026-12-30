@@ -822,7 +822,7 @@ function bindGallery() {
   var corners = [0, 3, 12, 15];
   // Четыре диагонали по 3 точки, по часовой стрелке: NE → SE → SW → NW.
   var lines = [[1, 6, 11], [7, 10, 13], [14, 9, 4], [8, 5, 2]];
-  var cycle = 2000;
+  var cycle = 1600;
   var step = cycle / lines.length;
   var delays = {};
   lines.forEach(function (line, k) {

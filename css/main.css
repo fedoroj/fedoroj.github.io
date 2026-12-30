@@ -3748,7 +3748,7 @@ html.status-matrix-flag .status-matrix {
   /* Тот же зазор до текста, что был у точки: 12px. */
   margin-right: var(--space-3);
   --matrix-active: var(--color-status-available);
-  --matrix-cycle: 2000ms;
+  --matrix-cycle: 1600ms;
   --matrix-ease: linear;
 }
 html.status-matrix-flag .status-matrix i {
@@ -3762,12 +3762,13 @@ html.status-matrix-flag .status-matrix i.is-gap {
   visibility: hidden;
   animation: none;
 }
-/* Луч вспыхивает на 12% цикла (opacity 1), к 38% остаётся 45%, затем плавно
-   гаснет до 0 к 100% — зелёный хвост из двух-трёх предыдущих линий. */
+/* Как затухание в 1 и 4 вариантах transitions.dev: луч ярко вспыхивает
+   (0–14%), быстро гаснет до 35% к 32% и полностью исчезает к 46% цикла,
+   оставаясь прозрачным до 100%. В кадре — яркая линия и хвост предыдущей. */
 @keyframes status-matrix-radar {
-  0%, 12% { opacity: 1; }
-  38% { opacity: 0.45; }
-  100% { opacity: 0; }
+  0%, 14% { opacity: 1; }
+  32% { opacity: 0.35; }
+  46%, 100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html.status-matrix-flag .status-matrix i {
