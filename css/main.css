@@ -3726,7 +3726,8 @@ html:has(.fancybox__container) {
   }
 }
 
-/* ?status=matrix (прототип): «Soft Radar» из OpenCode — сетка 5×5,
+/* ?status=matrix (прототип): «Soft Radar» из OpenCode — сетка 5×5
+   со скрытыми углами (21 точка, ближе к пиксельной окружности),
    точки 2×2px с шагом 3 (зазор 1px), центр горит постоянно, голова идёт
    по часовой стрелке с затухающим хвостом. Как в оригинале, цвет
    нейтральный (currentColor — цвет текста в обеих темах), без свечения;
@@ -3753,4 +3754,7 @@ html.status-matrix-flag .status-matrix i {
   display: block;
   background-color: currentColor;
   opacity: 0.2;
+}
+html.status-matrix-flag .status-matrix i.is-gap {
+  visibility: hidden;
 }

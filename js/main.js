@@ -849,9 +849,12 @@ function bindGallery() {
   }
   function ringOf(c) { return Math.max(Math.abs(c.gx), Math.abs(c.gy)); }
   var placed = [];
+  var corners = [];
   for (var index = 0; index < span * span; index++) {
     var cell = { gx: (index % span) - (span - 1) / 2, gy: Math.floor(index / span) - (span - 1) / 2 };
-    placed.push({ cell: cell, at: frac(Math.atan2(cell.gx, -cell.gy) / (2 * Math.PI)), steady: cell.gx === 0 && cell.gy === 0 });
+    // Углы 5×5 скрыты — силуэт ближе к пиксельной окружности (21 точка).
+    if (Math.abs(cell.gx) === 2 && Math.abs(cell.gy) === 2) { corners.push(index); continue; }
+    placed.push({ cell: cell, index: index, at: frac(Math.atan2(cell.gx, -cell.gy) / (2 * Math.PI)), steady: cell.gx === 0 && cell.gy === 0 });
   }
   var keys = placed.map(function (dot) {
     if (dot.steady) return '';
@@ -867,11 +870,17 @@ function bindGallery() {
     var parts = key.split(' ');
     return headStops(Number(parts[0]), Number(parts[1]));
   });
+  var nodes = [];
+  for (var n = 0; n < span * span; n++) {
+    var node = document.createElement('i');
+    if (corners.indexOf(n) !== -1) node.className = 'is-gap';
+    nodes.push(node);
+    matrix.appendChild(node);
+  }
   var dots = placed.map(function (dot, i) {
     var curve = dot.steady ? -1 : unique.indexOf(keys[i]);
-    var node = document.createElement('i');
+    var node = nodes[dot.index];
     if (dot.steady) node.className = 'is-steady';
-    matrix.appendChild(node);
     return { node: node, at: dot.at, steady: dot.steady, curve: curve };
   });
   row.insertBefore(matrix, anchor);
