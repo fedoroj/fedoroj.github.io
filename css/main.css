@@ -3189,6 +3189,55 @@ a[data-fancybox] :where(*) {
   }
 }
 
+/* В закреплённых состояниях 1 и 2 мобильной шапки outline-кнопки теряют
+   обводку, а сами кнопки стоят вплотную (gap 0). Между языком, темой и CV —
+   градиентные разделители 1×32px цвета обводки шапки (15% в центре, 0% на
+   концах), наложенные на границы кнопок. В состоянии 1 — только язык | тема,
+   во 2-м — язык | тема | CV; нулевая шапка не меняется. */
+@media (max-width: 1024px) {
+  .site-header.is-pinned .fixed-preferences {
+    gap: 0;
+  }
+  .site-header.is-pinned .fixed-preferences :is(.theme-switch, .lang-btn, #headerCvCTA),
+  .site-header.is-pinned .fixed-preferences :is(.theme-switch, .lang-btn, #headerCvCTA):is(:hover, :active) {
+    border-color: transparent;
+  }
+  .site-header.is-pinned .fixed-preferences :is(.theme-switch, .lang-btn, #headerCvCTA)::before {
+    display: none;
+  }
+  .site-header.is-pinned .fixed-preferences .fixed-theme {
+    position: relative;
+    z-index: 1;
+  }
+  .site-header.is-pinned .fixed-preferences .fixed-theme::before,
+  .site-header.is-pinned .fixed-preferences .fixed-theme::after {
+    content: "";
+    position: absolute;
+    top: var(--space-0);
+    width: var(--border-width-thin);
+    height: var(--control-height-header);
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      var(--color-border-mobile-header) 50%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+  /* Граница «язык | тема»: линия лежит на стыке кнопок. */
+  .site-header.is-pinned .fixed-preferences .fixed-theme::before {
+    left: var(--space-0);
+  }
+  /* Граница «тема | CV»: вторая линия только во 2-й шапке, когда видны CTA. */
+  .site-header.is-pinned .fixed-preferences .fixed-theme::after {
+    content: none;
+    left: 100%;
+  }
+  .site-header.is-pinned .fixed-preferences:has(.header-actions:not([hidden])) .fixed-theme::after {
+    content: "";
+  }
+}
+
 /* В мобильных/планшетных адаптивах (плавающая шапка) иконки темы — 18px.
    Исходники: assets/icons/sun-18.svg и moon-18.svg; в CSS вшиты data URI,
    чтобы маска не пропадала при ошибке загрузки файла. */

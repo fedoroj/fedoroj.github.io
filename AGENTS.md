@@ -879,6 +879,16 @@ at every width.
   and slide back out the same way when the hero returns (220 ms per button,
   `cubic-bezier(0.2, 0.7, 0.3, 1)`), always unless reduced motion is on.
 
+In the pinned and CTA states the outline controls (language, theme, CV) have
+no border and no hover glow; the right cluster sits flush with `gap: 0`
+(language, theme, CV and the filled Telegram are four adjacent 40 px controls).
+Gradient separators 1×32 px are overlaid on the button boundaries: one
+between language and theme in the pinned state, plus a second between theme
+and CV when the CTA state is visible. They use `--color-border-mobile-header`
+(15% black in light, 15% white in dark) fading to transparent at both ends
+(0% → 50% → 100%). The zero state keeps its borderless 32 px squares without
+separators.
+
 The zero state does not animate and scrolls away with the page. If the open menu
 is in the zero state and the expanded header is scrolled fully past the top
 (`getBoundingClientRect().bottom <= 0`), `updateHeaderState()` closes the menu

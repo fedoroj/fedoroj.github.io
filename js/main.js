@@ -17,6 +17,7 @@ var languageStorageKey = 'serge-portfolio-language';
 
 
 
+
 // Описание для поисковиков: держим в согласии с языком интерфейса,
 // чтобы сниппет в выдаче совпадал с тем, что видит посетитель.
 var metaDescriptions = {
