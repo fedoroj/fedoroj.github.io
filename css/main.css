@@ -3797,6 +3797,40 @@ html.status-matrix-flag .status-matrix i.is-inner {
   65% { opacity: 0.2; }
   80%, 100% { opacity: 0; }
 }
+/* Тёмная тема: пиксель вспыхивает белым и, пока гаснет, уходит в цвет
+   зелёного свечения — к середине затухания он уже зелёный. */
+@keyframes status-matrix-radar-outer-dark {
+  0%, 12.5% { opacity: 1; background-color: var(--palette-white-100); }
+  25% {
+    opacity: 0.78;
+    background-color: color-mix(in srgb, var(--palette-white-100) 65%, var(--color-status-available));
+  }
+  40% {
+    opacity: 0.45;
+    background-color: var(--color-status-available);
+  }
+  55% { opacity: 0.2; background-color: var(--color-status-available); }
+  70%, 100% { opacity: 0; background-color: var(--color-status-available); }
+}
+@keyframes status-matrix-radar-inner-dark {
+  0%, 25% { opacity: 1; background-color: var(--palette-white-100); }
+  37% {
+    opacity: 0.78;
+    background-color: color-mix(in srgb, var(--palette-white-100) 65%, var(--color-status-available));
+  }
+  50% {
+    opacity: 0.45;
+    background-color: var(--color-status-available);
+  }
+  65% { opacity: 0.2; background-color: var(--color-status-available); }
+  80%, 100% { opacity: 0; background-color: var(--color-status-available); }
+}
+html.status-matrix-flag [data-theme="dark"] .status-matrix i {
+  animation-name: status-matrix-radar-outer-dark;
+}
+html.status-matrix-flag [data-theme="dark"] .status-matrix i.is-inner {
+  animation-name: status-matrix-radar-inner-dark;
+}
 @media (prefers-reduced-motion: reduce) {
   html.status-matrix-flag .status-matrix i {
     animation: none;
