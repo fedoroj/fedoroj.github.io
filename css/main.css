@@ -3761,8 +3761,8 @@ html.status-matrix-flag [data-theme="dark"] .status-matrix {
 /* Свечение как у мигающей точки: зелёное, затухает вместе с opacity. */
 html.status-matrix-flag [data-theme="dark"] .status-matrix i {
   box-shadow:
-    0 0 8px 1px color-mix(in srgb, var(--color-status-available) 100%, transparent),
-    0 0 18px 3px color-mix(in srgb, var(--color-status-available) 50%, transparent);
+    0 0 8px 1px color-mix(in srgb, var(--color-status-available) 85%, transparent),
+    0 0 18px 3px color-mix(in srgb, var(--color-status-available) 38%, transparent);
 }
 html.status-matrix-flag .status-matrix i {
   display: block;
