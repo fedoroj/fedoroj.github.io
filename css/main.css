@@ -3727,9 +3727,10 @@ html:has(.fancybox__container) {
 }
 
 /* ?status=matrix (прототип): matrix dot loader из transitions.dev,
-   вариант orbit со скрытыми углами (12 точек 2×2px, шаг 2px).
-   Активные точки зелёные в обеих темах, неактивные — серый оттенок
-   (--color-status-info: neutral-70 в светлой, neutral-60 в тёмной). */
+   вариант со скрытыми углами (12 точек 2×2px, шаг 2px). Анимация «радар»:
+   4 диагональные линии по 3 точки вспыхивают по очереди по часовой стрелке.
+   Все точки только зелёные (--color-status-available, в обеих темах);
+   затухание — это уменьшение opacity до 0, серых пикселей нет. */
 .status-matrix {
   display: none;
 }
@@ -3746,35 +3747,34 @@ html.status-matrix-flag .status-matrix {
   height: 14px;
   /* Тот же зазор до текста, что был у точки: 12px. */
   margin-right: var(--space-3);
-  --matrix-base: var(--color-status-info);
   --matrix-active: var(--color-status-available);
-  --matrix-cycle: 1200ms;
-  --matrix-ease: ease-in-out;
+  --matrix-cycle: 2000ms;
+  --matrix-ease: linear;
 }
 html.status-matrix-flag .status-matrix i {
   display: block;
-  background: var(--matrix-base);
-  animation: status-matrix-pulse var(--matrix-cycle) var(--matrix-ease) infinite;
+  background-color: var(--matrix-active);
+  opacity: 0;
+  animation: status-matrix-radar var(--matrix-cycle) var(--matrix-ease) infinite;
   animation-delay: calc(var(--d, 0) * 1ms);
 }
 html.status-matrix-flag .status-matrix i.is-gap {
   visibility: hidden;
   animation: none;
 }
-/* Центральные точки орбиты остаются неподвижными. */
-html.status-matrix-flag .status-matrix i.is-static {
-  animation: none;
-}
-@keyframes status-matrix-pulse {
-  0%, 45%, 100% { background-color: var(--matrix-base); }
-  15% { background-color: var(--matrix-active); }
+/* Луч вспыхивает на 12% цикла (opacity 1), к 38% остаётся 45%, затем плавно
+   гаснет до 0 к 100% — зелёный хвост из двух-трёх предыдущих линий. */
+@keyframes status-matrix-radar {
+  0%, 12% { opacity: 1; }
+  38% { opacity: 0.45; }
+  100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html.status-matrix-flag .status-matrix i {
     animation: none;
   }
-  /* Без анимации статус всё равно читается: кольцо статично зелёное, центр серый. */
-  html.status-matrix-flag .status-matrix i:not(.is-gap):not(.is-static) {
-    background-color: var(--matrix-active);
+  /* Без анимации статус всё равно читается: статичная зелёная диагональ из 3 точек. */
+  html.status-matrix-flag .status-matrix i.is-lead {
+    opacity: 1;
   }
 }

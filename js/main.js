@@ -806,8 +806,10 @@ function bindGallery() {
 })();
 
 // ?status=matrix — прототип: вместо мигающей точки статуса — matrix dot
-// loader с transitions.dev (третий вариант, orbit, со скрытыми углами:
-// 12 точек, 8 точек кольца по кругу, центр статичен).
+// loader (transitions.dev, вариант с скрытыми углами, 12 точек). Анимация
+// «радар»: по часовой стрелке поочерёдно вспыхивают диагональные линии из
+// трёх точек (1-6-11 → 7-10-13 → 14-9-4 → 8-5-2), а предыдущие плавно
+// затухают до серого — как послесвечение на старом радаре.
 (function () {
   if (new URLSearchParams(location.search).get('status') !== 'matrix') return;
   var row = document.querySelector('.hero-status');
@@ -818,16 +820,23 @@ function bindGallery() {
   matrix.className = 'status-matrix';
   matrix.setAttribute('aria-hidden', 'true');
   var corners = [0, 3, 12, 15];
-  var ring = [1, 2, 7, 11, 14, 13, 8, 4];
-  var cycle = 1200;
+  // Четыре диагонали по 3 точки, по часовой стрелке: NE → SE → SW → NW.
+  var lines = [[1, 6, 11], [7, 10, 13], [14, 9, 4], [8, 5, 2]];
+  var cycle = 2000;
+  var step = cycle / lines.length;
+  var delays = {};
+  lines.forEach(function (line, k) {
+    // Отрицательные задержки: на старте луч уже в NE, а хвост затухает сзади.
+    var delay = k === 0 ? 0 : k * step - cycle;
+    line.forEach(function (idx) { delays[idx] = delay; });
+  });
   for (var idx = 0; idx < 16; idx++) {
     var dot = document.createElement('i');
     if (corners.indexOf(idx) !== -1) {
       dot.className = 'is-gap';
-    } else if (ring.indexOf(idx) === -1) {
-      dot.className = 'is-static';
     } else {
-      dot.style.setProperty('--d', String(Math.round(ring.indexOf(idx) * (cycle / 8))));
+      dot.style.setProperty('--d', String(Math.round(delays[idx])));
+      if (delays[idx] === 0) dot.className = 'is-lead';
     }
     matrix.appendChild(dot);
   }
