@@ -274,7 +274,7 @@
   --color-action-primary: var(--palette-blue-50);
   --color-action-primary-hover: var(--palette-blue-hover);
   --color-status-available: var(--palette-green-45);
-  --color-status-info: var(--palette-neutral-70); /* Иконка info у статуса до наведения на строку */
+  --color-status-info: var(--palette-neutral-70); /* Иконка info у статуса до наведения: neutral-70 в светлой, neutral-60 в тёмной */
   --status-dot-size: 5px;
   --status-info-size: 14px; /* Иконка info-fill-14 рядом со статусом */
   --duration-status-pulse: 2.6s; /* Мигание статуса от видимого до прозрачного и обратно: полный цикл */
@@ -524,6 +524,7 @@ html.hover-hue {
   /* Меню и язык: белый с непрозрачностью 40%. */
   --color-text-secondary-alpha: var(--palette-white-40);
   --color-text-tertiary: var(--palette-neutral-60);
+  --color-status-info: var(--palette-neutral-60); /* Иконка info у статуса в тёмной теме */
   --color-border-strong: var(--palette-white-100);
   --color-border-tertiary: var(--palette-neutral-25);
   --color-border-secondary: var(--palette-neutral-50);
