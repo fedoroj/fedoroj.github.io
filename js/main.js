@@ -806,10 +806,9 @@ function bindGallery() {
 })();
 
 // ?status=matrix — прототип: вместо мигающей точки статуса — matrix dot
-// loader (transitions.dev, вариант с скрытыми углами, 12 точек). Анимация
-// «радар»: по часовой стрелке поочерёдно вспыхивают диагональные линии из
-// трёх точек (1-6-11 → 7-10-13 → 14-9-4 → 8-5-2), а предыдущие плавно
-// затухают до серого — как послесвечение на старом радаре.
+// loader (transitions.dev, 12 точек 2×2px, углы скрыты). Анимация «радар»:
+// луч идёт по часовой стрелке от центра — внутренняя точка (центр 2×2)
+// плюс соседняя внешняя точка кольца; предыдущие точки плавно затухают.
 (function () {
   if (new URLSearchParams(location.search).get('status') !== 'matrix') return;
   var row = document.querySelector('.hero-status');
@@ -820,23 +819,23 @@ function bindGallery() {
   matrix.className = 'status-matrix';
   matrix.setAttribute('aria-hidden', 'true');
   var corners = [0, 3, 12, 15];
-  // Четыре диагонали по 3 точки, по часовой стрелке: NE → SE → SW → NW.
-  var lines = [[1, 6, 11], [7, 10, 13], [14, 9, 4], [8, 5, 2]];
+  // Внешнее кольцо по часовой стрелке: верх → право → низ → лево.
+  var outer = [1, 2, 7, 11, 14, 13, 8, 4];
+  // Какая внутренняя точка центра ведёт луч на каждом шаге (два шага подряд).
+  var innerStart = { 5: 7, 6: 1, 10: 3, 9: 5 };
   var cycle = 1600;
-  var step = cycle / lines.length;
-  var delays = {};
-  lines.forEach(function (line, k) {
-    // Отрицательные задержки: на старте луч уже в NE, а хвост затухает сзади.
-    var delay = k === 0 ? 0 : k * step - cycle;
-    line.forEach(function (idx) { delays[idx] = delay; });
-  });
+  var step = cycle / outer.length;
   for (var idx = 0; idx < 16; idx++) {
     var dot = document.createElement('i');
     if (corners.indexOf(idx) !== -1) {
       dot.className = 'is-gap';
+    } else if (innerStart[idx] !== undefined) {
+      dot.className = 'is-inner' + (idx === 5 ? ' is-lead' : '');
+      dot.style.setProperty('--d', String(Math.round(innerStart[idx] * step - cycle)));
     } else {
-      dot.style.setProperty('--d', String(Math.round(delays[idx])));
-      if (delays[idx] === 0) dot.className = 'is-lead';
+      var k = outer.indexOf(idx);
+      dot.className = 'is-outer' + (k === 0 ? ' is-lead' : '');
+      dot.style.setProperty('--d', String(k === 0 ? 0 : Math.round(k * step - cycle)));
     }
     matrix.appendChild(dot);
   }
