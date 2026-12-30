@@ -38,6 +38,9 @@
 .icon--play {
   --icon-url: url("../assets/icons/play.svg");
 }
+.icon--info {
+  --icon-url: url("../assets/icons/info-fill-14.svg");
+}
 
 html {
   scroll-behavior: smooth;
@@ -170,12 +173,14 @@ section {
   color: var(--color-text-primary);
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-0);
 }
 .hero-status__dot {
   position: relative;
   display: block;
   flex: none;
+  /* От точки до текста — 12px; от текста до info — 4px (ниже). */
+  margin-right: var(--space-3);
   width: var(--status-dot-size);
   height: var(--status-dot-size);
   aspect-ratio: 1;
@@ -241,6 +246,21 @@ section {
     opacity: 1;
   }
 }
+/* Иконка info у статуса: 14px, зазор от текста 4px. До наведения на всю
+   строку — neutral-70; при наведении на строку (точка, текст, иконка)
+   перекрашивается в цвет текста (primary). */
+#hero .hero-status__info {
+  width: var(--status-info-size);
+  height: var(--status-info-size);
+  margin-left: var(--space-1);
+  background-color: var(--color-status-info);
+  transition: background-color var(--duration-fast) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  #hero .hero-status:hover .hero-status__info {
+    background-color: currentColor;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-status__dot {
     opacity: 1;
@@ -248,6 +268,9 @@ section {
   }
   .hero-status__dot::after {
     display: none;
+  }
+  #hero .hero-status__info {
+    transition: none;
   }
 }
 

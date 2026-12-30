@@ -274,7 +274,9 @@
   --color-action-primary: var(--palette-blue-50);
   --color-action-primary-hover: var(--palette-blue-hover);
   --color-status-available: var(--palette-green-45);
+  --color-status-info: var(--palette-neutral-70); /* Иконка info у статуса до наведения на строку */
   --status-dot-size: 5px;
+  --status-info-size: 14px; /* Иконка info-fill-14 рядом со статусом */
   --duration-status-pulse: 2.6s; /* Мигание статуса от видимого до прозрачного и обратно: полный цикл */
   --color-accent-hover: var(--palette-lime-40);
   --color-focus-ring: var(--color-text-primary);

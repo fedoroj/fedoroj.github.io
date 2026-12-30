@@ -740,7 +740,11 @@ These decisions were made deliberately; do not roll them back:
   the core is white with a green ring and a stronger double green glow
   (`0 0 9px 2px` at 100% + `0 0 22px 7px` at 65%); in the light theme it stays
   green. Under `prefers-reduced-motion` the dot remains visible and the ring is
-  removed.
+  removed. Next to the status text sits a 14 px info icon
+  (`assets/icons/info-fill-14.svg`, `.icon--info.hero-status__info`): 4 px from
+  the text, 12 px from the dot to the text, neutral-70 (`--color-status-info`)
+  at rest, and `currentColor` when the whole `.hero-status` row is hovered on
+  hover-capable devices.
 - **Fancybox scrollbar**: the viewer hides the page scrollbar (its CSS sets
   `overflow: visible` on `html` plus `hide-scrollbar` on body). Do not force it
   back: a browser scrollbar paints above the viewer overlay. The stable

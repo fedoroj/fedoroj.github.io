@@ -80,7 +80,7 @@
 
 | Поле | Русский | English |
 | --- | --- | --- |
-| Текст | Ищу работу (ง•̀ω•́)ง✧ | Open to work (ง•̀ω•́)ง✧ |
+| Текст | Ищу работу | Open to work |
 
 ## Кнопки
 
@@ -123,7 +123,7 @@
 
 | Русский | English | URL RU | URL EN |
 | --- | --- | --- | --- |
-| Читать кейс ↗ | Case Study ↗ | cases/zinda-business/zinda-business-case.md | |
+| Читать кейс | Case Study | cases/zinda-business/zinda-business-case.md | |
 | App Store | App Store | https://apps.apple.com/us/app/zinda-business/id6759039919?l=ru | |
 | Google Play | Google Play | https://play.google.com/store/apps/details?id=com.zinda.b2b&hl=ru | |
 | Zinda.tj | Zinda.tj | https://zinda.tj/ru | |
@@ -429,7 +429,7 @@ Asana, ClickUp, Notion, Bitrix24, Figma, FigJam, Miro, Framer, Tilda, Pen and pa
 | Поле | Русский | English |
 | --- | --- | --- |
 | Заголовок | Контакты | Contacts |
-| Описание | В тг отвечаю быстрее всего<br>乁( • ω •乁) | Let's talk 乁( • ω •乁) |
+| Описание | В тг отвечу быстрее всего<br>(｡･ω･)ﾉﾞ | Let's talk (｡･ω･)ﾉﾞ |
 
 | Русский | English | URL |
 | --- | --- | --- |
