@@ -805,10 +805,10 @@ function bindGallery() {
   });
 })();
 
-// ?status=matrix — прототип: вместо мигающей точки статуса — matrix dot
-// loader (transitions.dev, 12 точек 2×2px, углы скрыты). Анимация «радар»:
-// луч идёт по часовой стрелке от центра — внутренняя точка (центр 2×2)
-// плюс соседняя внешняя точка кольца; предыдущие точки плавно затухают.
+// ?status=matrix — прототип: вместо мигающей точки статуса — «Soft Radar»
+// из OpenCode (packages/ui/src/components/spinner-radar.ts): сетка 5×5 из
+// точек 2×2px с шагом 3, голова идёт по часовой стрелке по каждому кольцу,
+// центр горит постоянно, за головой остаётся затухающий хвост.
 (function () {
   if (new URLSearchParams(location.search).get('status') !== 'matrix') return;
   var row = document.querySelector('.hero-status');
@@ -818,28 +818,80 @@ function bindGallery() {
   var matrix = document.createElement('span');
   matrix.className = 'status-matrix';
   matrix.setAttribute('aria-hidden', 'true');
-  var corners = [0, 3, 12, 15];
-  // Внешнее кольцо по часовой стрелке: верх → право → низ → лево.
-  var outer = [1, 2, 7, 11, 14, 13, 8, 4];
-  // Какая внутренняя точка центра ведёт луч на каждом шаге (два шага подряд).
-  var innerStart = { 5: 7, 6: 1, 10: 3, 9: 5 };
-  var cycle = 1200;
-  var step = cycle / outer.length;
-  for (var idx = 0; idx < 16; idx++) {
-    var dot = document.createElement('i');
-    if (corners.indexOf(idx) !== -1) {
-      dot.className = 'is-gap';
-    } else if (innerStart[idx] !== undefined) {
-      dot.className = 'is-inner' + (idx === 5 ? ' is-lead' : '');
-      dot.style.setProperty('--d', String(Math.round(innerStart[idx] * step - cycle)));
-    } else {
-      var k = outer.indexOf(idx);
-      dot.className = 'is-outer' + (k === 0 ? ' is-lead' : '');
-      dot.style.setProperty('--d', String(k === 0 ? 0 : Math.round(k * step - cycle)));
-    }
-    matrix.appendChild(dot);
+
+  var span = 5;
+  var loop = 1800;
+  var dim = 0.2;
+  // Кривая затухания хвоста из OpenCode: ease-in-out на 48% цикла.
+  var fade = [1, 0.987, 0.934, 0.812, 0.599, 0.384, 0.238, 0.143, 0.081, 0.041, 0.017, 0.004, 0];
+  var trail = fade.map(function (level, i) { return [i * 4, 0.55 * level]; });
+  trail.push([100, 0]);
+  function frac(v) { return v - Math.floor(v); }
+  function levelAt(stops, percent) {
+    var next = -1;
+    for (var i = 0; i < stops.length; i++) if (stops[i][0] >= percent) { next = i; break; }
+    if (next <= 0) return stops[0] ? stops[0][1] : 0;
+    var p0 = stops[next - 1][0], l0 = stops[next - 1][1];
+    var p1 = stops[next][0], l1 = stops[next][1];
+    return l0 + ((l1 - l0) * (percent - p0)) / (p1 - p0 || 1);
   }
+  function headStops(behind, ahead) {
+    var edge = 1.5;
+    var off = ahead / 2 + edge;
+    var on = 100 - behind / 2;
+    var stops = [[0, 1], [ahead / 2, 1], [off, levelAt(trail, off)]];
+    for (var i = 0; i < trail.length; i++) {
+      var p = trail[i][0];
+      if (p > off && p < 100 && p < on - edge) stops.push(trail[i]);
+    }
+    stops.push([on - edge, 0], [on, 1], [100, 1]);
+    return stops;
+  }
+  function ringOf(c) { return Math.max(Math.abs(c.gx), Math.abs(c.gy)); }
+  var placed = [];
+  for (var index = 0; index < span * span; index++) {
+    var cell = { gx: (index % span) - (span - 1) / 2, gy: Math.floor(index / span) - (span - 1) / 2 };
+    placed.push({ cell: cell, at: frac(Math.atan2(cell.gx, -cell.gy) / (2 * Math.PI)), steady: cell.gx === 0 && cell.gy === 0 });
+  }
+  var keys = placed.map(function (dot) {
+    if (dot.steady) return '';
+    var others = placed.filter(function (other) {
+      return other !== dot && !other.steady && ringOf(other.cell) === ringOf(dot.cell);
+    });
+    var behind = Math.min.apply(null, others.map(function (other) { return frac(dot.at - other.at); }));
+    var ahead = Math.min.apply(null, others.map(function (other) { return frac(other.at - dot.at); }));
+    return behind.toFixed(4) + ' ' + ahead.toFixed(4);
+  });
+  var unique = keys.filter(function (key, i) { return key !== '' && keys.indexOf(key) === i; });
+  var curves = unique.map(function (key) {
+    var parts = key.split(' ');
+    return headStops(Number(parts[0]), Number(parts[1]));
+  });
+  var dots = placed.map(function (dot, i) {
+    var curve = dot.steady ? -1 : unique.indexOf(keys[i]);
+    var node = document.createElement('i');
+    if (dot.steady) node.className = 'is-steady';
+    matrix.appendChild(node);
+    return { node: node, at: dot.at, steady: dot.steady, curve: curve };
+  });
   row.insertBefore(matrix, anchor);
+
+  function paint(phase) {
+    for (var i = 0; i < dots.length; i++) {
+      var dot = dots[i];
+      var level = dot.steady ? trail[0][1] : levelAt(curves[dot.curve], frac(phase - dot.at) * 100);
+      dot.node.style.opacity = String(Math.round((dim + (1 - dim) * level) * 1000) / 1000);
+    }
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    paint(0);
+    return;
+  }
+  var start = performance.now();
+  (function tick(now) {
+    paint((((now - start) % loop) / loop + 1) % 1);
+    requestAnimationFrame(tick);
+  })(start);
 })();
 
 // Статические кнопки шапки и возврата наверх.

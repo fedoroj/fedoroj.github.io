@@ -3726,16 +3726,12 @@ html:has(.fancybox__container) {
   }
 }
 
-/* ?status=matrix (прототип): matrix dot loader из transitions.dev,
-   вариант со скрытыми углами (12 точек 2×2px, шаг 2px). Анимация «радар»:
-   луч из двух точек (центр + внешнее кольцо) вращается по часовой стрелке
-   от центра; точки кольца и центра плавно затухают позади него.
-   Затухание — уменьшение opacity до 0, серых пикселей нет.
-   Светлая тема: зелёные пиксели (--palette-green-38, чуть темнее
-   --color-status-available, чтобы 2px-точки читались на белом), при
-   затухании уходят в белый.
-   Тёмная тема: белые пиксели с тем же зелёным свечением, что было у
-   мигающей точки; при затухании уходят в зелёный. */
+/* ?status=matrix (прототип): «Soft Radar» из OpenCode — сетка 5×5,
+   точки 2×2px с шагом 3 (зазор 1px), центр горит постоянно, голова идёт
+   по часовой стрелке с затухающим хвостом. Как в оригинале, цвет
+   нейтральный (currentColor — цвет текста в обеих темах), без свечения;
+   opacity выставляет js/main.js по формулам из spinner-radar.ts
+   (в покое 0.2, у головы 1). */
 .status-matrix {
   display: none;
 }
@@ -3745,105 +3741,16 @@ html.status-matrix-flag .hero-status__dot {
 html.status-matrix-flag .status-matrix {
   display: grid;
   flex: none;
-  grid-template-columns: repeat(4, 2px);
+  grid-template-columns: repeat(5, 2px);
   grid-auto-rows: 2px;
-  gap: 2px;
+  gap: 1px;
   width: 14px;
   height: 14px;
   /* Тот же зазор до текста, что был у точки: 12px. */
   margin-right: var(--space-3);
-  --matrix-active: var(--palette-green-38);
-  --matrix-cycle: 1200ms;
-  --matrix-ease: linear;
-}
-html.status-matrix-flag [data-theme="dark"] .status-matrix {
-  --matrix-active: var(--palette-white-100);
-}
-/* Свечение как у мигающей точки: зелёное, затухает вместе с opacity. */
-html.status-matrix-flag [data-theme="dark"] .status-matrix i {
-  box-shadow:
-    0 0 8px 1px color-mix(in srgb, var(--color-status-available) 85%, transparent),
-    0 0 18px 3px color-mix(in srgb, var(--color-status-available) 38%, transparent);
 }
 html.status-matrix-flag .status-matrix i {
   display: block;
-  background-color: var(--matrix-active);
-  opacity: 0;
-  animation: status-matrix-radar-outer-light var(--matrix-cycle) var(--matrix-ease) infinite;
-  animation-delay: calc(var(--d, 0) * 1ms);
-}
-html.status-matrix-flag .status-matrix i.is-gap {
-  visibility: hidden;
-  animation: none;
-}
-/* Внутренняя точка центра ведёт луч два шага подряд, затем гаснет. */
-html.status-matrix-flag .status-matrix i.is-inner {
-  animation-name: status-matrix-radar-inner-light;
-}
-/* Светлая тема: внешняя точка ярко вспыхивает зелёным на шаг (12.5%),
-   затем долго тлеет, уходя в белый, и к 70% гаснет совсем — хвост из
-   3–4 точек кольца, поэтому форма матрицы успевает считаться. */
-@keyframes status-matrix-radar-outer-light {
-  0%, 12.5% { opacity: 1; background-color: var(--matrix-active); }
-  25% {
-    opacity: 0.78;
-    background-color: color-mix(in srgb, var(--palette-white-100) 35%, var(--matrix-active));
-  }
-  40% { opacity: 0.45; background-color: var(--palette-white-100); }
-  55% { opacity: 0.2; background-color: var(--palette-white-100); }
-  70%, 100% { opacity: 0; background-color: var(--palette-white-100); }
-}
-/* Центр горит два шага (25%), затем плавно гаснет к 80%. */
-@keyframes status-matrix-radar-inner-light {
-  0%, 25% { opacity: 1; background-color: var(--matrix-active); }
-  37% {
-    opacity: 0.78;
-    background-color: color-mix(in srgb, var(--palette-white-100) 35%, var(--matrix-active));
-  }
-  50% { opacity: 0.45; background-color: var(--palette-white-100); }
-  65% { opacity: 0.2; background-color: var(--palette-white-100); }
-  80%, 100% { opacity: 0; background-color: var(--palette-white-100); }
-}
-/* Тёмная тема: пиксель вспыхивает белым и, пока гаснет, уходит в цвет
-   зелёного свечения — к середине затухания он уже зелёный. */
-@keyframes status-matrix-radar-outer-dark {
-  0%, 12.5% { opacity: 1; background-color: var(--palette-white-100); }
-  25% {
-    opacity: 0.78;
-    background-color: color-mix(in srgb, var(--palette-white-100) 65%, var(--color-status-available));
-  }
-  40% {
-    opacity: 0.45;
-    background-color: var(--color-status-available);
-  }
-  55% { opacity: 0.2; background-color: var(--color-status-available); }
-  70%, 100% { opacity: 0; background-color: var(--color-status-available); }
-}
-@keyframes status-matrix-radar-inner-dark {
-  0%, 25% { opacity: 1; background-color: var(--palette-white-100); }
-  37% {
-    opacity: 0.78;
-    background-color: color-mix(in srgb, var(--palette-white-100) 65%, var(--color-status-available));
-  }
-  50% {
-    opacity: 0.45;
-    background-color: var(--color-status-available);
-  }
-  65% { opacity: 0.2; background-color: var(--color-status-available); }
-  80%, 100% { opacity: 0; background-color: var(--color-status-available); }
-}
-html.status-matrix-flag [data-theme="dark"] .status-matrix i {
-  animation-name: status-matrix-radar-outer-dark;
-}
-html.status-matrix-flag [data-theme="dark"] .status-matrix i.is-inner {
-  animation-name: status-matrix-radar-inner-dark;
-}
-@media (prefers-reduced-motion: reduce) {
-  html.status-matrix-flag .status-matrix i {
-    animation: none;
-  }
-  /* Без анимации статус всё равно читается: статичный луч из 2 зелёных точек. */
-  html.status-matrix-flag .status-matrix i.is-lead {
-    opacity: 1;
-  }
+  background-color: currentColor;
+  opacity: 0.2;
 }
