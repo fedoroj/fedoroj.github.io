@@ -3731,10 +3731,11 @@ html:has(.fancybox__container) {
    луч из двух точек (центр + внешнее кольцо) вращается по часовой стрелке
    от центра; точки кольца и центра плавно затухают позади него.
    Затухание — уменьшение opacity до 0, серых пикселей нет.
-   Светлая тема: тёмно-зелёные пиксели (--palette-green-30) — яркий
-   --color-status-available на белом фоне у 2px-точек почти не читается.
+   Светлая тема: зелёные пиксели (--palette-green-38, чуть темнее
+   --color-status-available, чтобы 2px-точки читались на белом), при
+   затухании уходят в белый.
    Тёмная тема: белые пиксели с тем же зелёным свечением, что было у
-   мигающей точки. */
+   мигающей точки; при затухании уходят в зелёный. */
 .status-matrix {
   display: none;
 }
@@ -3751,7 +3752,7 @@ html.status-matrix-flag .status-matrix {
   height: 14px;
   /* Тот же зазор до текста, что был у точки: 12px. */
   margin-right: var(--space-3);
-  --matrix-active: var(--palette-green-30);
+  --matrix-active: var(--palette-green-38);
   --matrix-cycle: 1200ms;
   --matrix-ease: linear;
 }
@@ -3768,7 +3769,7 @@ html.status-matrix-flag .status-matrix i {
   display: block;
   background-color: var(--matrix-active);
   opacity: 0;
-  animation: status-matrix-radar-outer var(--matrix-cycle) var(--matrix-ease) infinite;
+  animation: status-matrix-radar-outer-light var(--matrix-cycle) var(--matrix-ease) infinite;
   animation-delay: calc(var(--d, 0) * 1ms);
 }
 html.status-matrix-flag .status-matrix i.is-gap {
@@ -3777,25 +3778,31 @@ html.status-matrix-flag .status-matrix i.is-gap {
 }
 /* Внутренняя точка центра ведёт луч два шага подряд, затем гаснет. */
 html.status-matrix-flag .status-matrix i.is-inner {
-  animation-name: status-matrix-radar-inner;
+  animation-name: status-matrix-radar-inner-light;
 }
-/* Внешняя точка ярко вспыхивает на шаг (12.5%), затем долго тлеет: к 40%
-   остаётся 45%, к 70% гаснет совсем — хвост из 3–4 точек кольца, поэтому
-   форма матрицы успевает считаться. */
-@keyframes status-matrix-radar-outer {
-  0%, 12.5% { opacity: 1; }
-  25% { opacity: 0.78; }
-  40% { opacity: 0.45; }
-  55% { opacity: 0.2; }
-  70%, 100% { opacity: 0; }
+/* Светлая тема: внешняя точка ярко вспыхивает зелёным на шаг (12.5%),
+   затем долго тлеет, уходя в белый, и к 70% гаснет совсем — хвост из
+   3–4 точек кольца, поэтому форма матрицы успевает считаться. */
+@keyframes status-matrix-radar-outer-light {
+  0%, 12.5% { opacity: 1; background-color: var(--matrix-active); }
+  25% {
+    opacity: 0.78;
+    background-color: color-mix(in srgb, var(--palette-white-100) 35%, var(--matrix-active));
+  }
+  40% { opacity: 0.45; background-color: var(--palette-white-100); }
+  55% { opacity: 0.2; background-color: var(--palette-white-100); }
+  70%, 100% { opacity: 0; background-color: var(--palette-white-100); }
 }
 /* Центр горит два шага (25%), затем плавно гаснет к 80%. */
-@keyframes status-matrix-radar-inner {
-  0%, 25% { opacity: 1; }
-  37% { opacity: 0.78; }
-  50% { opacity: 0.45; }
-  65% { opacity: 0.2; }
-  80%, 100% { opacity: 0; }
+@keyframes status-matrix-radar-inner-light {
+  0%, 25% { opacity: 1; background-color: var(--matrix-active); }
+  37% {
+    opacity: 0.78;
+    background-color: color-mix(in srgb, var(--palette-white-100) 35%, var(--matrix-active));
+  }
+  50% { opacity: 0.45; background-color: var(--palette-white-100); }
+  65% { opacity: 0.2; background-color: var(--palette-white-100); }
+  80%, 100% { opacity: 0; background-color: var(--palette-white-100); }
 }
 /* Тёмная тема: пиксель вспыхивает белым и, пока гаснет, уходит в цвет
    зелёного свечения — к середине затухания он уже зелёный. */
