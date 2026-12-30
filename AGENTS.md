@@ -886,8 +886,13 @@ Gradient separators 1×32 px are overlaid on the button boundaries: one
 between language and theme in the pinned state, plus a second between theme
 and CV when the CTA state is visible. They use `--color-border-mobile-header`
 (15% black in light, 15% white in dark) fading to transparent at both ends
-(0% → 50% → 100%). The zero state keeps its borderless 32 px squares without
-separators.
+(0% → 50% → 100%). On press (`:active`) these controls behave like the logo
+and «МЕНЮ»: only the shared press-scale, with `border-radius: 0` and a
+transparent background (Telegram keeps its filled pill). The zero state keeps
+its borderless 32 px squares without separators and explicitly sets
+`border-color: transparent`: otherwise entering `.is-pinned` animates
+border-color from `currentColor` to transparent and flashes a white outline
+in the dark theme.
 
 The zero state does not animate and scrolls away with the page. If the open menu
 is in the zero state and the expanded header is scrolled fully past the top

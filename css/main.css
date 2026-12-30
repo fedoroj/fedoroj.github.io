@@ -3169,6 +3169,10 @@ a[data-fancybox] :where(*) {
     height: 32px;
     min-height: 32px;
     border: 0;
+    /* Явно прозрачный цвет: иначе при переходе в is-pinned border-color
+       анимируется от currentColor (белый в тёмной теме) к transparent —
+       на мгновение вспыхивает белая обводка. */
+    border-color: transparent;
     border-radius: 0;
     background: transparent;
   }
@@ -3198,9 +3202,13 @@ a[data-fancybox] :where(*) {
   .site-header.is-pinned .fixed-preferences {
     gap: 0;
   }
+  /* Зажатие как у логотипа и «МЕНЮ»: только общий press-scale, без
+     подложки, обводки и скругления (Telegram не входит). */
   .site-header.is-pinned .fixed-preferences :is(.theme-switch, .lang-btn, #headerCvCTA),
   .site-header.is-pinned .fixed-preferences :is(.theme-switch, .lang-btn, #headerCvCTA):is(:hover, :active) {
     border-color: transparent;
+    border-radius: 0;
+    background-color: transparent;
   }
   .site-header.is-pinned .fixed-preferences :is(.theme-switch, .lang-btn, #headerCvCTA)::before {
     display: none;
