@@ -590,18 +590,13 @@ section {
   --_link-decoration: none;
 }
 
-/* Меню: его шрифт и размещение задаёт адаптивная навигация. */
+/* Меню: его шрифт и размещение задаёт адаптивная навигация.
+   Все пункты на всех брейкпоинтах — primary-цвета; скролл по разделам
+   не подсвечивает активный пункт (на ≥768px он отмечен только стрелкой). */
 .link--nav {
-  --_link-color: var(--color-text-secondary-alpha);
-}
-.link--nav.active {
   --_link-color: var(--link-color);
 }
-/* Десктоп и планшет: пункты одного цвета, активный помечен стрелкой. */
 @media (min-width: 768px) {
-  .fixed-nav .link--nav {
-    --_link-color: var(--link-color);
-  }
   .fixed-nav .link--nav.active::after {
     content: "\202F\2190";
     font-family: var(--font-main);

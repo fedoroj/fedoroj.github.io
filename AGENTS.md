@@ -927,10 +927,12 @@ the 200 px hero column symmetrically; `margin-inline: 0` is required because
 the `auto` margins of `.section-hint` win over `align-items: center` and pin an
 over-wide line to the left edge.
 
-**Main navigation** (≥768 px): all items use the primary colour, so there is no
-black/grey active highlight. The active item gets a trailing `←` via
-`::after` on `.link--nav.active` (no extra node), e.g. `Работы ←`. Below 768 px
-the old inactive/active colour distinction stays and the arrow is off.
+**Main navigation**: all items use the primary colour at every breakpoint, so
+there is no black/grey active highlight during scroll (the mobile menu keeps
+every item black/white in both themes). At ≥768 px the active item gets a
+trailing `←` via `::after` on `.link--nav.active` (no extra node), e.g.
+`Работы ←`; below 768 px the arrow is off and `.active` changes nothing
+visually.
 
 ## 14. SEO and ATS: what is in index.html
 
