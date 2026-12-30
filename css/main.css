@@ -3730,8 +3730,11 @@ html:has(.fancybox__container) {
    вариант со скрытыми углами (12 точек 2×2px, шаг 2px). Анимация «радар»:
    луч из двух точек (центр + внешнее кольцо) вращается по часовой стрелке
    от центра; точки кольца и центра плавно затухают позади него.
-   Все точки только зелёные (--color-status-available, в обеих темах);
-   затухание — уменьшение opacity до 0, серых пикселей нет. */
+   Затухание — уменьшение opacity до 0, серых пикселей нет.
+   Светлая тема: тёмно-зелёные пиксели (--palette-green-30) — яркий
+   --color-status-available на белом фоне у 2px-точек почти не читается.
+   Тёмная тема: белые пиксели с тем же зелёным свечением, что было у
+   мигающей точки. */
 .status-matrix {
   display: none;
 }
@@ -3748,9 +3751,18 @@ html.status-matrix-flag .status-matrix {
   height: 14px;
   /* Тот же зазор до текста, что был у точки: 12px. */
   margin-right: var(--space-3);
-  --matrix-active: var(--color-status-available);
+  --matrix-active: var(--palette-green-30);
   --matrix-cycle: 1200ms;
   --matrix-ease: linear;
+}
+html.status-matrix-flag [data-theme="dark"] .status-matrix {
+  --matrix-active: var(--palette-white-100);
+}
+/* Свечение как у мигающей точки: зелёное, затухает вместе с opacity. */
+html.status-matrix-flag [data-theme="dark"] .status-matrix i {
+  box-shadow:
+    0 0 6px 1px color-mix(in srgb, var(--color-status-available) 100%, transparent),
+    0 0 16px 4px color-mix(in srgb, var(--color-status-available) 65%, transparent);
 }
 html.status-matrix-flag .status-matrix i {
   display: block;
