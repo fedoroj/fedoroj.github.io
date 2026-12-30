@@ -824,7 +824,7 @@ function bindGallery() {
   var dim = 0.2;
   // Кривая затухания хвоста из OpenCode: ease-in-out на 48% цикла.
   var fade = [1, 0.987, 0.934, 0.812, 0.599, 0.384, 0.238, 0.143, 0.081, 0.041, 0.017, 0.004, 0];
-  var trail = fade.map(function (level, i) { return [i * 4, 0.55 * level]; });
+  var trail = fade.map(function (level, i) { return [i * 4, 0.85 * level]; });
   trail.push([100, 0]);
   function frac(v) { return v - Math.floor(v); }
   function levelAt(stops, percent) {
