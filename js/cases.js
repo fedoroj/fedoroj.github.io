@@ -493,6 +493,18 @@
     const media = Object.fromEntries(rows(s, 'Аватарка', 1));
     const description = fields(s, 'Описание', ['Текст'])['Текст'];
     const state = fields(s, 'Статус', ['Текст'])['Текст'];
+    const statusWindow = s['Окно статуса'] ? fields(s, 'Окно статуса', ['Заголовок', 'Текст', 'Кнопка', 'Ссылка', 'Картинка', 'Кнопка закрытия']) : null;
+    const statusModal = statusWindow ? {
+      title: statusWindow['Заголовок'],
+      text: statusWindow['Текст'],
+      cta: statusWindow['Кнопка'],
+      close: statusWindow['Кнопка закрытия'],
+      href: {
+        ru: (statusWindow['Ссылка']?.ru || '#').trim(),
+        en: (statusWindow['Ссылка']?.en || statusWindow['Ссылка']?.ru || '#').trim()
+      },
+      image: statusWindow['Картинка']?.ru ? url(statusWindow['Картинка'].ru, base, true) : ''
+    } : null;
     const caseCloseLabel = fields(s, 'Окно кейса', ['Кнопка закрытия'])['Кнопка закрытия'];
     const buttons = Object.fromEntries(rows(s, 'Кнопки').map(([key, ru, en, href, hrefEn]) => [key, { label: pair(ru, en), href: localizedUrl(href, hrefEn) }]));
     if (!buttons.Telegram || !buttons.CV) throw new Error('Нужны строки Telegram и CV');
@@ -583,7 +595,7 @@
     const cursorLabels = s['Подписи курсоров'] ? fields(s, 'Подписи курсоров', []) : {};
     const loadingLabels = s['Состояния контента'] ? fields(s, 'Состояния контента', []) : {};
     return { cursors: cursorValues(s), tabSettings, favicon, toastLabels, contextMenuLabels, cursorLabels, loadingLabels, nav, hero, avatar, avatarMedia: url(media['Превью'] || media.GIF, base, true), avatarType: mediaType(media['Превью'] || media.GIF, media['Тип превью'] || 'auto'), avatarPoster: media['Постер'] ? url(media['Постер'], base, true) : null, video: url(media['Видео'], base, true),
-      description, state, caseCloseLabel, buttons, works, cards, archive, archiveCards, gallery, artifacts, about, aboutPhoto, aboutSummary, aboutExperience, aboutTools, aboutIntro, publications, publicationItems, contacts, contactLinks, footer };
+      description, state, caseCloseLabel, statusModal, buttons, works, cards, archive, archiveCards, gallery, artifacts, about, aboutPhoto, aboutSummary, aboutExperience, aboutTools, aboutIntro, publications, publicationItems, contacts, contactLinks, footer };
   }
   // В DOM живёт только версия текущего брейкпоинта: второй файл не грузим.
   // На телефоне можно подставить свой кадр (например, 3:4 вместо 16:9).
@@ -950,6 +962,13 @@
     if (applied.get(key) === fingerprint) return;
     apply(); applied.set(key, fingerprint);
   }
+  function syncStatusModalLink(modal = document.getElementById('statusDialog')) {
+    if (!modal) return;
+    const cta = modal.querySelector('.status-modal__cta');
+    if (!cta) return;
+    const href = modal.dataset[language() === 'en' ? 'hrefEn' : 'hrefRu'] || '#';
+    cta.setAttribute('href', href);
+  }
   function apply(data) {
     changed('cursors', data.cursors, () => data.cursors.forEach(([name, value]) => {
       if (value) document.documentElement.style.setProperty(name, value);
@@ -972,6 +991,24 @@
     text('#avatarCaption', data.avatar['Подпись']); text('#heroStatus', data.state);
     text('#aboutVideoHint', data.avatar['Подсказка звука']);
     text('.case-modal__close-action', data.caseCloseLabel);
+    if (data.statusModal) {
+      const modal = document.getElementById('statusDialog');
+      if (modal) {
+        const image = modal.querySelector('.status-modal__image');
+        if (image && data.statusModal.image) image.src = data.statusModal.image;
+        const title = modal.querySelector('.status-modal__title');
+        const body = modal.querySelector('.status-modal__text');
+        const cta = modal.querySelector('.status-modal__cta');
+        if (title) translated(title, data.statusModal.title);
+        if (body) translated(body, data.statusModal.text);
+        if (cta) translated(cta, data.statusModal.cta);
+        const close = modal.querySelector('.status-modal__close');
+        if (close) translated(close, data.statusModal.close, true);
+        modal.dataset.hrefRu = data.statusModal.href.ru;
+        modal.dataset.hrefEn = data.statusModal.href.en;
+        syncStatusModalLink(modal);
+      }
+    }
     changed('avatarMedia', [data.avatarMedia, data.avatarType, data.avatarPoster], () => {
       const previous = document.querySelector('.avatar__image');
       if (data.avatarType !== 'image') {
@@ -1394,6 +1431,7 @@
     syncToolsToggle();
     const about = document.getElementById('aboutDescription');
     about.hidden = !about.textContent.trim();
+    syncStatusModalLink();
     renderArticle();
   });
   async function refresh() {

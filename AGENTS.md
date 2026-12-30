@@ -351,6 +351,35 @@ tablets and desktops there is no slide — only the dialog fade/scale.
 Article body text size is the `--article-font-size` token (`14px`); it also
 applies to tables inside a case.
 
+### 4.2. Status modal family (small and large)
+
+Desktop modals are one family: **large** is the case dialog (`#caseDialog`),
+**small** is the status window (`#statusDialog`, 400 px) opened from the hero
+status row. Both use `dialog.show()` (not `showModal()`): no dim overlay, no
+scroll lock, no inert background; the page scrollbar and wheel/touch scrolling
+stay active. Both animate with the same `overlay-in` / `overlay-out` keyframes
+(350 / 300 ms ease), use the same `.modal-close` X outside the top-right of
+the panel, close on the X, a click outside the panel and Escape, and return
+focus to the trigger. Only the width and content differ: the case is large and
+loads its article; the status window is small (400 px) and reads its copy and
+image from `site.md` → `## Окно статуса` (`Заголовок`, `Текст`, `Кнопка`,
+`Ссылка`, `Картинка`, `Кнопка закрытия`). Its title matches `.work-title`
+(Geist Mono 13 px, 600, primary), body text is 13/16 regular in
+`--color-text-secondary`, CTA uses `btn btn--primary btn--neutral btn--fill
+btn--l` (black in light, white in dark) and currently links to `#`; the image
+is a 200×113 16:9 crop (`case_21_9.jpg` for now).
+
+The whole `.hero-status` row (dot, text, info icon) is the trigger: under
+`js/main.js` it gets `role="button"`, `tabindex="0"`, `aria-haspopup="dialog"`,
+`aria-controls="statusDialog"` and `aria-expanded`; Enter/Space open it. The
+info icon itself stays `aria-hidden`. On phones (≤767 px) the same dialog is a
+compact bottom sheet limited by content height, with the case sheet's
+`.case-modal__handle` strip, scrim (opacity follows the finger), WAAPI physics
+(open 460 ms, flick > 0.5 px/ms or drag max(96 px, 28 % of height), settle
+420 ms, close 320 ms, rubber band 44 px, catch mid-animation), the same
+`case-sheet-open` lock, `casesheetchange` header freeze and a Tab trap inside
+the dialog.
+
 ## 5. marked.min.js — how it works
 
 `assets/vendor/marked.min.js` is the vendored **marked v12.0.2** (MIT)

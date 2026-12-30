@@ -3550,3 +3550,178 @@ html:has(.fancybox__container) {
   --cursor-zoom: zoom-in;
   cursor: auto;
 }
+
+/* --------------------------------------------
+   Окно статуса «Ищу работу» — small-версия семейства модалок.
+   Десктоп — компактная модалка 400px с крестиком и той же анимацией
+   overlay-in/out, что у модалки кейса; телефон — компактный bottom sheet
+   по высоте контента с той же полоской свайпа и WAAPI-физикой, что у
+   bottom sheet кейса. Контент приходит из site.md («Окно статуса»).
+   -------------------------------------------- */
+/* Кликабельна вся строка статуса: точка, текст и иконка. */
+.hero-status[role="button"] {
+  pointer-events: auto;
+  cursor: var(--cursor-link);
+}
+.hero-status[role="button"]:focus-visible {
+  outline: var(--outline-width-focus) solid var(--color-focus-ring);
+  outline-offset: var(--space-0-5);
+  border-radius: var(--radius-xs);
+}
+.status-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: var(--space-0);
+  padding: var(--space-6);
+  border: var(--border-width-none);
+  background: transparent;
+  color: var(--color-text-primary);
+  overflow: hidden;
+}
+.status-modal[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.status-modal:focus {
+  outline: none;
+}
+/* Затемнение — внутренний слой, а не ::backdrop: так его opacity можно
+   вести за пальцем при свайпе, как у bottom sheet кейса. */
+.status-modal::backdrop {
+  background: transparent;
+}
+/* Затемнение есть только у мобильного bottom sheet; на десктопе модалка
+   открывается как кейсовая — без затемнения и без блокировки скролла. */
+.status-modal__scrim {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--color-overlay-case);
+}
+.status-modal__shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(400px, 100%);
+  max-height: calc(100dvh - var(--space-12));
+}
+.status-modal__panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-l);
+  background: var(--color-surface-case);
+  box-shadow: var(--shadow-case);
+  text-align: center;
+  font-family: var(--font-main);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  /* Как у наборного текста под видеоаватаркой (#heroDescription): 13/16. */
+  line-height: var(--main-font-line-height, var(--lh-heading));
+  letter-spacing: var(--main-font-letter-spacing, var(--ls-tight));
+  color: var(--color-text-primary);
+}
+[data-theme="dark"] .status-modal__panel {
+  box-shadow: none;
+  border: var(--border-width-thin) solid var(--color-border-case);
+}
+.status-modal__content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-6);
+}
+.status-modal__image {
+  display: block;
+  width: 200px;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  margin: var(--space-0) auto;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  outline: var(--border-width-thin) solid var(--media-hairline);
+  outline-offset: calc(var(--border-width-thin) * -1);
+  background: var(--color-fill-neutral-soft);
+}
+/* Заголовок — как название кейса в списке работ
+   (Geist Mono 13px, weight 600, primary). */
+.status-modal__title {
+  margin: var(--space-5) var(--space-0) var(--space-0);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+.status-modal__text {
+  margin: var(--space-3) var(--space-0) var(--space-0);
+  color: var(--color-text-secondary);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: inherit;
+}
+.status-modal__cta {
+  width: 100%;
+  margin-top: var(--space-6);
+}
+/* Десктоп: появление/закрытие как у модалки кейса (overlay-in / overlay-out)
+   плюс плавное затемнение фона (fade-in / fade-out). */
+@media (min-width: 768px) {
+  .status-modal[open] .status-modal__shell {
+    animation: overlay-in var(--duration-long) ease;
+  }
+  .status-modal.is-closing .status-modal__shell {
+    animation: overlay-out var(--duration-normal) ease both;
+  }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  .status-modal[open] .status-modal__shell,
+  .status-modal.is-closing .status-modal__shell {
+    animation: none;
+  }
+}
+/* Телефон: компактный bottom sheet по высоте контента, полоска свайпа
+   (.case-modal__handle) и та же WAAPI-физика, что у листа кейса. */
+@media (max-width: 767px) {
+  .status-modal {
+    padding: var(--space-0);
+  }
+  .status-modal[open] {
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .status-modal__scrim {
+    display: block;
+  }
+  .status-modal__shell {
+    width: 100%;
+    max-height: calc(100dvh - var(--space-8));
+  }
+  .status-modal__panel {
+    border-radius: var(--radius-l) var(--radius-l) 0 0;
+  }
+  [data-theme="dark"] .status-modal__panel {
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+  .status-modal__close {
+    display: none;
+  }
+  .status-modal__content {
+    padding: var(--space-6) var(--space-5) calc(var(--space-6) + env(safe-area-inset-bottom));
+  }
+}

@@ -82,6 +82,17 @@
 | --- | --- | --- |
 | Текст | Ищу работу | Open to work |
 
+## Окно статуса
+
+| Поле | Русский | English |
+| --- | --- | --- |
+| Заголовок | Senior Product Designer | Senior Product Designer |
+| Текст | Ищу продуктовую роль senior: полная занятость, гибрид или удалённо из Москвы. Интересны b2b, финтех и сложные интерфейсы с данными. | Looking for a senior product design role: full-time, hybrid or remote from Moscow. Interested in B2B, fintech and complex data-heavy interfaces. |
+| Кнопка | Обсудить вакансию | Discuss a role |
+| Ссылка | # | # |
+| Картинка | assets/images/cases/case_21_9.jpg | |
+| Кнопка закрытия | Закрыть | Close |
+
 ## Кнопки
 
 | Кнопка | Русский | English | URL RU | URL EN |

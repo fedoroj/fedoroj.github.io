@@ -468,6 +468,343 @@ function bindGallery() {
   }));
 }
 
+// Окно статуса «Ищу работу»: small-версия семейства десктопных модалок
+// (large — окно кейса) и компактный bottom sheet на телефоне. Поведение то же,
+// что у модалки кейса: show() без затемнения и блокировки скролла на десктопе,
+// overlay-in/out, крестик, закрытие по фону/Escape; на телефоне — полоска
+// свайпа, WAAPI-физика, блокировка страницы и заморозка шапки.
+(function () {
+  var dialog = document.getElementById('statusDialog');
+  var trigger = document.querySelector('.hero-status');
+  if (!dialog || !trigger) return;
+  var shell = dialog.querySelector('.status-modal__shell');
+  var scrim = dialog.querySelector('.status-modal__scrim');
+  var panel = dialog.querySelector('.status-modal__panel');
+  var content = dialog.querySelector('.status-modal__content');
+  var closeButton = dialog.querySelector('.status-modal__close');
+  var title = dialog.querySelector('.status-modal__title');
+  var mobileQuery = window.matchMedia('(max-width: 767px)');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var EASE = 'cubic-bezier(0.32, 0.72, 0, 1)';
+  var OPEN_MS = 460, SETTLE_MS = 420, CLOSE_MS = 320, DISMISS_VELOCITY = 0.5, SCRIM_MS = 280;
+  var motion = { enter: null, settle: null, close: null, scrim: null, timer: null };
+  var closing = false, gesture = null, lock = null;
+
+  // Кликабельна вся строка статуса (точка, текст, иконка): role=button и
+  // aria-атрибуты вешаем на .hero-status, иконка внутри остаётся декоративной.
+  trigger.setAttribute('role', 'button');
+  trigger.setAttribute('tabindex', '0');
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-controls', 'statusDialog');
+  trigger.setAttribute('aria-expanded', 'false');
+
+  function cancelMotion() {
+    if (motion.timer) { clearTimeout(motion.timer); motion.timer = 0; }
+    [motion.enter, motion.settle, motion.close, motion.scrim].forEach(function (animation) {
+      if (!animation) return;
+      animation.onfinish = null;
+      try { animation.cancel(); } catch (error) {}
+    });
+    motion = { enter: null, settle: null, close: null, scrim: null, timer: null };
+  }
+  function resetMotion() {
+    cancelMotion();
+    closing = false;
+    dialog.classList.remove('is-closing');
+  }
+  function readY() {
+    var value = getComputedStyle(shell).transform;
+    if (!value || value === 'none') return 0;
+    try { return new DOMMatrixReadOnly(value).m42 || 0; } catch (error) { return 0; }
+  }
+  function readScrim() {
+    var value = parseFloat(getComputedStyle(scrim).opacity);
+    return Number.isFinite(value) ? value : 1;
+  }
+  function lockPage() {
+    if (lock) return;
+    var background = [document.querySelector('header'), document.querySelector('main')];
+    lock = { scroll: window.scrollY, background: background, inert: new Map() };
+    lock.background.forEach(function (node) {
+      lock.inert.set(node, node.inert);
+      node.inert = true;
+    });
+    document.body.style.setProperty('--case-page-offset', -lock.scroll + 'px');
+    document.documentElement.classList.add('case-sheet-open');
+    document.body.classList.add('case-sheet-open');
+    document.dispatchEvent(new CustomEvent('casesheetchange', { detail: { open: true } }));
+  }
+  function unlockPage() {
+    if (!lock) return;
+    var state = lock;
+    lock = null;
+    document.documentElement.classList.remove('case-sheet-open');
+    document.body.classList.remove('case-sheet-open');
+    document.body.style.removeProperty('--case-page-offset');
+    state.background.forEach(function (node) { node.inert = state.inert.get(node); });
+    window.scrollTo({ top: state.scroll, behavior: 'instant' });
+    document.dispatchEvent(new CustomEvent('casesheetchange', { detail: { open: false } }));
+  }
+
+  function playEnter() {
+    if (reduced.matches || !mobileQuery.matches || typeof shell.animate !== 'function') return;
+    cancelMotion();
+    shell.style.removeProperty('transform');
+    scrim.style.removeProperty('opacity');
+    var height = shell.getBoundingClientRect().height || 1;
+    var enter = shell.animate(
+      [{ transform: 'translateY(' + height + 'px)' }, { transform: 'translateY(0)' }],
+      { duration: OPEN_MS, easing: EASE }
+    );
+    var fade = scrim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: SCRIM_MS, easing: 'ease-out' });
+    motion.enter = enter;
+    motion.scrim = fade;
+    enter.onfinish = function () { if (motion.enter === enter) motion.enter = null; };
+    fade.onfinish = function () { if (motion.scrim === fade) motion.scrim = null; };
+  }
+  function catchSheetMotion() {
+    var moving = motion.enter || motion.settle || motion.close || motion.scrim;
+    if (!moving) return null;
+    var y = readY(), opacity = readScrim();
+    cancelMotion();
+    closing = false;
+    dialog.classList.remove('is-closing');
+    shell.style.transform = 'translateY(' + y + 'px)';
+    scrim.style.opacity = String(opacity);
+    return y;
+  }
+  function settleSheet(fromY) {
+    cancelMotion();
+    closing = false;
+    dialog.classList.remove('is-closing');
+    var height = shell.getBoundingClientRect().height || 1;
+    var opacity = Math.max(0, Math.min(1, 1 - Math.max(0, fromY) / height));
+    shell.style.transform = 'translateY(' + fromY + 'px)';
+    scrim.style.opacity = String(opacity);
+    var settle = shell.animate(
+      [{ transform: 'translateY(' + fromY + 'px)' }, { transform: 'translateY(0)' }],
+      { duration: SETTLE_MS, easing: EASE, fill: 'both' }
+    );
+    var fade = scrim.animate(
+      [{ opacity: opacity }, { opacity: 1 }],
+      { duration: Math.min(CLOSE_MS, 260), easing: 'ease-out', fill: 'both' }
+    );
+    motion.settle = settle;
+    motion.scrim = fade;
+    settle.onfinish = function () {
+      if (motion.settle !== settle) return;
+      motion.settle = null;
+      motion.scrim = null;
+      settle.cancel();
+      fade.cancel();
+      shell.style.removeProperty('transform');
+      scrim.style.removeProperty('opacity');
+    };
+  }
+  function finishMobileClose(close, fade) {
+    if (motion.close !== close) return;
+    if (motion.timer) clearTimeout(motion.timer);
+    motion = { enter: null, settle: null, close: null, scrim: null, timer: null };
+    close.cancel();
+    fade.cancel();
+    closing = false;
+    dialog.classList.remove('is-closing');
+    shell.style.removeProperty('transform');
+    // До асинхронного close-события держим затемнение прозрачным, чтобы не мигало.
+    scrim.style.opacity = '0';
+    if (dialog.open) dialog.close();
+  }
+  function openStatusDialog() {
+    if (dialog.open || !title || !title.textContent.trim()) return;
+    resetMotion();
+    if (mobileQuery.matches) lockPage();
+    // Как у модалки кейса: show(), а не showModal(). На десктопе страница
+    // не затемняется и скролл не блокируется; на мобильном лист блокирует
+    // страницу сам (lockPage + инертный фон + ловушка Tab ниже).
+    dialog.show();
+    trigger.setAttribute('aria-expanded', 'true');
+    var initial = mobileQuery.matches
+      ? dialog.querySelector('.status-modal__cta')
+      : closeButton;
+    if (initial) initial.focus({ preventScroll: true });
+    playEnter();
+  }
+  function closeStatusDialog() {
+    if (!dialog.open || closing) return;
+    if (reduced.matches) { dialog.close(); return; }
+    if (mobileQuery.matches && typeof shell.animate !== 'function') { dialog.close(); return; }
+    closing = true;
+    dialog.classList.add('is-closing');
+    if (mobileQuery.matches) {
+      var fromY = Math.max(0, readY());
+      var fromScrim = readScrim();
+      var height = shell.getBoundingClientRect().height || 1;
+      cancelMotion();
+      shell.style.transform = 'translateY(' + fromY + 'px)';
+      scrim.style.opacity = String(fromScrim);
+      var duration = fromY <= 0
+        ? CLOSE_MS
+        : Math.max(180, Math.min(CLOSE_MS, CLOSE_MS - (fromY / height) * 120));
+      var close = shell.animate(
+        [{ transform: 'translateY(' + fromY + 'px)' }, { transform: 'translateY(' + height + 'px)' }],
+        { duration: duration, easing: EASE, fill: 'both' }
+      );
+      var fade = scrim.animate(
+        [{ opacity: fromScrim }, { opacity: 0 }],
+        { duration: Math.min(duration, SCRIM_MS), easing: 'ease-out', fill: 'both' }
+      );
+      motion.close = close;
+      motion.scrim = fade;
+      var finish = function () { finishMobileClose(close, fade); };
+      close.onfinish = finish;
+      motion.timer = setTimeout(finish, 700);
+    } else {
+      // Десктоп: CSS-анимация overlay-out на оболочке, как у модалки кейса.
+      var finished = false;
+      var done = function () {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timer);
+        shell.removeEventListener('animationend', onEnd);
+        dialog.classList.remove('is-closing');
+        closing = false;
+        if (dialog.open) dialog.close();
+      };
+      var onEnd = function (event) { if (event.target === shell) done(); };
+      shell.addEventListener('animationend', onEnd);
+      var timer = setTimeout(done, 700);
+    }
+  }
+
+  // Свайп вниз на телефоне — та же физика, что у bottom sheet кейса: тянется
+  // за пальцем, закрывается по флику (> 0.5 px/ms) или порогу max(96px, 28%),
+  // возвращается с iOS-кривой, ловится в середине анимации.
+  function resetGesture() { gesture = null; }
+  function sheetVelocity(samples, now) {
+    if (!samples || samples.length < 2) return 0;
+    var last = samples[samples.length - 1];
+    if (now - last.t > 110) return 0;
+    var first = samples[0];
+    for (var i = samples.length - 2; i >= 0; i--) {
+      if (last.t - samples[i].t >= 60) { first = samples[i]; break; }
+    }
+    var dt = last.t - first.t;
+    return dt > 0 ? (last.y - first.y) / dt : 0;
+  }
+  function startGesture(event) {
+    resetGesture();
+    if (!mobileQuery.matches || !dialog.open || event.touches.length !== 1) return;
+    var fromHandle = !!event.target.closest('.case-modal__handle');
+    if (!fromHandle && content.scrollTop > 1) return;
+    if (event.target.closest('a, button')) return;
+    var touch = event.touches[0];
+    var caught = catchSheetMotion();
+    var base = caught === null ? 0 : caught;
+    gesture = {
+      id: touch.identifier, x: touch.clientX, y: touch.clientY,
+      base: base, offset: base, fromHandle: fromHandle,
+      dragging: caught !== null,
+      samples: [{ y: touch.clientY, t: performance.now() }],
+      height: shell.getBoundingClientRect().height || 1
+    };
+  }
+  function moveGesture(event) {
+    if (!gesture) return;
+    var touch = null;
+    for (var i = 0; i < event.touches.length; i++) {
+      if (event.touches[i].identifier === gesture.id) touch = event.touches[i];
+    }
+    if (!touch || event.touches.length !== 1) { endGesture(null); return; }
+    var dy = touch.clientY - gesture.y;
+    var dx = Math.abs(touch.clientX - gesture.x);
+    if (!gesture.dragging) {
+      if (!gesture.fromHandle) {
+        if (content.scrollTop > 1) { resetGesture(); return; }
+        var canRubber = content.scrollHeight <= content.clientHeight + 1;
+        if (dy < -8 && !canRubber) { resetGesture(); return; }
+        if (dx > Math.max(10, Math.abs(dy))) { resetGesture(); return; }
+        if (dy < 8 && dy > -8) return;
+      } else if (Math.abs(dy) < 2 && dx < 2) return;
+      gesture.dragging = true;
+    }
+    if (!event.cancelable) { endGesture(null); return; }
+    event.preventDefault();
+    var raw = gesture.base + dy;
+    if (raw < 0) raw = -Math.min(44, -raw * 0.35);
+    else if (raw > gesture.height) raw = gesture.height + (raw - gesture.height) * 0.2;
+    gesture.offset = raw;
+    shell.style.transform = 'translateY(' + raw + 'px)';
+    scrim.style.opacity = String(Math.max(0, Math.min(1, 1 - Math.max(0, raw) / gesture.height)));
+    var now = performance.now();
+    gesture.samples.push({ y: touch.clientY, t: now });
+    while (gesture.samples.length > 2 && now - gesture.samples[0].t > 140) gesture.samples.shift();
+  }
+  function endGesture(event) {
+    var g = gesture;
+    if (!g) return;
+    gesture = null;
+    if (!g.dragging) return;
+    if (event && event.cancelable) event.preventDefault();
+    var velocity = sheetVelocity(g.samples, performance.now());
+    var height = g.height || shell.getBoundingClientRect().height || 1;
+    var threshold = Math.max(96, height * 0.28);
+    var offset = g.offset;
+    var dismiss = offset > 0 && (velocity > DISMISS_VELOCITY || (offset >= threshold && velocity > -0.05));
+    if (dismiss) closeStatusDialog();
+    else settleSheet(offset);
+  }
+
+  trigger.addEventListener('click', openStatusDialog);
+  trigger.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    openStatusDialog();
+  });
+  if (closeButton) closeButton.addEventListener('click', closeStatusDialog);
+  document.addEventListener('keydown', function (event) {
+    if (!dialog.open) return;
+    if (event.key === 'Escape') {
+      if (event.defaultPrevented) return;
+      event.preventDefault();
+      closeStatusDialog();
+      return;
+    }
+    // На мобильном листе, как у листа кейса, Tab не выходит за пределы окна.
+    if (event.key !== 'Tab' || !mobileQuery.matches) return;
+    var controls = [].slice.call(dialog.querySelectorAll('a[href], button, video[controls], input, [tabindex="0"]'))
+      .filter(function (node) { return !node.disabled && node.getClientRects().length; });
+    var first = controls[0], last = controls[controls.length - 1];
+    if (!first) return;
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+  dialog.addEventListener('click', function (event) {
+    if (event.target === dialog || event.target === scrim) { closeStatusDialog(); return; }
+    var link = event.target.closest && event.target.closest('#statusCta');
+    if (link && link.getAttribute('href') === '#') {
+      // Заглушка CTA: href="#" — закрываем окно и уходим наверх.
+      event.preventDefault();
+      event.stopPropagation();
+      closeStatusDialog();
+      window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
+    }
+  });
+  panel.addEventListener('touchstart', startGesture, { passive: true });
+  panel.addEventListener('touchmove', moveGesture, { passive: false });
+  panel.addEventListener('touchend', endGesture, { passive: false });
+  panel.addEventListener('touchcancel', endGesture, { passive: false });
+  dialog.addEventListener('close', function () {
+    resetMotion();
+    resetGesture();
+    unlockPage();
+    shell.style.removeProperty('transform');
+    scrim.style.removeProperty('opacity');
+    content.scrollTop = 0;
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.focus({ preventScroll: true });
+  });
+})();
+
 // Статические кнопки шапки и возврата наверх.
 document.querySelector('.fixed-nav .logo').addEventListener('click', scrollToTop);
 document.getElementById('backToTop').addEventListener('click', scrollToTop);
