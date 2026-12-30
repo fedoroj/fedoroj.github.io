@@ -3767,18 +3767,19 @@ html.status-matrix-flag .status-matrix i.is-gap {
 html.status-matrix-flag .status-matrix i.is-inner {
   animation-name: status-matrix-radar-inner;
 }
-/* Внешняя точка ярко вспыхивает на шаг (10%), к 28% остаётся 40%, к 45%
-   гаснет совсем; хвост из 2–3 точек кольца тянется за лучом. */
+/* Внешняя точка ярко вспыхивает на шаг (12.5%), затем долго тлеет: к 40%
+   остаётся 45%, к 70% гаснет совсем — хвост из 3–4 точек кольца, поэтому
+   форма матрицы успевает считаться. */
 @keyframes status-matrix-radar-outer {
-  0%, 10% { opacity: 1; }
-  28% { opacity: 0.4; }
-  45%, 100% { opacity: 0; }
+  0%, 12.5% { opacity: 1; }
+  40% { opacity: 0.45; }
+  70%, 100% { opacity: 0; }
 }
-/* Центр горит два шага (25%), затем плавно гаснет к 55%. */
+/* Центр горит два шага (25%), затем плавно гаснет к 80%. */
 @keyframes status-matrix-radar-inner {
   0%, 25% { opacity: 1; }
-  40% { opacity: 0.4; }
-  55%, 100% { opacity: 0; }
+  50% { opacity: 0.45; }
+  80%, 100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html.status-matrix-flag .status-matrix i {
