@@ -3760,12 +3760,12 @@ html.status-matrix-flag .status-matrix i.is-gap {
 }
 /* Волна «thinking states» (transitions.dev): по тексту статуса бежит
    проблеск шириной ~20% строки за 2 секунды (фон 400% идёт 100% → 0%).
-   Светлая тема: база neutral-40, проблеск black-100; тёмная: база
+   Светлая тема: база black-100, проблеск neutral-60; тёмная: база
    neutral-90, проблеск white-100. Два слоя фона режутся по тексту,
    поэтому дублировать текст в ::before не нужно. */
 html.status-matrix-flag #heroStatus {
-  --status-wave-base: var(--palette-neutral-40);
-  --status-wave-highlight: var(--palette-black-100);
+  --status-wave-base: var(--palette-black-100);
+  --status-wave-highlight: var(--palette-neutral-60);
   color: transparent;
   background-image:
     linear-gradient(
