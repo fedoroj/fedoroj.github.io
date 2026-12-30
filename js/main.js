@@ -805,16 +805,14 @@ function bindGallery() {
   });
 })();
 
-// ?status=matrix — прототип: вместо мигающей точки статуса — «Soft Radar»
-// из OpenCode (packages/ui/src/components/spinner-radar.ts): сетка 5×5 из
-// точек 2×2px с шагом 3, голова идёт по часовой стрелке по каждому кольцу,
-// центр горит постоянно, за головой остаётся затухающий хвост.
+// Индикатор статуса — «Soft Radar» из OpenCode
+// (packages/ui/src/components/spinner-radar.ts): сетка 5×5 со скрытыми
+// углами (21 точка 2×2px с шагом 3), голова идёт по часовой стрелке по
+// каждому кольцу, центр горит постоянно, за головой остаётся хвост.
 (function () {
-  if (new URLSearchParams(location.search).get('status') !== 'matrix') return;
   var row = document.querySelector('.hero-status');
-  var anchor = row && row.querySelector('.hero-status__dot');
+  var anchor = row && row.querySelector('#heroStatus');
   if (!row || !anchor) return;
-  document.documentElement.classList.add('status-matrix-flag');
   var matrix = document.createElement('span');
   matrix.className = 'status-matrix';
   matrix.setAttribute('aria-hidden', 'true');

@@ -369,7 +369,7 @@ image from `site.md` → `## Окно статуса` (`Заголовок`, `Т
 btn--l` (black in light, white in dark) and currently links to `#`; the image
 is a 200×113 16:9 crop (`case_21_9.jpg` for now).
 
-The whole `.hero-status` row (dot, text, info icon) is the trigger: under
+The whole `.hero-status` row (status indicator, text, info icon) is the trigger: under
 `js/main.js` it gets `role="button"`, `tabindex="0"`, `aria-haspopup="dialog"`,
 `aria-controls="statusDialog"` and `aria-expanded`; Enter/Space open it. The
 info icon itself stays `aria-hidden`. On phones (≤767 px) the same dialog is a
@@ -758,20 +758,25 @@ These decisions were made deliberately; do not roll them back:
   its default colour on hover. The mask keeps the effect inside the button;
   do not remove it. Hidden where the control has no border (zero header state,
   desktop theme/language) and under reduce motion.
-- **Availability dot**: 5 px, 2.6 s cycle. It stays fully opaque until 65%,
-  then extinguishes during 65–78%, stays hidden 78–94% and fades back in by
-  100%. The ring copies the Brejkish/SafariTrader "Online status Pulse": it is
-  a 15 px bordered circle (`inset: -5px`) that starts at `scale(0.1)`; in the
-  light theme it starts at the dot's opacity (1, same colour, slightly more
-  noticeable), in the dark theme from opacity 0, peaks at 60% opacity around
-  35%, expands to `scale(1.2)` and reaches opacity 0 by 65% (then rests
-  invisible till 100%). In the dark theme
-  the core is white with a green ring and a stronger double green glow
-  (`0 0 9px 2px` at 100% + `0 0 22px 7px` at 65%); in the light theme it stays
-  green. Under `prefers-reduced-motion` the dot remains visible and the ring is
-  removed. Next to the status text sits a 14 px info icon
+- **Status indicator and text wave**: the hero status starts with a 14×14
+  «Soft Radar» (ported from OpenCode's `spinner-radar.ts`): a 5×5 grid of
+  2×2 px dots on a 3 px pitch with the four corner dots hidden (21 dots), the
+  centre dot steady, and a head sweeping clockwise around each ring with a
+  fading trail (`dim = 0.2` at rest, 1 at the head; 1.8 s loop; fade curve
+  multiplied by 0.85). The dots are neutral `currentColor` — no green, no
+  glow. `js/main.js` builds the 25 grid cells (corners are hidden gaps) and
+  drives opacity with `requestAnimationFrame` from the OpenCode formulas;
+  under `prefers-reduced-motion` it paints one static frame. The status text
+  (`#heroStatus`) carries the thinking-state shimmer from transitions.dev:
+  a 20% highlight band sweeps over a 400% background in 2 s linear infinite
+  (`background-clip: text`, two background layers, no duplicated text). Light
+  theme: black base (`--palette-black-100`), grey highlight
+  (`--palette-neutral-60`); dark theme: `--palette-neutral-90` base,
+  `--palette-white-100` highlight; the wave stops under
+  `prefers-reduced-motion` and the base colour stays readable. Next to the
+  status text sits a 14 px info icon
   (`assets/icons/info-fill-14.svg`, `.icon--info.hero-status__info`): 4 px from
-  the text, 12 px from the dot to the text, `--color-status-info` at rest
+  the text, 12 px from the indicator to the text, `--color-status-info` at rest
   (neutral-70 in the light theme, neutral-60 in the dark theme), and
   `currentColor` when the whole `.hero-status` row is hovered on
   hover-capable devices.

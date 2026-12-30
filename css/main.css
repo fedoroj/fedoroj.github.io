@@ -175,77 +175,6 @@ section {
   align-items: center;
   gap: var(--space-0);
 }
-.hero-status__dot {
-  position: relative;
-  display: block;
-  flex: none;
-  /* От точки до текста — 12px; от текста до info — 4px (ниже). */
-  margin-right: var(--space-3);
-  width: var(--status-dot-size);
-  height: var(--status-dot-size);
-  aspect-ratio: 1;
-  /* Полное скругление (999px-токен; на 5px-точке clamped до круга) —
-     без percentage-скругления, чтобы избежать squircle-эффекта. */
-  border-radius: var(--radius-full);
-  background: var(--color-status-available);
-  /* В светлой теме волна стартует с той же непрозрачности, что и точка;
-     в тёмной — из прозрачности (там её и так видно за счёт свечения). */
-  --status-radar-start-opacity: 1;
-  animation: status-pulse var(--duration-status-pulse) ease-in-out infinite;
-}
-/* Волна как в Online status Pulse (Brejkish / SafariTrader): контурное
-   кольцо стартует из центра точки, разгорается к середине и гаснет, не
-   дожидаясь конца цикла; дальше вместе с точкой уходит в паузу. */
-.hero-status__dot::after {
-  content: "";
-  position: absolute;
-  inset: -5px;
-  box-sizing: border-box;
-  border: 1px solid var(--color-status-available);
-  border-radius: var(--radius-circle);
-  transform-origin: 50% 50%;
-  animation: status-radar var(--duration-status-pulse) ease-out infinite;
-  pointer-events: none;
-}
-@keyframes status-radar {
-  0% {
-    transform: scale(0.1);
-    opacity: var(--status-radar-start-opacity, 1);
-  }
-  35% {
-    opacity: 0.6;
-  }
-  65%,
-  100% {
-    transform: scale(1.2);
-    opacity: 0;
-  }
-}
-/* В тёмной теме точка выглядит как яркий сигнал: почти белое ядро,
-   зелёное кольцо и мягкое зелёное свечение. */
-[data-theme="dark"] .hero-status__dot {
-  --status-radar-start-opacity: 0;
-  background: var(--palette-white-100);
-  box-shadow:
-    0 0 9px 2px color-mix(in srgb, var(--color-status-available) 100%, transparent),
-    0 0 22px 7px color-mix(in srgb, var(--color-status-available) 65%, transparent);
-}
-[data-theme="dark"] .hero-status__dot::after {
-  border-color: var(--color-status-available);
-}
-@keyframes status-pulse {
-  0%,
-  65% {
-    opacity: 1;
-  }
-  78%,
-  94% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
 /* Иконка info у статуса: 14px, зазор от текста 4px. До наведения на всю
    строку — neutral-70; при наведении на строку (точка, текст, иконка)
    перекрашивается в цвет текста (primary). */
@@ -262,13 +191,6 @@ section {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-status__dot {
-    opacity: 1;
-    animation: none;
-  }
-  .hero-status__dot::after {
-    display: none;
-  }
   #hero .hero-status__info {
     transition: none;
   }
@@ -3726,20 +3648,13 @@ html:has(.fancybox__container) {
   }
 }
 
-/* ?status=matrix (прототип): «Soft Radar» из OpenCode — сетка 5×5
-   со скрытыми углами (21 точка, ближе к пиксельной окружности),
-   точки 2×2px с шагом 3 (зазор 1px), центр горит постоянно, голова идёт
-   по часовой стрелке с затухающим хвостом. Как в оригинале, цвет
-   нейтральный (currentColor — цвет текста в обеих темах), без свечения;
-   opacity выставляет js/main.js по формулам из spinner-radar.ts
-   (в покое 0.2, у головы 1). */
+/* Индикатор статуса — «Soft Radar» из OpenCode: сетка 5×5 со скрытыми
+   углами (21 точка, ближе к пиксельной окружности), точки 2×2px с шагом 3
+   (зазор 1px), центр горит постоянно, голова идёт по часовой стрелке с
+   затухающим хвостом. Цвет нейтральный (currentColor — цвет текста в обеих
+   темах), без свечения; opacity выставляет js/main.js по формулам из
+   spinner-radar.ts (в покое 0.2, у головы 1). */
 .status-matrix {
-  display: none;
-}
-html.status-matrix-flag .hero-status__dot {
-  display: none;
-}
-html.status-matrix-flag .status-matrix {
   display: grid;
   flex: none;
   grid-template-columns: repeat(5, 2px);
@@ -3750,12 +3665,12 @@ html.status-matrix-flag .status-matrix {
   /* Тот же зазор до текста, что был у точки: 12px. */
   margin-right: var(--space-3);
 }
-html.status-matrix-flag .status-matrix i {
+.status-matrix i {
   display: block;
   background-color: currentColor;
   opacity: 0.2;
 }
-html.status-matrix-flag .status-matrix i.is-gap {
+.status-matrix i.is-gap {
   visibility: hidden;
 }
 /* Волна «thinking states» (transitions.dev): по тексту статуса бежит
@@ -3763,7 +3678,7 @@ html.status-matrix-flag .status-matrix i.is-gap {
    Светлая тема: база black-100, проблеск neutral-60; тёмная: база
    neutral-90, проблеск white-100. Два слоя фона режутся по тексту,
    поэтому дублировать текст в ::before не нужно. */
-html.status-matrix-flag #heroStatus {
+#heroStatus {
   --status-wave-base: var(--palette-black-100);
   --status-wave-highlight: var(--palette-neutral-60);
   color: transparent;
@@ -3785,7 +3700,7 @@ html.status-matrix-flag #heroStatus {
   -webkit-text-fill-color: transparent;
   animation: status-text-wave 2000ms linear infinite;
 }
-html.status-matrix-flag [data-theme="dark"] #heroStatus {
+[data-theme="dark"] #heroStatus {
   --status-wave-base: var(--palette-neutral-90);
   --status-wave-highlight: var(--palette-white-100);
 }
@@ -3794,7 +3709,7 @@ html.status-matrix-flag [data-theme="dark"] #heroStatus {
   100% { background-position: 0% 0, 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html.status-matrix-flag #heroStatus {
+  #heroStatus {
     animation: none;
   }
 }
