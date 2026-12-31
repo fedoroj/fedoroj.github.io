@@ -3651,23 +3651,29 @@ html:has(.fancybox__container) {
   width: 100%;
   margin-top: var(--space-6);
 }
-/* Крестик маленькой модалки: на ховере не меняем цвет фона и иконки,
-   а приглушаем кнопку до 75% непрозрачности. */
-.status-modal .modal-close {
-  transition: opacity var(--button-transition) ease;
-}
+/* Кнопки маленькой модалки: на ховере не меняем цвет фона и текста,
+   а делаем фон чуть прозрачнее — 75% непрозрачности. Цвет текста/иконки
+   остаётся прежним. */
 @media (hover: hover) and (pointer: fine) {
+  .status-modal .btn:hover {
+    background-color: color-mix(in srgb, var(--btn-bg) 75%, transparent);
+    color: var(--btn-text);
+    border-color: var(--btn-border);
+  }
   .status-modal .modal-close:hover {
-    background: var(--color-surface-close);
+    background: color-mix(in srgb, var(--color-surface-close) 75%, transparent);
     color: var(--color-text-on-media);
-    opacity: 0.75;
   }
 }
 @media (hover: none), (pointer: coarse) {
+  .status-modal .btn:active {
+    background-color: color-mix(in srgb, var(--btn-bg) 75%, transparent);
+    color: var(--btn-text);
+    border-color: var(--btn-border);
+  }
   .status-modal .modal-close:active {
-    background: var(--color-surface-close);
+    background: color-mix(in srgb, var(--color-surface-close) 75%, transparent);
     color: var(--color-text-on-media);
-    opacity: 0.75;
   }
 }
 /* Десктоп: появление/закрытие как у модалки кейса (overlay-in / overlay-out)
