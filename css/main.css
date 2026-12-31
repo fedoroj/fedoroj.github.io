@@ -3035,16 +3035,16 @@ a[data-fancybox] :where(*) {
     bottom: max(var(--space-2), env(safe-area-inset-bottom));
     margin: var(--space-0);
     width: calc(100% - var(--space-2) * 2);
-    /* Кнопка Close левитирует над текстом кейса: стекло — чёрный фон на 40%
-       в светлой теме (белый на 40% в тёмной) и backdrop blur 10px; цвет
+    /* Кнопка Close левитирует над текстом кейса: стекло — чёрный фон на 60%
+       в светлой теме (белый на 60% в тёмной) и backdrop blur 10px; цвет
        текста не меняем. */
-    --case-sheet-close-bg: var(--palette-black-40);
+    --case-sheet-close-bg: var(--palette-black-60);
     background-color: var(--case-sheet-close-bg);
     -webkit-backdrop-filter: blur(var(--blur-md));
     backdrop-filter: blur(var(--blur-md));
   }
   [data-theme="dark"] .case-modal__close-action {
-    --case-sheet-close-bg: var(--palette-white-40);
+    --case-sheet-close-bg: var(--palette-white-60);
   }
   @media (hover: hover) and (pointer: fine) {
     .case-modal__close-action:hover {
