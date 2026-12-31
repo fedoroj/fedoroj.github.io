@@ -539,6 +539,7 @@
         logoHref: settings['Ссылка логотипа'] ? localizedUrl(settings['Ссылка логотипа'], settings['Ссылка логотипа EN']) : null,
         tagStyle: (settings['Стиль тегов'] || '').trim().toLowerCase(),
         tagColors: (settings['Цвета тегов'] || '').split(';').map(value => value.trim()),
+        gradientColors: (settings['Цвета градиента'] || '').split(';').map(value => value.trim()).filter(Boolean),
         width: media[0].width || imageWidth('full'),
         href: localizedUrl(settings['URL RU'] || settings.URL, settings['URL EN']),
         links: linkTable ? links(bodyRows(linkTable)) : [] };
@@ -626,6 +627,7 @@
   });
   function card(data) {
     const item = element('article', 'work-item'); item.dataset.case = data.id;
+    if (data.gradientColors && data.gradientColors.length) item.dataset.caseGradient = data.gradientColors.join(';');
     const info = element('div', 'work-info');
     // Иконка приложения над названием: ссылка на приложение или сайт.
     if (data.logo) {
@@ -1144,6 +1146,29 @@
     }
     return parts[language()] || parts.ru || parts.en || source;
   }
+  const gradientColors = ['red', 'orange', 'yellow', 'lime', 'green', 'cyan', 'blue', 'violet', 'purple', 'pink', 'gray'];
+  const gradientAliases = { grey: 'gray', aqua: 'cyan' };
+  function gradientValue(raw) {
+    const entered = raw.trim().toLowerCase();
+    const choice = gradientAliases[entered] || entered;
+    if (gradientColors.includes(choice)) return `color-mix(in srgb, var(--tag-${choice}-fg) 50%, var(--tag-${choice}-bg))`;
+    if (/^hsla?\(/i.test(entered) && CSS.supports('color', entered)) return entered;
+    return null;
+  }
+  function applyCaseGradient(raw) {
+    const values = (raw || '').split(';').map(gradientValue).filter(Boolean).slice(0, 2);
+    if (!values.length) {
+      dialog.classList.remove('has-case-gradient');
+      dialog.style.removeProperty('--case-gradient-1');
+      dialog.style.removeProperty('--case-gradient-last');
+      dialog.style.removeProperty('--case-gradient-mid');
+      return;
+    }
+    dialog.classList.add('has-case-gradient');
+    dialog.style.setProperty('--case-gradient-1', values[0]);
+    dialog.style.setProperty('--case-gradient-last', values[1] || values[0]);
+    dialog.style.setProperty('--case-gradient-mid', values[1] ? '45%' : '0%');
+  }
   function renderArticle() {
     if (!article || article.source === null) return;
     const fragment = markdownFragment(articleTranslation(article.source), article.url);
@@ -1233,6 +1258,7 @@
       closeControl.focus({ preventScroll: true });
     }
     article = { url: anchor.href, source: null, label: anchor.textContent || anchor.getAttribute('aria-label') || 'Кейс' };
+    applyCaseGradient(anchor.closest('[data-case-gradient]')?.dataset.caseGradient || '');
     dialog.setAttribute('aria-label', article.label);
     ContentState.caseSkeleton(content);
     content.setAttribute('aria-busy', 'true'); body.scrollTop = 0;

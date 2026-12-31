@@ -125,12 +125,14 @@
 | Параметр | Значение | 
 | --- | --- |
 | Цвета тегов | green; cyan; pink; blue; violet |
+| Цвета градиента | violet |
 | Логотип | assets/logos/cedro.svg |
 | Ссылка логотипа | https://zinda.tj/ru |
 | Стиль тегов | |
 | URL RU | cases/zinda-business/zinda-business-case.md |
 | URL EN | |
-<!-- Цвета тегов (из Figma): red, orange, yellow, lime, green, cyan, blue, violet, purple, pink, gray. Синонимы: grey, aqua. В строке «Цвета тегов» разделяйте значения точкой с запятой (;). -->
+<!-- Цвета тегов (из Figma): red, orange, yellow, lime, green, cyan, blue, violet, purple, pink, gray. Синонимы: grey, aqua. В строке «Цвета тегов» разделяйте значения точкой с запятой (;).
+«Цвета градиента» — необязательная строка: те же названия цветов (1–2 через ;). Градиент идёт линейно сверху вниз от оттенка цвета тега (50% fg + 50% bg) к тому же цвету с прозрачностью 0%; высота — 360px на десктопе и 200px в мобильном боттом-шите. Если строки нет — градиента нет. -->
 
 | Русский | English | URL RU | URL EN |
 | --- | --- | --- | --- |
@@ -157,6 +159,7 @@
 | Параметр | Значение |
 | --- | --- |
 | Цвета тегов | red; orange; yellow; lime; green; cyan; blue; violet; purple; pink; gray |
+| Цвета градиента | lime |
 | Логотип | assets/logos/drozzi.svg |
 | Ссылка логотипа | cases/factory-director/factory-director-case.md |
 | Стиль тегов | |

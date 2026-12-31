@@ -1728,6 +1728,8 @@ section {
   }
 }
 .case-modal__body {
+  position: relative;
+  isolation: isolate;
   min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
@@ -1736,6 +1738,33 @@ section {
   border-radius: var(--radius-l);
   background: var(--color-surface-case);
   box-shadow: var(--shadow-case);
+}
+/* Кастомный градиент кейса (site.md → «Цвета градиента»): линейный
+   сверху вниз от среднего оттенка (50% --tag-<цвет>-fg + 50%
+   --tag-<цвет>-bg) к тому же цвету с прозрачностью 0% (если заданы два
+   цвета — через второй оттенок). Высота без расчётов: 360px
+   на десктопе и 200px в мобильном боттом-шите. Слой лежит на самом
+   заднем плане панели, под контентом, и скроллится вместе со статьёй. */
+.case-modal.has-case-gradient .case-modal__body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 360px;
+  background: linear-gradient(
+    180deg,
+    var(--case-gradient-1) 0%,
+    var(--case-gradient-last) var(--case-gradient-mid, 0%),
+    color-mix(in srgb, var(--case-gradient-last) 0%, transparent) 100%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+@media (max-width: 767px) {
+  .case-modal.has-case-gradient .case-modal__body::before {
+    height: 200px;
+  }
 }
 [data-theme="dark"] .case-modal__body {
   box-shadow: none;
