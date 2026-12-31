@@ -1770,24 +1770,19 @@ section {
   box-shadow: none;
   border: var(--border-width-thin) solid var(--color-border-case);
 }
-@media (min-width: 1025px) {
-  /* Скроллбар кейса только на десктопе; до 1024px — системный. */
-  :is(.case-modal__body, .case-modal__body *)::-webkit-scrollbar {
-    width: var(--case-modal-scrollbar-width);
-    height: var(--case-modal-scrollbar-width);
-  }
-  :is(.case-modal__body, .case-modal__body *)::-webkit-scrollbar-thumb {
-    background: var(--color-case-modal-scrollbar);
-  }
-  :is(.case-modal__body, .case-modal__body *)::-webkit-scrollbar-thumb:hover {
-    background: var(--color-case-modal-scrollbar-hover);
-  }
-  @supports not selector(::-webkit-scrollbar) {
-    :is(.case-modal__body, .case-modal__body *) {
-      scrollbar-width: thin;
-      scrollbar-color: var(--color-case-modal-scrollbar) transparent;
-    }
-  }
+/* Полоса прокрутки внутри модалки кейса и статусного окна скрыта на всех
+   брейкпоинтах (как на polikarpov.site): прокрутка остаётся, полосы нет. */
+.case-modal__body,
+.status-modal__content {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.case-modal__body::-webkit-scrollbar,
+.status-modal__content::-webkit-scrollbar,
+.case-modal__body *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 /* Нижняя кнопка закрытия нужна только в мобильном bottom sheet. */
 @media (max-width: 767px) {

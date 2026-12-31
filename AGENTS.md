@@ -643,16 +643,18 @@ These decisions were made deliberately; do not roll them back:
   cylindrical side shading, a glass highlight on top, a 1 px dark border and
   inner light/shade only (no outer shadow). Hover brightens the metal
   (neutral 70–80); the track stays transparent.
-  Firefox gets a flat neutral `scrollbar-color`. The case-dialog scrollbar
-  keeps its own thin blue style and turns green (`--palette-lime-40`) on hover.
+  Firefox gets a flat neutral `scrollbar-color`. The scrollbar inside the case
+  modal/bottom sheet and the status window is hidden at every breakpoint
+  (`scrollbar-width: none`, `::-webkit-scrollbar { display: none }`); scrolling
+  still works.
 - **Link hover hue** (`js/hover-hue.js`): while the pointer stays on a link
   (`a:not([data-fancybox])`), `--hover-hue` advances 0.12deg per frame and the
   green hover colour moves around the HSL wheel; on leave the counter resets to
   the green of `--palette-lime-40` (`hsl(100deg 100% 40%)`). The block
   `html.hover-hue` in `variables.css` derives `--color-accent-hover` and the
   article link hover from that hue with 100% saturation and 40% lightness,
-  while the case-dialog scrollbar hover stays static green and the toast error
-  stays red (`--palette-red-base`). Besides links, the nav logo, the theme
+  while the case-dialog scrollbar is hidden and the toast error stays red
+  (`--palette-red-base`). Besides links, the nav logo, the theme
   switch and the language buttons start the loop (they share the green text
   hover); `.btn` links do not: they have their own hover. Under
   `prefers-reduced-motion` the class is not added at all, so the hover stays

@@ -463,9 +463,6 @@
   --case-sheet-handle-width: 36px; /* Полоска-подсказка свайпа над панелью */
   --case-sheet-handle-height: 5px;
   --color-case-sheet-handle: var(--palette-white-100);
-  --case-modal-scrollbar-width: 4px; /* Вертикальная и горизонтальная полосы в кейсах на десктопе; внешняя — 8px */
-  --color-case-modal-scrollbar: var(--palette-neutral-55); /* Средний серый, между neutral-50 и neutral-60 */
-  --color-case-modal-scrollbar-hover: var(--color-scrollbar-hover); /* Общий зелёный hover */
   --color-case-sheet-backdrop: var(--palette-black-60); /* Затемнение сайта под панелью */
   --case-modal-width: 1000px; /* Максимальная ширина поверхности модального окна кейса */
   --case-modal-gutter: calc(var(--space-16) + var(--space-6)); /* 88px по краям: место для внешнего крестика и правой навигации */
