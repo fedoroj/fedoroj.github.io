@@ -3711,11 +3711,12 @@ html:has(.fancybox__container) {
   }
   .status-modal__panel {
     border-radius: var(--radius-l) var(--radius-l) 0 0;
+    /* Как у большого шита кейса: без верхнего бордера и внешней тени,
+       которые давали лишнюю линию над панелью. */
+    box-shadow: none;
   }
   [data-theme="dark"] .status-modal__panel {
-    border-left: 0;
-    border-right: 0;
-    border-bottom: 0;
+    border: none;
   }
   .status-modal__close {
     display: none;
