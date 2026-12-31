@@ -3035,6 +3035,30 @@ a[data-fancybox] :where(*) {
     bottom: max(var(--space-2), env(safe-area-inset-bottom));
     margin: var(--space-0);
     width: calc(100% - var(--space-2) * 2);
+    /* Кнопка Close левитирует над текстом кейса: стекло — чёрный фон на 80%
+       в светлой теме (белый на 80% в тёмной) и backdrop blur 20px; цвет
+       текста не меняем. */
+    --case-sheet-close-bg: var(--palette-black-80);
+    background-color: var(--case-sheet-close-bg);
+    -webkit-backdrop-filter: blur(var(--blur-lg));
+    backdrop-filter: blur(var(--blur-lg));
+  }
+  [data-theme="dark"] .case-modal__close-action {
+    --case-sheet-close-bg: var(--palette-white-80);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .case-modal__close-action:hover {
+      background-color: var(--case-sheet-close-bg);
+      color: var(--btn-text);
+      border-color: var(--btn-border);
+    }
+  }
+  @media (hover: none), (pointer: coarse) {
+    .case-modal__close-action:active {
+      background-color: var(--case-sheet-close-bg);
+      color: var(--btn-text);
+      border-color: var(--btn-border);
+    }
   }
 }
 
@@ -3600,18 +3624,12 @@ html:has(.fancybox__container) {
   width: 100%;
   margin-top: var(--space-6);
 }
-/* Кнопки маленькой модалки: на ховере не меняем цвет фона и текста,
-   а приглушаем кнопку до 75% непрозрачности (фон и текст вместе). */
+/* Крестик маленькой модалки: на ховере не меняем цвет фона и иконки,
+   а приглушаем кнопку до 75% непрозрачности. */
 .status-modal .modal-close {
   transition: opacity var(--button-transition) ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .status-modal .btn:hover {
-    background-color: var(--status-cta-bg, var(--btn-bg));
-    color: var(--btn-text);
-    border-color: var(--btn-border);
-    opacity: 0.75;
-  }
   .status-modal .modal-close:hover {
     background: var(--color-surface-close);
     color: var(--color-text-on-media);
@@ -3619,12 +3637,6 @@ html:has(.fancybox__container) {
   }
 }
 @media (hover: none), (pointer: coarse) {
-  .status-modal .btn:active {
-    background-color: var(--status-cta-bg, var(--btn-bg));
-    color: var(--btn-text);
-    border-color: var(--btn-border);
-    opacity: 0.75;
-  }
   .status-modal .modal-close:active {
     background: var(--color-surface-close);
     color: var(--color-text-on-media);
@@ -3677,18 +3689,6 @@ html:has(.fancybox__container) {
   }
   .status-modal__content {
     padding: var(--space-6) var(--space-5) calc(var(--space-6) + env(safe-area-inset-bottom));
-  }
-  /* Кнопки в мобильном боттом-шите — стекло: чёрный фон на 80% в светлой
-     теме (белый на 80% в тёмной) и backdrop blur 20px; цвет текста не
-     меняем. */
-  .status-modal .btn {
-    --status-cta-bg: var(--palette-black-80);
-    background-color: var(--status-cta-bg);
-    -webkit-backdrop-filter: blur(var(--blur-lg));
-    backdrop-filter: blur(var(--blur-lg));
-  }
-  [data-theme="dark"] .status-modal .btn {
-    --status-cta-bg: var(--palette-white-80);
   }
 }
 
