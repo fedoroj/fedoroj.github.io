@@ -347,6 +347,7 @@
   --blur-mobile-header: 40px; /* Равномерный blur плавающей шапки, без градиента */
   --blur-sm: 4px;
   --blur-md: 10px;
+  --blur-lg: 20px;
   --button-outline-blur: var(--blur-md); /* Размытие фона под outline-кнопками */
 
   /* ТЕНИ — полное значение box-shadow, отдельно от spacing.
