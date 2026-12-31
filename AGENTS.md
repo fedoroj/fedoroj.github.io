@@ -334,7 +334,10 @@ upward up to 44 px, and ties the backdrop opacity to `1 − y / height`. Touchin
 the sheet during enter, settle or close catches the current visual frame and
 continues the gesture from there. A drag starting on the handle works at any
 article scroll position; the article body still only drags from
-`scrollTop === 0`.
+`scrollTop === 0`. On phones the handle pill sits above the panel on the scrim
+(not inside a strip): the case dialog is a transparent wrapper, the surface is
+`.case-modal__body`, and the status handle is a sibling of `.status-modal__panel`
+inside `.status-modal__shell` (gesture listeners live on the shell).
 
 That is why **you must not call `dialog.close()` directly** — the dialog would
 slam shut without animation. Every close path (the "Закрыть" button, a click
@@ -374,7 +377,8 @@ The whole `.hero-status` row (status indicator, text, info icon) is the trigger:
 `aria-controls="statusDialog"` and `aria-expanded`; Enter/Space open it. The
 info icon itself stays `aria-hidden`. On phones (≤767 px) the same dialog is a
 compact bottom sheet limited by content height, with the case sheet's
-`.case-modal__handle` strip, scrim (opacity follows the finger), WAAPI physics
+`.case-modal__handle` (the white pill floats above the sheet on the scrim,
+like polikarpov.site), scrim (opacity follows the finger), WAAPI physics
 (open 460 ms, flick > 0.5 px/ms or drag max(96 px, 28 % of height), settle
 420 ms, close 320 ms, rubber band 44 px, catch mid-animation), the same
 `case-sheet-open` lock, `casesheetchange` header freeze and a Tab trap inside

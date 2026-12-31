@@ -2979,24 +2979,23 @@ a[data-fancybox] :where(*) {
     max-height: calc(100dvh - var(--space-4) - env(safe-area-inset-top));
     margin: 0;
     padding: var(--space-0);
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-    background: var(--color-surface-case);
-    box-shadow: var(--shadow-case);
-    overflow: hidden;
-    /* Удерживаем углы при инерционной прокрутке и переносе панели в отдельный слой. */
-    clip-path: inset(0 round var(--radius-xl) var(--radius-xl) 0 0);
+    background: transparent;
+    overflow: visible;
     isolation: isolate;
   }
-  /* Отдельная неподвижная область: статья не прокручивается поверх полоски. */
+  /* Полоска свайпа вынесена над панелью, на затемнённый фон (как на
+     polikarpov.site): белая пилюля без отдельной полосы и разделителя. */
   .case-modal__handle {
     display: flex;
-    flex: 0 0 var(--case-sheet-handle-area-height);
-    justify-content: center;
-    /* Полоска по центру области, граница отделяет её от статьи. */
+    position: absolute;
+    top: -32px;
+    left: 50%;
+    z-index: 2;
+    width: 140px;
+    height: 44px;
+    transform: translateX(-50%);
     align-items: center;
-    box-sizing: border-box;
-    background: var(--color-surface-case);
-    border-bottom: var(--border-width-thin) solid var(--color-border-subtle);
+    justify-content: center;
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
@@ -3015,17 +3014,21 @@ a[data-fancybox] :where(*) {
   }
   .case-modal__body, [data-theme="dark"] .case-modal__body {
     flex: 1;
+    min-height: 0;
     border: none;
-    border-radius: 0;
-    box-shadow: none;
-    /* Прокручивается вся ширина панели; поля отделяют статью от скроллбара у края. */
-    /* Скролл-область начинается ниже закруглений; поверхность рисует сама панель.
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    /* Поверхность панели теперь на теле, чтобы полоска свайпа жила снаружи. */
+    background: var(--color-surface-case);
+    box-shadow: var(--shadow-case);
+    /* Прокручивается вся ширина панели; поля отделяют статью от скроллбара у края.
        Собственный clip не даёт слою инерционной прокрутки выходить за её границы. */
-    background: transparent;
-    clip-path: inset(0);
+    clip-path: inset(0 round var(--radius-xl) var(--radius-xl) 0 0);
     padding: var(--space-4) var(--space-4) var(--space-6);
     /* Последний абзац можно прокрутить выше плавающей кнопки. */
     padding-bottom: calc(var(--button-height-l) + var(--space-4) * 2 + env(safe-area-inset-bottom));
+  }
+  [data-theme="dark"] .case-modal__body {
+    box-shadow: none;
   }
   /* После тапа не подсвечиваем программный фокус кнопки во время въезда панели. */
   .case-modal__close-action {

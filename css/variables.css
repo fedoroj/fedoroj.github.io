@@ -460,10 +460,9 @@
   --logo-size-md: 48px; /* Одинаковые квадратные логотипы работодателей во всех адаптивах, независимо от текста */
   --fs-meta: 14px; /* Метаданные и примечание футера; семейство Roboto Flex сохраняется */
   --case-sheet-height: 90dvh; /* Высота панели кейса только на телефонах */
-  --case-sheet-handle-width: 32px; /* Полоска-подсказка свайпа вверху панели */
-  --case-sheet-handle-height: 4px;
-  --case-sheet-handle-area-height: max(var(--space-8), var(--radius-xl)); /* Статья начинается ниже верхних скруглений панели. */
-  --color-case-sheet-handle: var(--palette-black-25);
+  --case-sheet-handle-width: 36px; /* Полоска-подсказка свайпа над панелью */
+  --case-sheet-handle-height: 5px;
+  --color-case-sheet-handle: var(--palette-white-100);
   --case-modal-scrollbar-width: 4px; /* Вертикальная и горизонтальная полосы в кейсах на десктопе; внешняя — 8px */
   --color-case-modal-scrollbar: var(--palette-neutral-55); /* Средний серый, между neutral-50 и neutral-60 */
   --color-case-modal-scrollbar-hover: var(--color-scrollbar-hover); /* Общий зелёный hover */
@@ -510,7 +509,7 @@ html.hover-hue {
     --palette-neutral-15
   ); /* Лёгкая заливка шапок таблиц в тёмной теме */
   --color-mobile-header: var(--palette-black-80);
-  --color-case-sheet-handle: var(--palette-white-25);
+  --color-case-sheet-handle: var(--palette-white-100);
   --color-border-mobile-header: var(--palette-white-15);
   --color-border-header-cv: var(--palette-white-20);
   --back-to-top-bg: var(--palette-white-0);

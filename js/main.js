@@ -789,10 +789,10 @@ function bindGallery() {
       window.scrollTo({ top: 0, behavior: reduced.matches ? 'auto' : 'smooth' });
     }
   });
-  panel.addEventListener('touchstart', startGesture, { passive: true });
-  panel.addEventListener('touchmove', moveGesture, { passive: false });
-  panel.addEventListener('touchend', endGesture, { passive: false });
-  panel.addEventListener('touchcancel', endGesture, { passive: false });
+  shell.addEventListener('touchstart', startGesture, { passive: true });
+  shell.addEventListener('touchmove', moveGesture, { passive: false });
+  shell.addEventListener('touchend', endGesture, { passive: false });
+  shell.addEventListener('touchcancel', endGesture, { passive: false });
   dialog.addEventListener('close', function () {
     resetMotion();
     resetGesture();
