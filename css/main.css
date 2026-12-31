@@ -3016,13 +3016,13 @@ a[data-fancybox] :where(*) {
     flex: 1;
     min-height: 0;
     border: none;
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    border-radius: var(--radius-l) var(--radius-l) 0 0;
     /* Поверхность панели теперь на теле, чтобы полоска свайпа жила снаружи. */
     background: var(--color-surface-case);
     box-shadow: var(--shadow-case);
     /* Прокручивается вся ширина панели; поля отделяют статью от скроллбара у края.
        Собственный clip не даёт слою инерционной прокрутки выходить за её границы. */
-    clip-path: inset(0 round var(--radius-xl) var(--radius-xl) 0 0);
+    clip-path: inset(0 round var(--radius-l) var(--radius-l) 0 0);
     padding: var(--space-4) var(--space-4) var(--space-6);
     /* Последний абзац можно прокрутить выше плавающей кнопки. */
     padding-bottom: calc(var(--button-height-l) + var(--space-4) * 2 + env(safe-area-inset-bottom));
