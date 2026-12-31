@@ -459,7 +459,8 @@
   --text-clamp-lines: 3; /* Сколько строк инструментов видно до раскрытия */
   --logo-size-md: 48px; /* Одинаковые квадратные логотипы работодателей во всех адаптивах, независимо от текста */
   --fs-meta: 14px; /* Метаданные и примечание футера; семейство Roboto Flex сохраняется */
-  --case-sheet-height: 90dvh; /* Высота панели кейса только на телефонах */
+  --case-sheet-height: 90vh; /* fallback */
+  --case-sheet-height: 90svh; /* стабильная высота: не дёргается при показе/скрытии панели Safari */
   --case-sheet-handle-width: 36px; /* Полоска-подсказка свайпа над панелью */
   --case-sheet-handle-height: 5px;
   --color-case-sheet-handle: var(--palette-white-100);

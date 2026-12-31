@@ -351,6 +351,21 @@ closing class/animation could flash it back to full opacity for a frame.
 instantly; dragging still follows the finger through `--case-sheet-drag`. On
 tablets and desktops there is no slide — only the dialog fade/scale.
 
+iOS Safari (26 / Liquid Glass floating toolbar) fixes for the bottom sheets:
+the sheet height is `90svh` (not `dvh`, so the sheet does not resize when the
+toolbar collapses while the article scrolls); the compact status sheet uses an
+absolutely bottom-anchored `.status-modal__shell` and both open animations
+translate `100%` instead of a measured full height; on iOS touch devices the
+page is locked with `html/body { overflow: hidden }` + a document `touchmove`
+blocker instead of `body { position: fixed }` (fixed body reset the scroll and
+made Safari's toolbar jump), while desktop still uses the fixed body; scrims
+carry `box-shadow: 0 160px 0 0 <color>` to paint under the floating toolbar
+where fixed layers are clipped; the full-width fixed `.case-modal` has an
+opaque `--color-surface-case` background (rounded top) so Safari 26 tints the
+toolbar area with the sheet colour instead of a jumping heuristic color; `html`
+has an explicit background for the same reason. Do not replace these with
+`dvh` heights or remove the scrim bleed without retesting on a real iPhone.
+
 Article body text size is the `--article-font-size` token (`14px`); it also
 applies to tables inside a case.
 

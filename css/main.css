@@ -2981,7 +2981,7 @@ a[data-fancybox] :where(*) {
 .case-sheet-backdrop,
 .case-modal__handle { display: none; }
 @media (max-width: 767px) {
-  html.case-sheet-open { overflow: hidden; }
+  html.case-sheet-open { overflow: hidden; background-color: var(--color-case-sheet-backdrop); }
   body.case-sheet-open {
     position: fixed;
     top: var(--case-page-offset);
@@ -2989,21 +2989,43 @@ a[data-fancybox] :where(*) {
     width: 100%;
     overflow: hidden;
   }
+  /* iOS Safari: не фиксируем body на position: fixed (это сбрасывает скролл
+     и заставляет плавающую панель Safari дёргаться). Фон всё равно не
+     прокручивается: html/body overflow hidden + touchmove-блок ниже. */
+  @media (hover: none) and (pointer: coarse) {
+    @supports (-webkit-touch-callout: none) {
+      body.case-sheet-open {
+        position: static;
+        top: auto;
+        left: auto;
+        width: auto;
+        overflow: hidden;
+      }
+    }
+  }
   .case-sheet-backdrop:not([hidden]) {
     display: block;
     position: fixed;
     inset: 0;
     z-index: 1000;
     background: var(--color-case-sheet-backdrop);
+    /* Тень-«выпуск» под нижнюю панель Safari: fixed-слой обрезается
+       по видимой области, а тень красит полосу под liquid glass тем же
+       цветом затемнения. */
+    box-shadow: 0 160px 0 0 var(--color-case-sheet-backdrop);
+    touch-action: none;
   }
   .case-modal {
     inset: auto 0 0;
     width: 100%;
     height: var(--case-sheet-height);
-    max-height: calc(100dvh - var(--space-4) - env(safe-area-inset-top));
+    max-height: calc(100svh - var(--space-4));
     margin: 0;
     padding: var(--space-0);
-    background: transparent;
+    /* Непрозрачный фон на full-width fixed окне: Safari 26 берёт его для
+       тонировки области за liquid glass панелью, и цвет не скачет. */
+    background: var(--color-surface-case);
+    border-radius: var(--radius-l) var(--radius-l) 0 0;
     overflow: visible;
     isolation: isolate;
   }
@@ -3047,6 +3069,8 @@ a[data-fancybox] :where(*) {
     /* Прокручивается вся ширина панели; поля отделяют статью от скроллбара у края.
        Собственный clip не даёт слою инерционной прокрутки выходить за её границы. */
     clip-path: inset(0 round var(--radius-l) var(--radius-l) 0 0);
+    overscroll-behavior: contain;
+    touch-action: pan-y;
     padding: var(--space-4) var(--space-4) var(--space-6);
     /* Последний абзац можно прокрутить выше плавающей кнопки. */
     padding-bottom: calc(var(--button-height-l) + var(--space-4) * 2 + env(safe-area-inset-bottom));
@@ -3548,7 +3572,7 @@ html:has(.fancybox__container) {
   z-index: 1001;
   width: 100%;
   max-width: none;
-  height: 100dvh;
+  height: auto;
   max-height: none;
   margin: var(--space-0);
   padding: var(--space-6);
@@ -3578,6 +3602,9 @@ html:has(.fancybox__container) {
   inset: 0;
   z-index: 0;
   background: var(--color-overlay-case);
+  /* Выпуск под нижнюю панель Safari, как у затемнения кейса. */
+  box-shadow: 0 160px 0 0 var(--color-overlay-case);
+  touch-action: none;
 }
 .status-modal__shell {
   position: relative;
@@ -3699,15 +3726,20 @@ html:has(.fancybox__container) {
     padding: var(--space-0);
   }
   .status-modal[open] {
-    align-items: flex-end;
-    justify-content: center;
+    display: block;
   }
   .status-modal__scrim {
     display: block;
   }
+  /* Абсолютное позиционирование по низу вместо flex: короткий шит не
+     растягивается и не прыгает на высоту экрана в iOS Safari. */
   .status-modal__shell {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
     width: 100%;
-    max-height: calc(100dvh - var(--space-8));
+    max-height: calc(100% - var(--space-8));
   }
   .status-modal__panel {
     border-radius: var(--radius-l) var(--radius-l) 0 0;
@@ -3722,6 +3754,8 @@ html:has(.fancybox__container) {
     display: none;
   }
   .status-modal__content {
+    overscroll-behavior: contain;
+    touch-action: pan-y;
     padding: var(--space-6) var(--space-5) calc(var(--space-6) + env(safe-area-inset-bottom));
   }
 }

@@ -1,6 +1,11 @@
 /* BASE.CSS — Базовые стили элементов
    (сброс браузерных стилей живёт в reset.css) */
 
+html {
+  /* Явный фон html: Safari 26 тонирует liquid glass панель от фона страницы. */
+  background-color: var(--color-surface-page);
+}
+
 body {
   font-family: var(--font-main);
   font-size: var(--fs-base);

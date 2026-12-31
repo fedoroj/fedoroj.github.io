@@ -551,9 +551,10 @@ function bindGallery() {
     cancelMotion();
     shell.style.removeProperty('transform');
     scrim.style.removeProperty('opacity');
-    var height = shell.getBoundingClientRect().height || 1;
+    // translateY(100%) — от собственной высоты шита: не зависит от замера
+    // getBoundingClientRect на iOS Safari (где он мог вернуть высоту экрана).
     var enter = shell.animate(
-      [{ transform: 'translateY(' + height + 'px)' }, { transform: 'translateY(0)' }],
+      [{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }],
       { duration: OPEN_MS, easing: EASE }
     );
     var fade = scrim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: SCRIM_MS, easing: 'ease-out' });
@@ -900,6 +901,17 @@ function bindGallery() {
     requestAnimationFrame(tick);
   })(start);
 })();
+
+// Пока открыт мобильный bottom sheet, не даём фону прокручиваться пальцем
+// (особенно важно в iOS Safari, где body не фиксируется). Внутри статьи и
+// статусного окна прокрутка остаётся родной; Fancybox не трогаем.
+document.addEventListener('touchmove', function(event) {
+  if (!document.documentElement.classList.contains('case-sheet-open')) return;
+  if (document.querySelector('.fancybox__container')) return;
+  var target = event.target;
+  if (target && target.closest && target.closest('.case-modal__body, .status-modal__content')) return;
+  if (event.cancelable) event.preventDefault();
+}, { passive: false });
 
 // Статические кнопки шапки и возврата наверх.
 document.querySelector('.fixed-nav .logo').addEventListener('click', scrollToTop);

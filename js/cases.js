@@ -124,12 +124,10 @@
   function playSheetEnter() {
     if (!sheetPhysicsActive()) return;
     cancelSheetMotion();
-    const height = dialog.getBoundingClientRect().height;
-    if (!height) return;
     dialog.style.removeProperty('transform');
     sheetBackdrop.style.removeProperty('opacity');
     const enter = dialog.animate(
-      [{ transform: `translateY(${height}px)` }, { transform: 'translateY(0)' }],
+      [{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }],
       { duration: SHEET_OPEN_MS, easing: SHEET_EASE }
     );
     const backdrop = sheetBackdrop.animate(
