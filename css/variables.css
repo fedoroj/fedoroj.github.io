@@ -435,7 +435,7 @@
   --content-max-1280: 1024px;
   --content-max-1440: 1200px;
   --content-max-1920: 1440px;
-  --mobile-header-offset: var(--space-2); /* 8px по бокам плавающей шапки */
+  --mobile-header-offset: var(--space-4); /* 16px по бокам плавающей шапки */
   --mobile-header-offset-top: var(--space-1); /* 4px сверху */
   --mobile-header-height: var(--space-10); /* 40px в закрытом состоянии */
   --mobile-column-width: 200px; /* Исключение из общей мобильной колонки */

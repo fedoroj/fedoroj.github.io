@@ -931,7 +931,7 @@ at every width.
 - **zero**: static in the page flow, full-bleed at 0 offsets, no background,
   blur, border or radius. Theme and language are 32×32 squares without a
   border; the open menu expands in the flow without a separate surface.
-- **pinned**: after 120 px of scrolling, a fixed glass bar (4/8 px offsets)
+- **pinned**: after 120 px of scrolling, a fixed glass bar (4 px top / 16 px side offsets)
   drops in. A spacer keeps the header height in the flow, so the page does not
   jump.
 - **CTA**: once the hero has scrolled past, CV and Telegram are added to the
